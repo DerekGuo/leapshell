@@ -16,6 +16,9 @@ apps/index.html                Apps tab
 assets/site.css                Shared styles for home, Research and Apps
 assets/*.png                   App icons
 tools/publish_report.py        Copies a report into research/<slug>/
+tools/build_icons.py           Builds the mark and every icon file from it
+favicon.svg, favicon.ico, apple-touch-icon.png    Browser and home-screen icons
+assets/logo*.svg, assets/brand/                   The mark and profile pictures
 ```
 
 Report pages are self-contained HTML with their own styles. The publish script adds a small LeapShell bar to each one (back to Research, language switch) plus description, canonical, hreflang and Open Graph tags, and renders the preview cards.
@@ -30,3 +33,7 @@ python3 tools/publish_report.py <slug> en=<path/to/report-en.html> zh-CN=<path/t
 - Re-run it after every report change. The copies are regenerated from the source, so don't edit them by hand.
 - New report: also add an entry to `research/index.html`, and update the "Latest research" block in `index.html`.
 - Preview locally with `python3 -m http.server` from the repo root, then open http://localhost:8000.
+
+## Brand mark
+
+The mark is a folded ">": two arms at 45 degrees on a 100-unit grid, the top arm in ink (#0A0A0B, or the page text colour) and the bottom arm in amber (#FF8A1F). Browser-tab icons sit on a white rounded square. The geometry lives in `tools/build_icons.py`; change it there and run `python3 tools/build_icons.py` to regenerate every icon file, then re-run `publish_report.py` so report pages and preview cards pick it up. The site headers inline the same two polygons.

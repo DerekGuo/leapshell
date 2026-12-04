@@ -33,6 +33,9 @@ UI = {
     "zh": {"research": "研究", "label": "中文", "locale": "zh_CN",
            "card": "LeapShell 研究"},
 }
+MARK = ('<svg viewBox="0 0 100 100" aria-hidden="true">'
+        '<polygon points="58,50 80,50 46,84 24,84" fill="#FF8A1F"/>'
+        '<polygon points="24,16 46,16 80.6,50.6 58.6,50.6" fill="currentColor"/></svg>')
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -79,6 +82,9 @@ def head_tags(slug, info, editions):
     esc = lambda s: html.escape(s, quote=True)
     url = SITE + info["path"]
     lines = [
+        '<link rel="icon" href="/favicon.ico" sizes="32x32">',
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         f'<meta name="description" content="{esc(info["deck"])}">',
         f'<link rel="canonical" href="{url}">',
     ]
@@ -107,12 +113,13 @@ def head_tags(slug, info, editions):
 
 BAR_CSS = """<style>
 /* LeapShell site bar, added on publish */
-.ls-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+.ls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .75rem;
   padding: 0 1.25rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .ls-crumb { font-size: .8rem; color: var(--ink-3); white-space: nowrap; }
 .rail .ls-bar a { display: inline; padding: 0; border: 0; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
 .rail .ls-bar a:hover { background: none; color: var(--ink); text-decoration: underline; }
 .rail .ls-bar a.ls-home { font-weight: 700; color: var(--ink); }
+.ls-home svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
 .ls-lang { display: flex; gap: .2rem; font: 500 .72rem var(--mono); }
 .rail .ls-lang a, .ls-lang span { font: inherit; padding: .18rem .45rem; border-radius: 4px; }
 .ls-lang span[aria-current] { background: var(--ink); color: var(--bg); }
@@ -131,7 +138,7 @@ def bar_html(info, editions):
         else:
             langs.append(f'<a href="{e["path"]}" hreflang="{e["lang"]}" lang="{e["lang"]}">{lab}</a>')
     lang_html = f'<div class="ls-lang">{"".join(langs)}</div>' if len(editions) > 1 else ""
-    return (f'\n  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/">LeapShell</a> / '
+    return (f'\n  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/">{MARK}LeapShell</a> / '
             f'<a href="/research/">{ui["research"]}</a></span>{lang_html}</div>')
 
 
@@ -141,14 +148,15 @@ CARD = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 html,body{{margin:0;width:1200px;height:630px;background:#FFFFFF;color:#0A0A0B;overflow:hidden}}
 body{{box-sizing:border-box;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;
   font-family:"Work Sans",-apple-system,"PingFang SC",sans-serif}}
-.top{{font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58585D}}
+.top{{display:flex;align-items:center;gap:4px;margin-left:-10px;font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58585D}}
+.top svg{{width:46px;height:46px;color:#0A0A0B}}
 h1{{font-family:"Archivo",-apple-system,"PingFang SC",sans-serif;font-weight:900;font-size:{size}px;line-height:1.04;
   letter-spacing:-.02em;margin:0 0 26px;max-width:1000px}}
 p{{font-size:34px;line-height:1.3;color:#3d3d42;margin:0;max-width:960px;border-left:6px solid #0A0A0B;padding-left:24px}}
 .foot{{display:flex;justify-content:space-between;font:500 22px ui-monospace,Menlo,monospace;color:#58585D;
   border-top:2px solid #E5E5E8;padding-top:22px}}
 </style></head><body>
-<div class="top">{card}</div>
+<div class="top">{mark}<span>{card}</span></div>
 <div><h1>{title}</h1><p>{deck}</p></div>
 <div class="foot"><span>{kicker} · {date} · {sources}</span><span>leapshell.com</span></div>
 </body></html>"""
@@ -161,7 +169,7 @@ def render_card(info, out_png):
     ui = UI[short(info["lang"])]
     sources = next((s for s in info["spans"] if re.search(r"\d+\s*(sources|个来源)", s)), "")
     size = 88 if len(info["title"]) <= 34 else 72
-    page = CARD.format(lang=info["lang"], card=ui["card"], title=html.escape(info["title"]),
+    page = CARD.format(lang=info["lang"], card=ui["card"], mark=MARK, title=html.escape(info["title"]),
                        deck=html.escape(info["deck"]), kicker=html.escape(info["kicker"]),
                        date=fmt_date(info["asof"], info["lang"]), sources=html.escape(sources), size=size)
     with tempfile.TemporaryDirectory() as tmp:

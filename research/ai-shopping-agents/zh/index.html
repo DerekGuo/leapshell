@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="AI 已在左右人们买什么，但还没接管结账。">
 <link rel="canonical" href="https://leapshell.com/research/ai-shopping-agents/zh/">
 <link rel="alternate" hreflang="en" href="https://leapshell.com/research/ai-shopping-agents/">
@@ -253,12 +256,13 @@ footer.colophon { padding: 2.5rem 0 4rem; font: 400 .78rem/1.6 var(--mono); colo
 </style>
 <style>
 /* LeapShell site bar, added on publish */
-.ls-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+.ls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .75rem;
   padding: 0 1.25rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .ls-crumb { font-size: .8rem; color: var(--ink-3); white-space: nowrap; }
 .rail .ls-bar a { display: inline; padding: 0; border: 0; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
 .rail .ls-bar a:hover { background: none; color: var(--ink); text-decoration: underline; }
 .rail .ls-bar a.ls-home { font-weight: 700; color: var(--ink); }
+.ls-home svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
 .ls-lang { display: flex; gap: .2rem; font: 500 .72rem var(--mono); }
 .rail .ls-lang a, .ls-lang span { font: inherit; padding: .18rem .45rem; border-radius: 4px; }
 .ls-lang span[aria-current] { background: var(--ink); color: var(--bg); }
@@ -270,7 +274,7 @@ footer.colophon { padding: 2.5rem 0 4rem; font: 400 .78rem/1.6 var(--mono); colo
 <div class="layout">
 
 <aside class="rail">
-  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/">LeapShell</a> / <a href="/research/">研究</a></span><div class="ls-lang"><a href="/research/ai-shopping-agents/" hreflang="en" lang="en">EN</a><span aria-current="true">中文</span></div></div>
+  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="58,50 80,50 46,84 24,84" fill="#FF8A1F"/><polygon points="24,16 46,16 80.6,50.6 58.6,50.6" fill="currentColor"/></svg>LeapShell</a> / <a href="/research/">研究</a></span><div class="ls-lang"><a href="/research/ai-shopping-agents/" hreflang="en" lang="en">EN</a><span aria-current="true">中文</span></div></div>
   <div class="rail-label">AI 购物代理</div>
   <nav>
     <a href="#overview"><span class="n">–</span>概览</a>
