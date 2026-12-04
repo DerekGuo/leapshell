@@ -91,21 +91,22 @@ def write_ico(pngs, out):
 
 
 OG_SITE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Work+Sans:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Inter:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap">
 <style>
 html,body{{margin:0;width:1200px;height:630px;background:#FFFFFF;color:#0A0A0B;overflow:hidden}}
-body{{box-sizing:border-box;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between;
-  font-family:"Work Sans",-apple-system,sans-serif}}
-.lock{{display:flex;align-items:center;gap:6px;margin-left:-22px}}
-.lock svg{{width:104px;height:104px}}
-.word{{font-family:"Archivo",-apple-system,sans-serif;font-weight:900;font-size:64px;letter-spacing:-.01em}}
-h1{{font-family:"Archivo",-apple-system,sans-serif;font-weight:900;font-size:88px;line-height:1.02;letter-spacing:-.02em;margin:0 0 20px}}
-p{{font-size:32px;line-height:1.35;color:#58585D;margin:0;max-width:980px}}
+body{{box-sizing:border-box;padding:56px 80px 52px;display:flex;flex-direction:column;justify-content:space-between;
+  font-family:"Inter",-apple-system,sans-serif}}
+.lock{{display:flex;align-items:center;gap:4px;margin-left:-16px}}
+.lock svg{{width:72px;height:72px}}
+.word{{font-family:"Archivo",-apple-system,sans-serif;font-weight:900;font-size:40px;letter-spacing:-.01em}}
+h1{{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:92px;line-height:.98;letter-spacing:-.03em;margin:0 0 24px}}
+h1 em{{font-style:italic;font-weight:400}} h1 .dot{{color:#FF8A1F}}
+p{{font-size:28px;line-height:1.4;color:#58585D;margin:0;max-width:900px}}
 .foot{{font:500 22px ui-monospace,Menlo,monospace;color:#58585D;border-top:2px solid #E5E5E8;padding-top:22px}}
 </style></head><body>
 <div class="lock">{mark}<span class="word">LeapShell</span></div>
-<div><h1>Deep research.<br>Small apps.</h1>
-<p>Sourced, long-form research on how technology is changing commerce, and small apps that each close one real gap.</p></div>
+<div><h1>Look closely.<br><em>Then leap<span class="dot">.</span></em></h1>
+<p>We study how technology is reshaping commerce, in depth and with every number sourced. Then we build small apps that each solve one real problem.</p></div>
 <div class="foot">leapshell.com</div>
 </body></html>"""
 

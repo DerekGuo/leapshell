@@ -143,17 +143,17 @@ def bar_html(info, editions):
 
 
 CARD = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600&display=swap">
 <style>
 html,body{{margin:0;width:1200px;height:630px;background:#FFFFFF;color:#0A0A0B;overflow:hidden}}
 body{{box-sizing:border-box;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;
-  font-family:"Work Sans",-apple-system,"PingFang SC",sans-serif}}
-.top{{display:flex;align-items:center;gap:4px;margin-left:-10px;font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58585D}}
+  font-family:"Inter",-apple-system,"PingFang SC",sans-serif}}
+.top{{display:flex;align-items:center;gap:4px;margin-left:-10px;font:600 20px "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58585D}}
 .top svg{{width:46px;height:46px;color:#0A0A0B}}
-h1{{font-family:"Archivo",-apple-system,"PingFang SC",sans-serif;font-weight:900;font-size:{size}px;line-height:1.04;
+h1{{font-family:"Newsreader",Georgia,"PingFang SC",serif;font-weight:600;font-size:{size}px;line-height:1.02;
   letter-spacing:-.02em;margin:0 0 26px;max-width:1000px}}
 p{{font-size:34px;line-height:1.3;color:#3d3d42;margin:0;max-width:960px;border-left:6px solid #0A0A0B;padding-left:24px}}
-.foot{{display:flex;justify-content:space-between;font:500 22px ui-monospace,Menlo,monospace;color:#58585D;
+.foot{{display:flex;justify-content:space-between;font:500 22px "JetBrains Mono",ui-monospace,Menlo,monospace;color:#58585D;
   border-top:2px solid #E5E5E8;padding-top:22px}}
 </style></head><body>
 <div class="top">{mark}<span>{card}</span></div>
@@ -168,7 +168,7 @@ def render_card(info, out_png):
         return
     ui = UI[short(info["lang"])]
     sources = next((s for s in info["spans"] if re.search(r"\d+\s*(sources|个来源)", s)), "")
-    size = 88 if len(info["title"]) <= 34 else 72
+    size = 94 if len(info["title"]) <= 34 else 76
     page = CARD.format(lang=info["lang"], card=ui["card"], mark=MARK, title=html.escape(info["title"]),
                        deck=html.escape(info["deck"]), kicker=html.escape(info["kicker"]),
                        date=fmt_date(info["asof"], info["lang"]), sources=html.escape(sources), size=size)

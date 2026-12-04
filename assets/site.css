@@ -10,9 +10,11 @@
   --line: #E5E5E8;
   --status-live: #1E8E4F;
   --shadow: 0 1px 2px rgba(10,10,11,0.04), 0 20px 44px -24px rgba(10,10,11,0.24);
-  --display: "Archivo", -apple-system, "PingFang SC", sans-serif;
-  --text: "Work Sans", -apple-system, "PingFang SC", sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --accent: #FF8A1F;
+  --display: "Archivo", -apple-system, "PingFang SC", sans-serif;      /* wordmark and app names only */
+  --serif: "Newsreader", Georgia, "Songti SC", serif;                  /* headings */
+  --text: "Inter", -apple-system, "PingFang SC", sans-serif;           /* body and UI */
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -88,23 +90,24 @@ nav.tabs a[aria-current="page"] { color: var(--bg); background: var(--ink); }
 
 /* ---- Hero (home) and page heads (tabs) ---- */
 .hero {
-  padding-block: 48px 72px;
+  padding-block: 64px 88px;
   border-bottom: 1px solid var(--line);
 }
 h1.headline {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(40px, 6.4vw, 84px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  max-width: 15ch;
-  text-wrap: balance;
-  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(54px, 8.6vw, 120px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0 0 32px;
 }
+h1.headline em { font-style: italic; font-weight: 400; letter-spacing: -0.025em; }
+h1.headline .dot { color: var(--accent); }
 .sub {
-  font-size: clamp(17px, 1.8vw, 20px);
+  font-size: clamp(18px, 1.9vw, 21px);
+  line-height: 1.55;
   color: var(--ink-soft);
-  max-width: 50ch;
+  max-width: 46ch;
   margin: 0;
 }
 .page-head {
@@ -112,30 +115,39 @@ h1.headline {
   border-bottom: 1px solid var(--line);
 }
 .page-head h1 {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
 }
 
 /* ---- Section heads on the home page ---- */
-.block { padding-block: 56px 16px; }
+.block { padding-block: 72px 8px; }
+.block + .block { border-top: 1px solid var(--line); margin-top: 56px; }
 .block-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
-.block-head h2 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.08em;
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+.eyebrow .n { color: var(--ink); margin-right: 10px; }
+.block-head h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 .more {
@@ -168,10 +180,10 @@ h1.headline {
   margin: 0 0 14px;
 }
 .feature h3 {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(28px, 3.4vw, 40px);
-  line-height: 1.08;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 3.6vw, 42px);
+  line-height: 1.06;
   letter-spacing: -0.015em;
   margin: 0 0 14px;
   text-wrap: balance;
@@ -221,9 +233,10 @@ h1.headline {
   border-bottom: 1px solid var(--line);
 }
 .keynums b {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 26px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 28px;
+  font-variant-numeric: lining-nums;
   letter-spacing: -0.01em;
 }
 .keynums span { font-size: 14.5px; color: var(--ink-soft); }
@@ -248,8 +261,8 @@ h1.headline {
   padding-top: 6px;
 }
 .report h2 {
-  font-family: var(--display);
-  font-weight: 900;
+  font-family: var(--serif);
+  font-weight: 600;
   font-size: clamp(24px, 2.8vw, 30px);
   line-height: 1.12;
   letter-spacing: -0.01em;
