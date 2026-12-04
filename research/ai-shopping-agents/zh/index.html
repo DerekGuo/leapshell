@@ -1,0 +1,1582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI 已在左右人们买什么，但还没接管结账。">
+<link rel="canonical" href="https://leapshell.com/research/ai-shopping-agents/zh/">
+<link rel="alternate" hreflang="en" href="https://leapshell.com/research/ai-shopping-agents/">
+<link rel="alternate" hreflang="zh-CN" href="https://leapshell.com/research/ai-shopping-agents/zh/">
+<link rel="alternate" hreflang="x-default" href="https://leapshell.com/research/ai-shopping-agents/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LeapShell">
+<meta property="og:title" content="AI 购物代理与电商">
+<meta property="og:description" content="AI 已在左右人们买什么，但还没接管结账。">
+<meta property="og:url" content="https://leapshell.com/research/ai-shopping-agents/zh/">
+<meta property="og:image" content="https://leapshell.com/research/ai-shopping-agents/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 购物代理与电商">
+<meta name="twitter:description" content="AI 已在左右人们买什么，但还没接管结账。">
+<meta name="twitter:image" content="https://leapshell.com/research/ai-shopping-agents/og-zh.png">
+<title>AI 购物代理与电商</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===================================================== */
+:root {
+  --bg: #fafaf8;
+  --bg-rail: #f2f2ef;
+  --bg-muted: #f0f0ec;
+  --ink: #111114;
+  --ink-2: #3b3b42;
+  --ink-3: #6b6b74;
+  --line: #e2e2dc;
+  --line-strong: #c9c9c1;
+  --accent: #3d3a8c;
+  --accent-soft: #e7e6f5;
+
+  --k-structure: #475569;  --k-structure-bg: #eef1f5;
+  --k-shift: #3d3a8c;      --k-shift-bg: #e9e8f7;
+  --k-opp: #1d6b45;        --k-opp-bg: #e3f2e9;
+  --k-risk: #9a3412;       --k-risk-bg: #fbeadf;
+  --k-open: #6b6b74;       --k-open-bg: transparent;
+
+  --bar: #3d3a8c;
+  --bar-2: #9b98d6;
+  --bar-track: #ebebe5;
+
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure: 46rem;
+  --rail-w: 15rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+    --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+    --line: #2a2a31; --line-strong: #3a3a43;
+    --accent: #a9a6f0; --accent-soft: #26253f;
+    --k-structure: #b4c0d0; --k-structure-bg: #232830;
+    --k-shift: #b9b6f5;     --k-shift-bg: #282748;
+    --k-opp: #7fd3a4;       --k-opp-bg: #17301f;
+    --k-risk: #f2a77c;      --k-risk-bg: #3a2216;
+    --k-open: #8c8c96;
+    --bar: #a9a6f0; --bar-2: #5c59a8; --bar-track: #26262c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+  --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+  --line: #2a2a31; --line-strong: #3a3a43;
+  --accent: #a9a6f0; --accent-soft: #26253f;
+  --k-structure: #b4c0d0; --k-structure-bg: #232830;
+  --k-shift: #b9b6f5;     --k-shift-bg: #282748;
+  --k-opp: #7fd3a4;       --k-opp-bg: #17301f;
+  --k-risk: #f2a77c;      --k-risk-bg: #3a2216;
+  --k-open: #8c8c96;
+  --bar: #a9a6f0; --bar-2: #5c59a8; --bar-track: #26262c;
+}
+
+/* ===== Base ======================================================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.7 var(--sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
+li { margin: .25em 0; }
+code { font: 500 .88em var(--mono); background: var(--bg-muted); padding: .08em .3em; border-radius: 3px; }
+
+/* ===== Layout: rail + main ======================================== */
+.layout { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); min-height: 100vh; }
+.rail {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--bg-rail); border-right: 1px solid var(--line);
+  padding: 1.5rem 0 2rem;
+}
+.rail-label {
+  font: 600 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink); padding: 0 1.25rem 1.25rem; margin-bottom: .75rem;
+  border-bottom: 1px solid var(--line);
+}
+.rail a {
+  display: flex; gap: .75rem; align-items: baseline;
+  padding: .42rem 1.25rem; color: var(--ink-2); font-size: .875rem;
+  border-left: 3px solid transparent;
+}
+.rail a:hover { background: var(--bg-muted); text-decoration: none; }
+.rail a.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
+.rail a .n { font: 500 .72rem var(--mono); color: var(--ink-3); min-width: 1.4rem; }
+.rail-group {
+  font: 600 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3); padding: 1.25rem 1.25rem .4rem;
+}
+.theme-toggle {
+  margin: 1.5rem 1.25rem 0; font: 500 .72rem var(--mono); color: var(--ink-3);
+  background: none; border: 1px solid var(--line-strong); border-radius: 4px;
+  padding: .3rem .6rem; cursor: pointer;
+}
+main { min-width: 0; }
+.wrap { max-width: calc(var(--measure) + 4rem); padding: 0 2rem; margin: 0 auto 0 clamp(1rem, 8vw, 9rem); }
+
+/* ===== Overview =================================================== */
+.overview { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--line); }
+.kicker { font: 500 .78rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.1rem; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 800; margin: 0 0 .9rem; }
+.subtitle { font-size: 1.0625rem; color: var(--ink-3); margin: 0 0 1rem; }
+.meta { font: 400 .8rem var(--mono); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: 2.5rem; }
+.meta b { font-weight: 600; color: var(--ink-2); }
+.deck {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.35; letter-spacing: -.01em; font-weight: 700;
+  border-left: 3px solid var(--ink); padding: .1rem 0 .1rem 1.4rem; margin: 0 0 2.5rem; max-width: 32rem;
+}
+.lede { font-size: 1.0625rem; color: var(--ink); max-width: var(--measure); }
+
+details.method {
+  max-width: var(--measure); margin: 1.5rem 0 2.5rem; font-size: .875rem; color: var(--ink-3);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .7rem 0;
+}
+details.method summary { cursor: pointer; font: 600 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+details.method[open] summary { margin-bottom: .6rem; }
+details.method ul { margin-bottom: .3rem; }
+
+.tldr { max-width: var(--measure); }
+.tldr h4, .read h4 { font: 600 .74rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 1rem; }
+.tldr > ul { padding-left: 1.1rem; }
+.tldr > ul > li { margin: 0 0 1.1rem; }
+.tldr > ul > li > strong { font-weight: 650; }
+.tldr ul ul { list-style: circle; color: var(--ink-2); font-size: .9375rem; margin: .4rem 0 0; }
+
+/* ===== Chips ====================================================== */
+.chip {
+  display: inline-block; vertical-align: .12em; margin-left: .35rem;
+  font: 600 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  padding: .32rem .5rem; border-radius: 3px; border: 1px solid currentColor; white-space: nowrap;
+}
+.k-structure   { color: var(--k-structure); background: var(--k-structure-bg); }
+.k-shift       { color: var(--k-shift);     background: var(--k-shift-bg); }
+.k-opportunity { color: var(--k-opp);       background: var(--k-opp-bg); }
+.k-risk        { color: var(--k-risk);      background: var(--k-risk-bg); }
+.k-open        { color: var(--k-open);      background: var(--k-open-bg); border-style: dashed; }
+.c-high, .c-medium, .c-low { color: var(--ink-3); background: transparent; border-color: var(--line-strong); }
+.c-high { color: var(--ink); border-color: var(--ink-2); }
+.c-low  { border-style: dashed; }
+
+/* ===== Sections =================================================== */
+.sec { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; align-items: center; gap: .9rem; font: 500 .78rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1.2rem; }
+.sec-head .num { color: var(--ink-3); padding-right: .9rem; border-right: 1px solid var(--line-strong); }
+.sec-head .label { color: var(--accent); font-weight: 600; }
+h2 { font-size: clamp(1.375rem, 2.6vw, 1.75rem); line-height: 1.3; letter-spacing: -.015em; font-weight: 800; margin: 0 0 .8rem; max-width: 40rem; }
+.sec-lede { font-size: 1rem; color: var(--ink-2); max-width: var(--measure); margin-bottom: 2.2rem; }
+h3 { font-size: 1.125rem; letter-spacing: -.01em; font-weight: 700; margin: 2.6rem 0 .9rem; }
+.prose { max-width: var(--measure); }
+
+/* Inline evidence markers */
+.est, .judg { font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px dotted var(--ink-3); }
+sup.cite { font: 500 .68em var(--mono); margin-left: .08em; }
+sup.cite a + a { margin-left: .25em; }
+
+/* ===== Tables ===================================================== */
+.tbl-wrap { overflow-x: auto; margin: 0 0 .6rem; }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; }
+thead th {
+  text-align: left; font: 600 .68rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3); padding: .6rem .8rem .7rem 0; border-bottom: 1px solid var(--line-strong); vertical-align: bottom;
+}
+tbody td { padding: .85rem .8rem .85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.num { text-align: right; }
+td.num { text-align: right; font-family: var(--mono); font-size: .8125rem; white-space: nowrap; }
+td .sub { display: block; color: var(--ink-3); font-size: .8125rem; margin-top: .2rem; }
+td.rank { font: 500 .85rem var(--mono); color: var(--ink-3); width: 2rem; }
+td strong { font-weight: 600; }
+tr.total td { font-weight: 600; border-top: 1px solid var(--line-strong); }
+.tbl-note { font-size: .78rem; color: var(--ink-3); max-width: var(--measure); margin: .4rem 0 1.2rem; }
+.tbl-note p { margin: 0 0 .25rem; }
+
+/* Interpretation block after every table / chart */
+.read { max-width: var(--measure); margin: 1.4rem 0 2rem; padding: .2rem 0 .2rem 1.1rem; border-left: 2px solid var(--accent); }
+.read h4 { margin-bottom: .6rem; }
+.read ul { margin: 0; font-size: .9375rem; }
+
+/* ===== Bar chart (pure CSS) ======================================= */
+figure.bars { margin: 0 0 .6rem; max-width: var(--measure); }
+figure.bars figcaption { margin-bottom: .8rem; }
+figure.bars figcaption h3 { margin: 0 0 .2rem; }
+figure.bars figcaption .unit { font: 400 .78rem var(--mono); color: var(--ink-3); }
+.bar-row { display: grid; grid-template-columns: minmax(6rem, 11rem) 1fr 5.5rem; gap: .8rem; align-items: center; padding: .32rem 0; font-size: .875rem; }
+.bar-label { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: .7rem; background: var(--bar-track); border-radius: 2px; overflow: hidden; }
+.bar { display: block; height: 100%; width: var(--v, 0%); background: var(--bar); border-radius: 2px; }
+.bar.alt { background: var(--bar-2); }
+.bar-val { font: 500 .85rem var(--mono); text-align: right; color: var(--ink); }
+
+/* ===== Sources ==================================================== */
+ol.sources { font-size: .8125rem; color: var(--ink-2); max-width: var(--measure); padding-left: 1.6rem; }
+ol.sources li { margin: .5rem 0; padding-left: .3rem; }
+ol.sources li:target { background: var(--accent-soft); }
+.src-note { color: var(--ink-3); }
+
+footer.colophon { padding: 2.5rem 0 4rem; font: 400 .78rem/1.6 var(--mono); color: var(--ink-3); }
+
+/* ===== Responsive ================================================= */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { min-width: 0; position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  .rail-group, .theme-toggle { display: none; }
+  .rail nav { display: flex; overflow-x: auto; }
+  .rail a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: .4rem .9rem; }
+  .rail a.active { border-bottom-color: var(--accent); }
+  .rail-label { border-bottom: 0; padding-bottom: .6rem; margin: 0; }
+  .wrap { margin: 0 auto; padding: 0 16px; }
+  .overview { padding-top: 2.5rem; }
+  .sec { padding: 3rem 0 2.5rem; }
+  .bar-row { grid-template-columns: 6.5rem 1fr 4.5rem; gap: .5rem; }
+}
+@media print {
+  .rail { display: none; }
+  .layout { display: block; }
+  .wrap { margin: 0 auto; }
+  .sec { break-inside: avoid-page; }
+}
+</style>
+<style>
+/* LeapShell site bar, added on publish */
+.ls-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: 0 1.25rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.ls-crumb { font-size: .8rem; color: var(--ink-3); white-space: nowrap; }
+.rail .ls-bar a { display: inline; padding: 0; border: 0; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
+.rail .ls-bar a:hover { background: none; color: var(--ink); text-decoration: underline; }
+.rail .ls-bar a.ls-home { font-weight: 700; color: var(--ink); }
+.ls-lang { display: flex; gap: .2rem; font: 500 .72rem var(--mono); }
+.rail .ls-lang a, .ls-lang span { font: inherit; padding: .18rem .45rem; border-radius: 4px; }
+.ls-lang span[aria-current] { background: var(--ink); color: var(--bg); }
+@media (max-width: 900px) { .ls-bar { padding: 0 16px .75rem; margin-bottom: .6rem; } }
+@media print { .ls-bar { display: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="rail">
+  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/">LeapShell</a> / <a href="/research/">研究</a></span><div class="ls-lang"><a href="/research/ai-shopping-agents/" hreflang="en" lang="en">EN</a><span aria-current="true">中文</span></div></div>
+  <div class="rail-label">AI 购物代理</div>
+  <nav>
+    <a href="#overview"><span class="n">–</span>概览</a>
+    <a href="#sec-01"><span class="n">01</span>问题与范围</a>
+    <div class="rail-group">现状</div>
+    <a href="#sec-02"><span class="n">02</span>真实需求</a>
+    <a href="#sec-03"><span class="n">03</span>谁表现好</a>
+    <a href="#sec-04"><span class="n">04</span>旅行与 B2B</a>
+    <a href="#sec-05"><span class="n">05</span>美国以外</a>
+    <div class="rail-group">机制</div>
+    <a href="#sec-06"><span class="n">06</span>接入路径</a>
+    <a href="#sec-07"><span class="n">07</span>协议</a>
+    <a href="#sec-08"><span class="n">08</span>Shopify 怎么做</a>
+    <a href="#sec-09"><span class="n">09</span>支付与记录</a>
+    <div class="rail-group">经济与权力</div>
+    <a href="#sec-10"><span class="n">10</span>Muse 合作结构</a>
+    <a href="#sec-11"><span class="n">11</span>渠道经济学</a>
+    <a href="#sec-12"><span class="n">12</span>平台开放度</a>
+    <a href="#sec-13"><span class="n">13</span>自建还是接入</a>
+    <a href="#sec-14"><span class="n">14</span>付费排序与品牌</a>
+    <a href="#sec-15"><span class="n">15</span>代理优化</a>
+    <div class="rail-group">风险与规则</div>
+    <a href="#sec-16"><span class="n">16</span>错单、欺诈与安全</a>
+    <a href="#sec-17"><span class="n">17</span>监管与法律</a>
+    <div class="rail-group">成因与走向</div>
+    <a href="#sec-18"><span class="n">18</span>各方得失</a>
+    <a href="#sec-19"><span class="n">19</span>长期走向</a>
+    <div class="rail-group">结论</div>
+    <a href="#sec-20"><span class="n">20</span>启示</a>
+    <a href="#sec-21"><span class="n">21</span>反方观点</a>
+    <a href="#sec-22"><span class="n">22</span>观察信号</a>
+    <a href="#sec-23"><span class="n">23</span>仍待验证</a>
+    <a href="#sources"><span class="n">↗</span>来源</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="切换深浅色">◐ theme</button>
+</aside>
+
+<main>
+<div class="wrap">
+
+<header id="overview" class="overview">
+  <div class="kicker">行业深度研究 · Question</div>
+  <h1>AI 购物代理与电商</h1>
+  <p class="subtitle">零售商与平台如何接入 Meta Muse 等 AI 购物代理、钱怎么分、谁在开放谁在封堵，以及这条渠道会走向哪里。写给需要为零售商、品牌或平台制定代理渠道策略的人。</p>
+  <div class="meta">
+    <span>As of <b class="asof">2026-12-03</b></span>
+    <span>109 个来源</span>
+    <span>约 60 分钟阅读</span>
+    <span>观点代表个人，所有数据来自公开来源</span>
+  </div>
+
+  <blockquote class="deck">AI 已在左右人们买什么，但还没接管结账。</blockquote>
+
+<p class="lede">这份报告回答一个策略问题：零售商、品牌或电商平台现在应该如何对待 AI 购物代理？报告先看需求和代理表现有多真实，以及旅行、企业采购和美国以外市场的进展（第 02–05 节）；再拆解代理怎么接入、用什么协议、怎么付款（第 06–09 节）；然后分析钱怎么分、平台为什么开放或封堵、零售商该自建还是接入、广告和品牌如何影响推荐、商家怎么被选中（第 10–15 节）；接着是错单、欺诈、安全与监管（第 16–17 节）；最后是各方的策略动机、长期走向、行动建议和观察信号（第 18–22 节），以及仍待验证的问题（第 23 节）。范围以美国市场为主；核心数据截至 2026 年感恩节到黑五这一周，其余部分补充至 2026-12-03，包括 Adobe 的 Cyber Monday 引流数据和 Forter 数据页 12 月 3 日的更新。</p>
+
+  <details class="method">
+    <summary>方法与口径</summary>
+    <ul>
+      <li>来源共 109 个，以一手资料为主：Meta、Amazon、Shopify 的财报电话会，SEC 文件，OpenAI、Google、Shopify、Walmart、Visa、Stripe、PayPal 的官方页面与条款，UCP 与 ACP 的规范和代码仓库，Forter 实时数据页；其余为主流科技与商业媒体、研究机构（Bain、Similarweb、Adobe 数据经媒体转述）和少量厂商博客。厂商博客和汇总页只在一手资料缺位时使用，均已标注。</li>
+      <li><strong>三个经常被混用的口径，本报告严格区分：</strong>①代理代为下单（agent 完成结账，Forter、Accertify、Bain 口径）；②AI 引流访问（用户从 AI 工具点击进入零售网站，Adobe、Similarweb 口径）；③AI 影响的销售（任何有 AI 推荐参与的购买，Salesforce 口径，本报告未采用）。Amazon 的 Alexa for Shopping 等零售商站内助手不在①②之内，单独列出。</li>
+      <li>已核查的冲突：Muse 在代理订单中的份额（51%/52%/53%）来自 Forter 不同的滚动窗口；Forter 的同比增长（115×、199× 与 204×）口径窗口不同，12 月 3 日更新后不再单列 ChatGPT Agent；Bain 的 0.4%/0.2% 是全球口径，而 Muse 只覆盖美国和加拿大，两者不能直接对照；Muse 用户数（250 万下载与 1,000 万设置）指标与时点不同；ChatGPT 4% 费率从未由 OpenAI 公布，属媒体转述；Gap 既被列为 Muse 合作方，又被报道"只许浏览、不许结账"。</li>
+<li>未能读取：Forbes 的 Muse 黑五实测（403）、Inc. 对 Jassy 的报道（403）、Adobe 黑五官方新闻稿和 AI 流量博客（超时，改用媒体转述）、Walmart 开发者页面（反爬验证）、Mastercard Agent Pay 官方页面（403）、Search Engine Land 的 AI 流量报道（403）、Amazon Business 官方博客（403）、Yahoo 的旅行报道（403）。Visa 核心规则第 4.1.23 节和 Worldpay 的责任分析只见 Chargeflow 转引；欧盟《数字公平法》依据律所和媒体解读，未读委员会原文。Fortune 报道中的模型名称疑似有误，产品级排名只给低置信度。流传的"AEO 占搜索预算 15%"出自一份自标"示意数据"的调查，未采用。</li>
+      <li>所有费率都不含支付处理费（通常为订单额的 2–3%），所有渠道都要额外支付这部分。</li>
+    </ul>
+  </details>
+
+  <div class="tldr">
+    <h4>Bottom line</h4>
+    <ul>
+      <li><strong>代理代为下单仍只占全球电商交易的 0.4%、金额的 0.2%，但增长超过百倍；按下单量 Muse 占一半以上，但没有一个代理足够可靠。</strong>
+        <span class="chip k-shift">变化</span> <span class="chip c-high">高</span>
+        <ul>
+          <li>Bain 估算 0.4% 交易、0.2% 金额<sup class="cite"><a href="#src-1">1</a></sup>；Forter 网络中代理订单同比增长 100 倍以上，黑五当周份额 Muse 53%、Grok 19%、ChatGPT 18%<sup class="cite"><a href="#src-2">2</a></sup>。</li>
+          <li>Visa 测试中代理失败率 42.8%，失败的运行里 54% 仍然下了单<sup class="cite"><a href="#src-3">3</a></sup>；代理订单的拒付率目前与人工订单几乎相同，但出错的成本默认由商家和持卡人承担<sup class="cite"><a href="#src-4">4</a><a href="#src-5">5</a></sup>。资源应按"期权"而非"主渠道"配置。</li>
+        </ul>
+      </li>
+      <li><strong>已经规模化的是 AI 影响的发现：AI 引流同比翻倍、转化率高 68%；但 AI 带来的流量仍只有自然搜索的约 1%，ASO 是 SEO 的延伸。</strong>
+        <span class="chip k-structure">结构</span> <span class="chip c-medium">中</span>
+        <ul>
+          <li>Adobe 黑五数据<sup class="cite"><a href="#src-6">6</a></sup>；ChatGPT 每周 17 亿次零售类提问<sup class="cite"><a href="#src-7">7</a></sup>；OpenAI 3 月放弃站内结账、回到做发现<sup class="cite"><a href="#src-8">8</a></sup>。</li>
+          <li>多项研究显示 AI 来源访问约为自然搜索的 1%<sup class="cite"><a href="#src-9">9</a></sup>；Google 明确说为生成式 AI 搜索做优化"仍然是 SEO"<sup class="cite"><a href="#src-10">10</a></sup>。</li>
+        </ul>
+      </li>
+      <li><strong>接入上，80% 的代理订单走无需商家配合的网页结账；协议分层且 UCP 与 ACP 正在趋同，Shopify 已默认把商家接入所有主流代理。</strong>
+        <span class="chip k-structure">结构</span> <span class="chip c-medium">中</span>
+        <ul>
+          <li>Forter 网络中 80% 的代理订单走商家网页，20% 走协议<sup class="cite"><a href="#src-2">2</a></sup>；ACP 在 2026 年补上了 UCP 发布时就有的能力协商、支付处理器和 MCP 绑定<sup class="cite"><a href="#src-11">11</a></sup>，Stripe、Meta 同时出现在两边<sup class="cite"><a href="#src-12">12</a><a href="#src-13">13</a></sup>。</li>
+          <li>Shopify 的代理渠道默认开启、新渠道自动加入<sup class="cite"><a href="#src-14">14</a></sup>。多数商家不必押注单一协议。</li>
+        </ul>
+      </li>
+      <li><strong>代理渠道的显性抽成几乎为零（0 到"小额"），而 Amazon 卖家仅佣金就约 15%、加上站内广告可达 30%；但成本正以广告的形式回来。</strong>
+        <span class="chip k-shift">变化</span> <span class="chip c-medium">中</span>
+        <ul>
+          <li>ChatGPT 当前不收费<sup class="cite"><a href="#src-15">15</a></sup>；Muse 只说会收"small fee"，比例未披露<sup class="cite"><a href="#src-16">16</a></sup>；Shopify 在条款里保留了按渠道收费的权利<sup class="cite"><a href="#src-17">17</a></sup>。</li>
+          <li>ChatGPT 自 2026 年 2 月起在免费层投放广告，Google 把广告和 Direct Offers 放进 AI Mode<sup class="cite"><a href="#src-18">18</a><a href="#src-19">19</a></sup>。我们认为长期模型不应假设渠道成本为零。</li>
+        </ul>
+      </li>
+      <li><strong>平台的分化取决于自己是否有强代理：Amazon 押注 4 亿用户的自家代理、封堵外部代理，Walmart 用账户授权有条件开放；代理拿不到真实卡号，付款身份落在钱包方或零售商手里。</strong>
+        <span class="chip k-structure">结构</span> <span class="chip c-high">高</span>
+        <ul>
+          <li>Amazon 封堵 Muse 与 Grok Bot、起诉 Perplexity，自家代理是 Alexa for Shopping<sup class="cite"><a href="#src-20">20</a><a href="#src-21">21</a></sup>；Walmart 的代理拿不到卡号，只能在用户授权的档案和额度内购买<sup class="cite"><a href="#src-22">22</a></sup>。</li>
+          <li>Link、Shop Pay、ChatGPT 钱包只给代理一次性卡号或令牌<sup class="cite"><a href="#src-23">23</a></sup>。谁成为默认钱包、谁持有购物记录，决定谁能收新的"过路费"。</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<section id="sec-01" class="sec">
+  <div class="sec-head"><span class="num">01</span><span class="label">问题与范围</span></div>
+  <h2>研究覆盖的问题都归到同一件事上：入口转向对话后，谁看到需求、谁决定排序、谁完成交易并承担风险</h2>
+  <p class="sec-lede">本研究服务于一个决策：零售商、品牌或电商平台现在应该如何对待 AI 购物代理。本节说明研究覆盖哪些问题、按什么口径、在什么范围内。</p>
+  <div class="prose">
+    <p>AI 购物代理改变的是零售的"入口"。过去，消费者在搜索引擎、市场平台或品牌官网做决定；现在，一部分决定在对话里完成。入口一换，三件事就要重新谈：谁看到消费者的需求（数据），谁决定展示哪个商品（排序），谁完成交易并承担风险（结账与责任）。研究覆盖的问题按这个逻辑分为五组：</p>
+    <ul>
+      <li><strong>需求有多真实</strong>：购物用例是不是真实需求，数字怎么读（第 02 节）；哪些个人代理表现好，用户实际怎么用（第 03 节）；旅行和企业采购走到了哪一步（第 04 节）；中国、印度等市场有何不同（第 05 节）。</li>
+      <li><strong>交易怎么完成</strong>：商家通过哪几条路进入代理（第 06 节）；各类协议有何异同、为什么会有这么多种（第 07 节）；Shopify 怎么把商家接入代理（第 08 节）；代理怎么付款，订单和购物记录存在哪里（第 09 节）。</li>
+      <li><strong>钱和排序怎么分</strong>：Muse 怎么收费（第 10 节）；代理渠道与其他渠道相比商家付出多少（第 11 节）；平台在封堵还是开放（第 12 节）；零售商该自建助手还是接入外部代理（第 13 节）；广告和品牌如何影响代理的推荐（第 14 节）；商家怎么被选中（第 15 节）。</li>
+      <li><strong>风险与规则</strong>：错单、欺诈和安全（第 16 节）；各地的监管与法律（第 17 节）。</li>
+      <li><strong>各方怎么选、往哪走</strong>：各参与方的得失（第 18 节）；长期走向（第 19 节）；启示、反方观点和观察信号（第 20–22 节）。</li>
+    </ul>
+    <p>有两个变量贯穿全篇，几乎每一节的结论都取决于它们：</p>
+    <ul>
+      <li><strong>身份、支付与责任</strong>：谁持有消费者的支付凭证和身份，代理买错了谁负责。这决定了谁能收新的"过路费"（第 07、09、12、16、17 节）。</li>
+      <li><strong>排序权</strong>：代理推荐谁，是否中立，能否被付费影响。这决定中小品牌在新渠道里是受益还是受损（第 03、10、14、15、18 节）。</li>
+    </ul>
+  </div>
+
+  <h3>研究范围</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">维度</th><th>覆盖</th><th>不覆盖或只作对照</th></tr></thead>
+      <tbody>
+        <tr><td><strong>地域</strong></td><td>美国市场为主；第 05 节简要比较中国和印度，第 17 节比较英国和欧盟的监管</td><td>其他市场未展开</td></tr>
+        <tr><td><strong>时间</strong></td><td>核心数据截至 2026-11-30（感恩节到黑五这一周）；协议、Shopify、支付、广告、风险与监管等内容补充至 2026-12-03；Cyber Monday 只补充了 Adobe 的引流数据和 Forter 12-03 的更新快照</td><td>Cyber Monday 的代理订单明细及之后的数据</td></tr>
+        <tr><td><strong>代理</strong></td><td>第三方个人代理：Meta Muse、ChatGPT（含代买代理 dots）、xAI Grok Bot、Google AI Mode / Gemini、Instinct（仅限邀请的创业公司个人代理，估值约 100 亿美元<sup class="cite"><a href="#src-34">34</a></sup>）、Claude、Microsoft Copilot 等</td><td>零售商自有助手（如 Alexa for Shopping、淘宝千问）不计入代理订单口径，作为对照组出现在多节，重点见第 02、05、12、13 节</td></tr>
+        <tr><td><strong>品类与交易</strong></td><td>面向消费者的实物零售为主；第 04 节简要覆盖旅行、本地服务和企业采购</td><td>金融服务、数字商品</td></tr>
+        <tr><td><strong>口径</strong></td><td>严格区分"代理代为下单"和"AI 引流访问"两种口径</td><td>"AI 影响的销售"口径过宽，未采用（见方法与口径）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>口径决定结论：同一个"AI 购物"，按代为下单看还不到 1%，按引流和影响看已经规模化。报告中的每个数字都标明了口径。</li>
+      <li>研究不能回答的问题：各家代理的具体成交金额（均未披露）；Muse 的确切费率（Meta 未公布）；Amazon 对外部代理的长期立场（诉讼仍在进行）。这些列入了第 22 节的观察信号；查过但仍没有可靠数据的问题列在第 23 节。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-02" class="sec">
+  <div class="sec-head"><span class="num">02</span><span class="label">真实需求</span></div>
+  <h2>需求是真实的，但集中在发现与零售商站内助手，代为结账仍不到 1%</h2>
+  <p class="sec-lede">"AI 购物有没有需求"的答案取决于口径。按影响发现看，已经很大；按站内助手看，已经最大；按代为结账看，还非常小，但增长最快。</p>
+
+  <h3>不同口径下的 AI 购物规模</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>口径</th><th>数字</th><th>衡量的是什么</th></tr></thead>
+      <tbody>
+        <tr><td><strong>代为结账：份额</strong></td><td>全球电商交易的 0.4%、金额的 0.2%<sup class="cite"><a href="#src-1">1</a></sup>；黑五 &lt; 1% 的购买，但 55% 的商家收到过<sup class="cite"><a href="#src-24">24</a></sup></td><td>代理完成结账的订单</td></tr>
+        <tr><td><strong>代为结账：增长</strong></td><td>Forter 网络中同比增长 100 倍以上（11/26–30 为 199×，12-03 更新的 Cyber Week 窗口为 204×）<sup class="cite"><a href="#src-2">2</a></sup></td><td>单一风控厂商网络，基数极低</td></tr>
+        <tr><td><strong>AI 引流</strong></td><td>黑五美国零售网站 AI 引流同比 +100%，转化率高 68%，每次访问收入高 126%<sup class="cite"><a href="#src-6">6</a></sup>；全球 AI 引流月均 7.7 亿次，同比 +117%，仍只占多数网站流量的低个位数比例<sup class="cite"><a href="#src-25">25</a></sup></td><td>从 AI 工具点进零售网站的访问</td></tr>
+        <tr><td><strong>对话中的购物意图</strong></td><td>ChatGPT 每周 17 亿次零售类提问<sup class="cite"><a href="#src-7">7</a></sup>；Muse 超过 25% 的周活用户购物，平均单笔超过 200 美元<sup class="cite"><a href="#src-16">16</a><a href="#src-26">26</a></sup></td><td>用户行为，不等于成交</td></tr>
+        <tr><td><strong>零售商站内代理</strong></td><td>Alexa for Shopping 12 个月 4 亿用户，互动量 +570%，使用者单笔多花 50%<sup class="cite"><a href="#src-21">21</a></sup>；Rufus 2025 年带来约 120 亿美元年化增量销售<sup class="cite"><a href="#src-27">27</a></sup></td><td>公司自报，归因模型未公开</td></tr>
+        <tr><td><strong>消费者信任</strong></td><td>只有 20–25% 的用户信任 AI 代为完成购买<sup class="cite"><a href="#src-1">1</a></sup></td><td>调查数据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>需求是真实的。Muse 上线约六周就有 1,000 万人设置了个人代理，其中四分之一以上用来购物<sup class="cite"><a href="#src-16">16</a></sup>，这是行为数据，不是调查数据。</li>
+      <li>从规模看，最大的 AI 购物场景是 Amazon 自家的助手（4 亿用户），而不是任何一个第三方代理。"代理改变电商"首先发生在零售商自己的 App 里。</li>
+      <li>代为结账占 0.4%，信任度只有 20–25%。<span class="est">estimate</span> Fermi 校验（假设较软）：1,000 万设置用户中假设一半是周活，其中约 25% 购物，每人每年 3–6 单、每单约 200 美元，Muse 一年约 8–15 亿美元；按 Muse 约占代理订单一半推算，美加的第三方代理合计约 15–30 亿美元/年。Bain 的 0.2% 是全球口径，按全球电商约 6–7 万亿美元计约为 120–140 亿美元，是美加第三方代理的 4–9 倍。差额可能来自中国等市场的平台内代理（第 05 节），但 Bain 没有公布口径，所以两组数字不能互相印证。</li>
+    </ul>
+  </div>
+<h3>AI 引流的增长和转化：数字怎么读</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>时间</th><th class="num">AI 引流同比</th><th class="num">转化率相对非 AI 流量</th><th class="num">每次访问收入</th></tr></thead>
+      <tbody>
+        <tr><td>2026 年 3 月（Q1 增速）</td><td class="num">+393%</td><td class="num">+42%</td><td class="num">+37%</td></tr>
+        <tr><td>2026 年 5 月</td><td class="num">+138%</td><td class="num">+54%</td><td class="num">—</td></tr>
+        <tr><td>2026 年 7 月</td><td class="num">+62%</td><td class="num">+60%</td><td class="num">+53%</td></tr>
+        <tr><td>2026 年黑五</td><td class="num">+100%</td><td class="num">+68%</td><td class="num">+126%</td></tr>
+        <tr><td>2026 年 Cyber Monday</td><td class="num">+91%</td><td class="num">+72%</td><td class="num">+103%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>均为 Adobe Analytics 对美国零售网站的统计，基于超过 1 万亿次访问；3 月数据经 Zero Click 转引<sup class="cite"><a href="#src-28">28</a></sup>，5 月、7 月数据经 Digital Commerce 360 转述<sup class="cite"><a href="#src-29">29</a><a href="#src-30">30</a></sup>，黑五数据见上表<sup class="cite"><a href="#src-6">6</a></sup>，Cyber Monday 数据来自 Adobe 2026-12-01 的新闻稿，当天美国线上销售额 156 亿美元，同比 +9.5%<sup class="cite"><a href="#src-103">103</a></sup>。Adobe 未公布 AI 流量占总流量的比例。Shopify 的口径：2026 年一季度 AI 带来的订单同比增长近 13 倍，转化率比自然搜索高近 50%<sup class="cite"><a href="#src-31">31</a></sup>。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>月度增速随基数变大在放缓（3 月 +393% → 7 月 +62%），转化优势却在扩大（+42% → +60%），7 月已是 AI 流量连续第 11 个月在转化上跑赢其他流量<sup class="cite"><a href="#src-30">30</a></sup>。黑五 +100%、Cyber Monday +91% 是大促单日的同比，不能直接和月度增速比较；但大促日的转化优势（+68%、+72%）延续了同一趋势，一年前 Cyber Monday 的转化优势只有 17%<sup class="cite"><a href="#src-103">103</a></sup>。</li>
+      <li>这些数字有三个盲区。第一，只统计有点击的路径：代理直接下单、用户看完推荐后自己去搜索或去 Amazon 购买，都不会被算作 AI 引流<sup class="cite"><a href="#src-28">28</a></sup>。第二，Shopify 把 Google AI Overviews 带来的访问算作自然搜索，AI 的份额被低估<sup class="cite"><a href="#src-31">31</a></sup>。第三，转化率高主要是选择效应，不能证明 AI 带来了增量。可靠的衡量方法是留出对照组，比如按地区或时间暂停某个代理渠道，比较前后差异<sup class="cite"><a href="#src-28">28</a></sup>。</li>
+      <li>零售网站本身也拖了后腿：Adobe 的检测显示，零售商首页约 39% 的内容大模型读不到，杂货类最差<sup class="cite"><a href="#src-30">30</a></sup>。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-03" class="sec">
+  <div class="sec-head"><span class="num">03</span><span class="label">谁表现好</span></div>
+  <h2>按下单量是 Muse 领先，按发现影响力是 ChatGPT，按能力测试 Google 与 Meta 并列</h2>
+  <p class="sec-lede">"表现好"至少有三个标准：实际下单量、对购买的影响力、完成任务的能力。三个标准下的赢家并不相同。</p>
+
+  <figure class="bars">
+    <figcaption><h3>各代理在 AI 代理订单中的份额</h3><span class="unit">Forter 网络，代理订单份额 %，2026-11-23 至 11-29；柱长以最高值（53%）为满格</span></figcaption>
+    <div class="bar-row"><span class="bar-label">Meta Muse</span><span class="bar-track"><span class="bar" style="--v:100%"></span></span><span class="bar-val">53%</span></div>
+    <div class="bar-row"><span class="bar-label">xAI Grok</span><span class="bar-track"><span class="bar" style="--v:36%"></span></span><span class="bar-val">19%</span></div>
+    <div class="bar-row"><span class="bar-label">ChatGPT</span><span class="bar-track"><span class="bar" style="--v:34%"></span></span><span class="bar-val">18%</span></div>
+    <div class="bar-row"><span class="bar-label">Instinct</span><span class="bar-track"><span class="bar" style="--v:11%"></span></span><span class="bar-val">6%</span></div>
+    <div class="bar-row"><span class="bar-label">ChatGPT Agent</span><span class="bar-track"><span class="bar" style="--v:4%"></span></span><span class="bar-val">2%</span></div>
+    <div class="bar-row"><span class="bar-label">Google</span><span class="bar-track"><span class="bar" style="--v:4%"></span></span><span class="bar-val">2%</span></div>
+  </figure>
+  <div class="tbl-note"><p>¹ 来源：Forter<sup class="cite"><a href="#src-2">2</a></sup>。90 天窗口（9/1–11/29）的份额为：Muse 47%、ChatGPT 25%、Grok 15%、Instinct 8%、ChatGPT Agent 3%、Google 2%。Accertify 的黑五样本中，Muse 约占七成<sup class="cite"><a href="#src-24">24</a></sup>。不含 Amazon 等零售商站内助手。Forter 数据页 12 月 3 日更新后，近 7 天（11/26–12/2）的份额为 Muse 52%、ChatGPT 19%、Grok 18%、Instinct 10%、Google 1%，Muse 领先的格局不变，ChatGPT 与 Grok 的第二、三名互换；更新后 ChatGPT 的协议结账和代理模式合并计为 ChatGPT，不再单列 ChatGPT Agent<sup class="cite"><a href="#src-2">2</a></sup>。上图快照分列两者时未说明依据，较可能分别对应协议结账和代理模式（推断）。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>Muse 的领先来自三点：分发（Meta 的用户入口）、支付凭证（Stripe Link 与 Shop Pay 已经绑定）、浏览器加目录的双来源。这三点都和模型能力无关。</li>
+      <li>ChatGPT 的份额低估了它的影响力：OpenAI 主动退出了站内结账，大量 ChatGPT 推荐最终由用户自己去商家网站下单，这部分计入 Adobe 的引流数据，而不计入 Forter 的代理订单。</li>
+      <li>Perplexity 没有出现在 Forter 的榜单中。它虽然最早做购物代理，但被 Amazon 诉讼牵制，分发也有限。</li>
+    </ul>
+  </div>
+
+  <h3>主要购物代理对比</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>代理</th><th>规模信号</th><th>能力信号</th><th>主要短板</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Meta Muse</strong></td><td>1,000 万+ 设置，&gt;25% 周活用户购物<sup class="cite"><a href="#src-16">16</a></sup>；代理订单份额第一</td><td>Visa 测试中 Meta 的代理与 Google 并列最高（82%）<sup class="cite"><a href="#src-32">32</a></sup></td><td>被 Amazon 封堵；有订单 17 小时后被取消的案例<sup class="cite"><a href="#src-33">33</a></sup>；排序偏向知名商家</td></tr>
+        <tr><td><strong>ChatGPT / ChatGPT Agent</strong></td><td>每周 17 亿次零售类提问<sup class="cite"><a href="#src-7">7</a></sup>；代理订单份额 18% + 2%</td><td>Visa 测试中 OpenAI 的代理排第 6（64%）<sup class="cite"><a href="#src-32">32</a></sup></td><td>已退出站内结账，变现靠发现层</td></tr>
+        <tr><td><strong>xAI Grok</strong></td><td>代理订单份额 19%，排第二</td><td>无公开测试数据</td><td>10 月被 Amazon 封堵<sup class="cite"><a href="#src-20">20</a></sup></td></tr>
+        <tr><td><strong>Instinct</strong></td><td>CEO 称年化交易额接近 10 亿美元，其中一半以上是旅行<sup class="cite"><a href="#src-34">34</a></sup></td><td>无公开测试数据</td><td>仅限邀请；未经请求推荐商品引发用户反感</td></tr>
+        <tr><td><strong>Google（AI Mode / Gemini）</strong></td><td>代理订单份额 2%，客单价最低（116 美元）<sup class="cite"><a href="#src-2">2</a></sup></td><td>Visa 测试并列最高（82%）<sup class="cite"><a href="#src-32">32</a></sup></td><td>UCP 结账只对部分商家开放<sup class="cite"><a href="#src-35">35</a></sup></td></tr>
+        <tr><td><strong>Claude（Anthropic）</strong></td><td>未出现在 Forter 榜单；2026-04-23 起通过连接器接入 Instacart、Booking.com、Uber Eats 等<sup class="cite"><a href="#src-106">106</a></sup></td><td>Visa 测试中 Anthropic 的代理排第 3（76%）<sup class="cite"><a href="#src-32">32</a></sup></td><td>Instacart 连接器只建购物车，下单回到 Instacart 完成，仅限美国<sup class="cite"><a href="#src-107">107</a></sup>；代为预订或购买前会先确认<sup class="cite"><a href="#src-106">106</a></sup></td></tr>
+        <tr><td><strong>Microsoft Copilot</strong></td><td>未出现在 Forter 榜单；Copilot Checkout 在 Copilot.com 和手机 App 的对话内结账<sup class="cite"><a href="#src-105">105</a></sup></td><td>无公开测试数据</td><td>只对面向美国买家的英语商家开放；Shopify 商家自动加入<sup class="cite"><a href="#src-105">105</a></sup></td></tr>
+        <tr><td><strong>Alexa for Shopping（Amazon 自有）</strong></td><td>12 个月 4 亿用户<sup class="cite"><a href="#src-21">21</a></sup></td><td>无第三方测试</td><td>只在 Amazon 内购物</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Visa 的新闻稿没有公布各模型的名称，只给出最高 82.2%、最低 28.9%、平均 57.2%<sup class="cite"><a href="#src-3">3</a></sup>。按公司归属的排名来自 Fortune，其中的模型名称疑似有误，因此只给低置信度。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>目前没有一个代理足够可靠：最好的模型三次运行全部成功的比例也只有 34.2%<sup class="cite"><a href="#src-3">3</a></sup>。Visa 的测试显示，能主动追问出隐藏需求的模型，通过率是 70.2%，追问最少的只有 44.4%。"会追问"比"会点按钮"更重要。</li>
+      <li>对商家来说，"哪个代理最好"不如"哪个代理带来订单"重要。把代理订单和 ChatGPT 引到商家网站的订单合起来看，按今天的数据，优先级大致是 Muse ≈ ChatGPT &gt; Grok &gt; 其他。这个格局在 3 个月内就形成了，变化也会很快。</li>
+    </ul>
+  </div>
+  <h3>三家代理实际怎么购物</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">代理</th><th>用户怎么用</th><th>确认与支付</th><th>能进哪些店</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Meta Muse</strong><span class="sub">用户端免费</span></td><td>说出需求和预算，Muse 搜索比价后给出候选，可在设置里选"每次都问"或"总是允许"<sup class="cite"><a href="#src-23">23</a></sup></td><td>每笔购买前请用户批准；推荐用 Stripe Link（每笔一个新卡号），也支持 Shop Pay<sup class="cite"><a href="#src-23">23</a></sup></td><td>11 月 25 日起可通过 Walmart Agent Gateway 下单<sup class="cite"><a href="#src-23">23</a></sup>；Sephora 开放；Coach、Gap 只能浏览；Amazon、Kohl's 封堵或限制<sup class="cite"><a href="#src-20">20</a></sup></td></tr>
+        <tr><td><strong>xAI Grok Bot</strong><span class="sub">需订阅 SuperGrok</span></td><td>像发短信一样把想要的东西发给它，由它搜索、比价、下单并发回收据<sup class="cite"><a href="#src-36">36</a></sup>；Deal Watcher 可盯价，但不经同意不会买<sup class="cite"><a href="#src-23">23</a></sup></td><td>批准确认卡后才发一次性虚拟卡<sup class="cite"><a href="#src-37">37</a></sup>，可用 Link、X Money 或 Shop Pay<sup class="cite"><a href="#src-23">23</a></sup></td><td>10 月被 Amazon 封堵<sup class="cite"><a href="#src-20">20</a></sup>；其他商家未见公开名单</td></tr>
+        <tr><td><strong>ChatGPT</strong><span class="sub">发现功能全员可用；dots 代买仅限美国 Pro</span></td><td>以发现和比较为主：上传图片找相似款，对话中缩小范围，商品卡片并排显示价格、评价和特点<sup class="cite"><a href="#src-8">8</a></sup></td><td>多数订单在内置浏览器里的商家结账页完成<sup class="cite"><a href="#src-8">8</a></sup>。11 月 13 日起，代理 dots 可用 ChatGPT 钱包代付，每笔需 Face ID 或指纹确认<sup class="cite"><a href="#src-23">23</a></sup></td><td>Target、Sephora、Nordstrom、Lowe's、Best Buy、Home Depot、Wayfair 与 Shopify 商家接入发现；Walmart 有自己的 ChatGPT app，支持账户关联和会员权益<sup class="cite"><a href="#src-8">8</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Grok Bot 的流程主要来自二手报道和马斯克的帖子，未见 xAI 官方文档。付款机制详见第 09 节。本表与下表为 2026-12-01 补充。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>三家的结账骨架已经趋同：用户逐笔批准，支付方发一次性卡号，代理和商家都看不到真实卡号。差异在入口（社交 app、短信式对话、聊天助手）和能进哪些店。</li>
+      <li>ChatGPT 的主力仍是"决定买什么"，代为下单只开放给少数付费用户。这和它在 Forter 代理订单里份额不高、但在引流数据里影响很大是一致的。</li>
+    </ul>
+  </div>
+
+  <h3>公开的实测案例</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">案例</th><th>任务</th><th>过程</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Reuters 记者测 Muse</strong><span class="sub">2026-11-09 至 11-20</span></td><td>预算 200 美元，给五位虚构家人买礼物，11 月 23 日前送到</td><td>买到 Lowe's 抱枕 32.64 美元、Dick's 的 Nike 球鞋 68 美元、Best Buy 耳机 33.73 美元、Michaels 益智方块，以及 Sephora 的一笔购买，共五件。结账碰壁 11 次：Ulta 一套 25.99 美元护肤品试三次失败，改在 Sephora 完成购买；Walmart 要求登录，改去 Michaels；Kohl's 不支持代理下单；Target 无法检索；Amazon 封堵。Muse 自定 60 美元球鞋上限，起初只推荐 Skechers<sup class="cite"><a href="#src-38">38</a></sup></td><td>两件按时送到，两件晚一天，一件报道时仍未送到<sup class="cite"><a href="#src-38">38</a></sup></td></tr>
+        <tr><td><strong>Toronto Star 记者测 Muse</strong><span class="sub">黑五当天</span></td><td>预算 300 美元购物</td><td>Muse 能比价、计入额外费用、自动用优惠券<sup class="cite"><a href="#src-39">39</a></sup></td><td>未能独立完成结账；记者接管浏览器后很快买成，因为大部分信息已填好<sup class="cite"><a href="#src-39">39</a></sup></td></tr>
+        <tr><td><strong>普通用户用 Muse</strong><span class="sub">2026 年 11 月</span></td><td>在 AutoZone 买雨刮器；给孩子找 Jellycat 章鱼玩偶</td><td>雨刮器订单经用户批准后下单；玩偶推荐了一家"打 2.5 折"、查不到任何评价的陌生店铺<sup class="cite"><a href="#src-33">33</a></sup></td><td>雨刮器订单约 17 小时后被取消，原因不明，Muse 建议用户"自己去 Amazon 下单"<sup class="cite"><a href="#src-33">33</a></sup></td></tr>
+        <tr><td><strong>OpenAI 官方示例</strong><span class="sub">2026-03-24</span></td><td>上传一件衬衫照片，请 ChatGPT 找类似的短袖衬衫</td><td>给出 Abercrombie、Bonobos、Club Room、Nordstrom、Faherty 五款并排对比<sup class="cite"><a href="#src-8">8</a></sup></td><td>用户跳转到商家结账页自行购买</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Reuters 原文写明 Ulta 失败后在 Sephora 完成了一笔购买，但没有说明买的是什么、花了多少；有二手转述称是护肤套装，原文未确认。原文也没有给出总花费。Toronto Star 的测试只读到 Fintechnize 的转述。截至补充时，未见 Grok Bot 或 ChatGPT dots 有写明商品、价格和结果的公开实测，马斯克称 Grok Bot 能"找到、结账、下单、发回收据"的帖子没有给出具体商品<sup class="cite"><a href="#src-36">36</a></sup>。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>失败多数来自商家一侧，而不是代理的能力：登录要求、反爬措施、明确禁止代理下单。Reuters 的测试早于 Walmart 开放网关，同样的流程现在在 Walmart 已经能走通。</li>
+      <li>代理会自己分配预算、筛选品牌，这会直接决定哪些商品能被看到：60 美元的上限让 Nike 和 Adidas 一开始就没有出现。这是第 01 节"排序权"问题的一个具体例子。</li>
+      <li>用户大多还是把最后一步留给自己。Salesforce 调查的 2,500 多人中，用过代理的人里只有 19% 让代理完成过购买，27% 说代理买过太贵的东西<sup class="cite"><a href="#src-23">23</a></sup>。</li>
+      <li>出错的责任基本落在用户身上，商家条款和卡组织规则见第 16 节。</li>
+    </ul>
+  </div>
+
+</section>
+
+<section id="sec-04" class="sec">
+  <div class="sec-head"><span class="num">04</span><span class="label">旅行与 B2B</span></div>
+  <h2>旅行和企业采购规则明确、客单价高，被各方当作代理的先行场景，但旅行里的代理订单同样不到 1%</h2>
+  <p class="sec-lede">非实物品类和企业采购不在本报告的核心范围内，但它们可能比日常零售更早跑通代理交易，也会先暴露代理对中间商的冲击。</p>
+
+  <h3>旅行与本地服务：谁能订、怎么订</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">代理</th><th>能做什么</th><th>谁是卖方、怎么付款</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Google AI Mode</strong></td><td>2026-08-27 起在美国可直接订酒店，首批伙伴包括 Hilton、Marriott、IHG、Wyndham、Choice、Booking.com、Expedia 等；美国自 2025 年 8 月起可订餐厅<sup class="cite"><a href="#src-40">40</a><a href="#src-41">41</a></sup></td><td>用户在对话内用 Google Pay 付款，酒店或 OTA 是卖方；其他酒店将通过 UCP 接入，目前只能排队<sup class="cite"><a href="#src-41">41</a></sup></td></tr>
+        <tr><td><strong>ChatGPT</strong></td><td>Booking.com、Expedia 自 2025 年 10 月以 app 形式进入 ChatGPT（欧洲经济区、瑞士、英国除外）；OpenTable、Uber 等在"即将上线"名单中<sup class="cite"><a href="#src-42">42</a></sup></td><td>由 OTA 的 app 完成交易，OTA 是卖方<sup class="cite"><a href="#src-40">40</a></sup></td></tr>
+        <tr><td><strong>Meta Muse</strong></td><td>机票经 Duffel（500 多家航司），酒店经浏览器和 2026-09-22 起的 Expedia 合作；能给不支持在线预订的餐厅打电话<sup class="cite"><a href="#src-41">41</a></sup></td><td>一次性 Stripe 卡付款。Skift 抽测时，Muse 在 Hilton、Marriott、Hyatt 网站的选房步骤出错<sup class="cite"><a href="#src-40">40</a></sup></td></tr>
+        <tr><td><strong>Instinct</strong></td><td>年化交易额接近 10 亿美元，一半以上来自旅行<sup class="cite"><a href="#src-34">34</a></sup></td><td>仅限邀请</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Google 的伙伴名单在不同报道中略有出入。规模数据：Booking 的 CFO 在 2026-08-04 财报会上说，来自大模型的流量（含付费与免费）"远低于间夜量的 1%"；Expedia CEO 称代理流量"仍然很小"（均据 Conduit 引述）<sup class="cite"><a href="#src-40">40</a></sup>。信任度：Skift 调查中只有 2% 的休闲旅客愿意让 AI 独立订行程，Expedia 调查为 8%<sup class="cite"><a href="#src-41">41</a></sup>。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>旅行是代理冲击中间商的第一个样本。OTA 抽取约 14.5% 的预订额（Booking 2025 年，据 Conduit 引述年报），在年报中把代理列为"去中介化"风险<sup class="cite"><a href="#src-40">40</a></sup>；酒店集团则把代理看作绕开 OTA 的机会，IHG 说经 AI Mode 的预订"仍按直订处理"<sup class="cite"><a href="#src-40">40</a></sup>。</li>
+      <li>OTA 的应对和零售商一致：两条路一起走。Booking 参与了 OpenAI 的按点击付费测试，Expedia 自称是 ChatGPT 广告产品的早期用户；同时它们的自家助手"目前没有带来转化"（据 Conduit 引述财报会）<sup class="cite"><a href="#src-40">40</a></sup>。</li>
+    </ul>
+  </div>
+
+  <h3>企业采购：代理进入现有的审批流程</h3>
+  <p>Amazon Business 在 2026 年 10 月底的 Reshape 大会上发布了代理采购：企业的采购系统把采购政策、预算、历史订单等信息传给 Amazon Business，后者返回带价格、库存、交期和批量折扣的推荐，采购人员仍在自己的采购系统里提交审批，原有的审批流程和控制不变。Procurify、Lio 正在试点，ORO Labs、Ramp、Vroozi、Zip 计划接入；SAP 是 UCP 的 B2B 扩展伙伴之一，该扩展覆盖请购、审批、采购订单、发票和对账，仍在开发中<sup class="cite"><a href="#src-43">43</a></sup>。UCP 于 2026-11-13 开始组建 B2B 采购技术委员会<sup class="cite"><a href="#src-12">12</a></sup>；相比之下，Shopify 的代理渠道目前只支持直面消费者的销售<sup class="cite"><a href="#src-44">44</a></sup>。</p>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>企业采购天然具备消费零售缺的东西：明确的规则（政策、预算、审批）和已经存在的授权链条。这让"代理按规则下单、人只做审批"更容易落地，也解释了为什么 UCP 很快把 B2B 列入议程。</li>
+      <li><span class="judg">view</span> Amazon 在消费端封堵外部代理，在企业端则主动把自己的商品目录接入别人的采购系统。两者逻辑一致：它要掌控的是"谁替买家做选择"这一层。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-05" class="sec">
+  <div class="sec-head"><span class="num">05</span><span class="label">美国以外</span></div>
+  <h2>中国的代理购物已到亿级用户，靠的是超级 App 同时掌握目录、支付和物流；印度则先在支付层为代理开口子</h2>
+  <p class="sec-lede">本报告以美国为主。中国和印度提供了两种不同的路径，可以帮助判断美国格局里哪些是结构性的，哪些只是阶段性的。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">市场</th><th>谁在做、怎么做</th><th>规模信号</th></tr></thead>
+      <tbody>
+        <tr><td><strong>中国：阿里巴巴</strong></td><td>2026-05-11 把千问 App 接入淘宝天猫全部 40 亿以上商品，用户在对话里浏览、比价、下单、管理物流和售后；淘宝内另有千问购物助手，可设 30 天价格追踪，到价自动下单<sup class="cite"><a href="#src-45">45</a></sup></td><td>自千问 App 上线以来，2.5 亿用户通过其代理功能首次体验了 AI 购物（含电商以外的服务）；同季 AI 应用部门经调整 EBITA 亏损 138.6 亿元人民币，部分源于千问的推理成本<sup class="cite"><a href="#src-46">46</a></sup></td></tr>
+        <tr><td><strong>中国：其他平台</strong></td><td>京东的京言购物助手；美团把 AI 助手放到导航栏中心；字节跳动、腾讯也在各自的超级 App 中嵌入代理<sup class="cite"><a href="#src-47">47</a></sup></td><td>支付宝 2 月单周处理 1.2 亿笔代理交易；京言用户超过 5,000 万（均为单一媒体来源）<sup class="cite"><a href="#src-47">47</a></sup></td></tr>
+        <tr><td><strong>印度</strong></td><td>Razorpay、NPCI 与 OpenAI 在 ChatGPT 里试点 UPI 支付；2026 年 2 月 NPCI 与 Anthropic 在 Claude 里封闭测试，用户可授权代理在 1.5 万卢比上限内下单，商户包括 BigBasket、Zomato、Swiggy Instamart<sup class="cite"><a href="#src-48">48</a></sup></td><td>NPCI 计划推出"统一代理协议"，基于 UPI Circle 和 Reserve Pay，让用户在预设额度内委托代理付款、不必逐笔确认；首先用于小额高频的日用品购买（正式发布未经核实）<sup class="cite"><a href="#src-49">49</a></sup></td></tr>
+        <tr><td><strong>美国公司的海外扩张</strong></td><td>Amazon 的 Alexa for Shopping 已在 13 个国家上线<sup class="cite"><a href="#src-50">50</a></sup>；Muse 于 2026 年 11 月进入英国<sup class="cite"><a href="#src-51">51</a></sup>；ChatGPT 广告已进入英国、墨西哥、巴西、日本、韩国<sup class="cite"><a href="#src-18">18</a></sup></td><td>欧洲的监管见第 17 节</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>阿里巴巴的 2.5 亿是自千问 App 上线以来的累计首次体验人数，不是月活或交易数，也不能与媒体报道的"春节期间 1.4 亿次首次 AI 购物体验"相加。阿里巴巴未披露代理带来的交易额。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>中国是第 19 节"零售商自有代理主导"情景的现实样本：目录、支付、物流和代理都在同一家公司，代理不需要"接入"任何人，也就没有美国那种开放与封堵之争。代价是平台自我优待的问题，监管尚未处理<sup class="cite"><a href="#src-47">47</a></sup>。</li>
+      <li>印度说明身份与授权这一层可以由公共支付基础设施来定义："额度内委托、不逐笔确认"的模型，可能比美国由卡组织和钱包方各自推进的方案更快落地。</li>
+      <li>对美国零售商，不宜直接类比中国的数字：中国的代理购物多在平台内部完成，更接近 Amazon 的 Alexa for Shopping，而不是 Muse 这类跨平台代理。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-06" class="sec">
+  <div class="sec-head"><span class="num">06</span><span class="label">接入路径</span></div>
+  <h2>四条接入路径并存，但八成代理订单走的是无需商家配合的网页结账</h2>
+  <p class="sec-lede">商家可以通过平台分发、开放协议或自建网关接入代理。但目前订单量最大的路径，是代理像人一样直接操作商家网页。各类协议的分层与异同见第 07 节。</p>
+
+  <h3>商家接入 AI 代理的四条路径</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">路径</th><th>怎么接</th><th>结账在哪里、谁是卖方</th><th>代表</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>① 平台聚合分发</strong><span class="sub">商家几乎零开发</span></td>
+          <td>电商平台把全部商家的商品目录统一分发给多个代理。Shopify 对符合条件的店铺默认开启，渠道包括 ChatGPT、Google AI Mode/Gemini、Microsoft Copilot 和 Meta（含 Muse）<sup class="cite"><a href="#src-15">15</a></sup></td>
+          <td>在代理界面里的 Shopify 结账，或跳转到商家站点结账；商家仍是卖方（seller of record）<sup class="cite"><a href="#src-17">17</a></sup></td>
+          <td>Shopify Agentic Storefronts、Shop MCP（据厂商博客，2026-10-13 开放，覆盖 10 亿+ 商品<sup class="cite"><a href="#src-52">52</a></sup>）、commercetools AI Hub 向 Muse 推送目录<sup class="cite"><a href="#src-53">53</a></sup></td>
+        </tr>
+        <tr>
+          <td><strong>② 开放协议</strong><span class="sub">标准化的发现与结账接口</span></td>
+          <td>商家按协议暴露商品、价格、库存和结账能力。Google 的 UCP 由 Shopify、Etsy、Wayfair、Target、Walmart 共同制定<sup class="cite"><a href="#src-54">54</a></sup>；OpenAI 的 ACP 已转为"发现层"<sup class="cite"><a href="#src-8">8</a></sup></td>
+          <td>结账在 Google 的界面上完成，商家仍是 merchant of record；目前只对部分商家开放，限美国、加拿大、澳大利亚<sup class="cite"><a href="#src-35">35</a></sup></td>
+          <td>Google UCP（AI Mode、Gemini）、OpenAI ACP、PayPal × Perplexity Instant Buy<sup class="cite"><a href="#src-55">55</a></sup></td>
+        </tr>
+        <tr>
+          <td><strong>③ 零售商自建网关 / 直连</strong><span class="sub">大零售商自己定规则</span></td>
+          <td>零售商开放自己的代理接口，由零售商挑选商品、设定规则。Walmart Agent Gateway 基于 MCP，为每个代理建立档案，支持消费限额和人工确认，且不向代理提供银行卡信息<sup class="cite"><a href="#src-56">56</a></sup></td>
+          <td>零售商自己的系统；违规代理可被封禁<sup class="cite"><a href="#src-57">57</a></sup></td>
+          <td>Walmart Agent Gateway；Muse 与 Walmart、Best Buy、Sephora、Wayfair、Expedia 等的直连 connector<sup class="cite"><a href="#src-58">58</a></sup>；Walmart 在 ChatGPT 内的应用<sup class="cite"><a href="#src-8">8</a></sup></td>
+        </tr>
+        <tr>
+          <td><strong>④ 浏览器代理</strong><span class="sub">无需商家配合</span></td>
+          <td>代理用自己的浏览器打开商家网页、加购、填表、付款。Muse 同时使用浏览器、Meta 商品目录和 Facebook Marketplace 三个来源<sup class="cite"><a href="#src-59">59</a></sup></td>
+          <td>商家自己的网页结账；商家往往不知道下单的是代理，因为 Muse 与 Instinct 浏览时不表明自己的身份<sup class="cite"><a href="#src-60">60</a></sup></td>
+          <td>Muse 浏览器、Grok、Instinct、ChatGPT Agent、Perplexity Comet</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>注：一个代理通常同时使用多条路径。Muse 既读取 Shopify 目录、走零售商 connector，也用浏览器访问开放网页。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>从①到④，商家的控制力依次下降，接入门槛也依次下降。中小商家主要靠①，大零售商倾向③，代理公司为了覆盖面依赖④。</li>
+      <li>订单量的实际分布与"理想架构"相反：Forter 网络中，2026-11-23 这一周 80% 的代理订单走商家网页结账，只有 20% 走协议（ChatGPT 用 ACP，Google 用 UCP）。而在 9 月 7 日那一周，网页结账只占 15%<sup class="cite"><a href="#src-2">2</a></sup>。</li>
+      <li>变化的原因是 Muse 在 9 月 8 日上线，它主要走浏览器路径。换句话说，现在量最大的路径，恰恰是商家没有签约、往往也识别不出来的那一条。这正是平台开放与封堵之争的焦点（第 12 节）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-07" class="sec">
+  <div class="sec-head"><span class="num">07</span><span class="label">协议</span></div>
+  <h2>协议分成连接、商务、授权、身份四层，真正正面竞争的只有 UCP 和 ACP，而且两者正在趋同</h2>
+  <p class="sec-lede">理解分层，才能判断商家需要接什么、不必急着接什么。协议之争对多数商家的影响，会被 Shopify 这类平台吸收。</p>
+
+  <h3>协议栈：MCP、UCP、ACP、AP2、TAP 和零售商网关各管一层</h3>
+  <p>这些名字常被放在一起比较，但它们大多不在同一层竞争。一笔代理订单要依次回答四个问题：代理怎么连上商家的系统，商品和结账用什么格式表达，用户到底授权了什么，来访的到底是谁。每类协议只回答其中一两个。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">协议</th><th>回答什么问题</th><th>发起方与治理</th><th>关键机制</th><th>现状</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MCP</strong><span class="sub">连接层</span></td><td>AI 应用怎么调用外部工具和数据。通用协议，不是专为电商设计</td><td>Anthropic 于 2024 年 11 月推出；2025-12-09 捐给 Linux Foundation 下的 Agentic AI Foundation，由 Anthropic、Block、OpenAI 联合发起<sup class="cite"><a href="#src-61">61</a></sup></td><td>商家或平台把搜索、加购、下单包装成"工具"，任何支持 MCP 的代理都能调用</td><td>超过 1 万个公开 MCP 服务器，ChatGPT、Gemini、Copilot 等均已支持（2025 年 12 月数据）<sup class="cite"><a href="#src-61">61</a></sup>。UCP、ACP 和 Walmart 网关都把它当作传输方式之一</td></tr>
+        <tr><td><strong>UCP</strong><span class="sub">商务层</span></td><td>商品目录、购物车、结账、订单、账户关联用什么统一格式表达，让商家"接一次、对所有代理"</td><td>Google 与 Shopify 共同开发，2026-01-11 发布<sup class="cite"><a href="#src-62">62</a><a href="#src-63">63</a></sup>；Apache 2.0 开源。治理委员会常任成员为 Google、Shopify，Stripe 于 2026 年 4 月加入；技术委员会 16 席，含 Amazon、Meta、Microsoft、Salesforce<sup class="cite"><a href="#src-12">12</a></sup></td><td>商家在 <code>/.well-known/ucp</code> 发布能力清单；代理与商家取双方能力的交集（能力协商）；支付通过可插拔的"支付处理器"接入，如 Google Pay、Shop Pay、AP2 授权凭证<sup class="cite"><a href="#src-64">64</a></sup></td><td>最新版本 2026-08-25；已扩展到酒店、餐饮的草案<sup class="cite"><a href="#src-12">12</a></sup>。Google AI Mode 和 Gemini 的结账是首个实现<sup class="cite"><a href="#src-62">62</a></sup>，目前只对部分商家开放<sup class="cite"><a href="#src-35">35</a></sup></td></tr>
+        <tr><td><strong>ACP</strong><span class="sub">商务层 + 支付</span></td><td>与 UCP 相同的问题，起点是"在 ChatGPT 里直接买"</td><td>OpenAI 与 Stripe 共同开发，2025-09-29 随 ChatGPT Instant Checkout 发布<sup class="cite"><a href="#src-65">65</a></sup>；Apache 2.0，仍为 beta。牵头维护方为 OpenAI、Stripe、Meta，两家创始方保留否决权，章程写明长期目标是转入中立基金会<sup class="cite"><a href="#src-13">13</a></sup></td><td>商品数据推送（Feed API）、结账接口、委托支付：Stripe 的共享支付令牌只对指定商家和指定金额有效<sup class="cite"><a href="#src-66">66</a></sup>。2026 年加入能力协商、支付处理器、<code>/.well-known/acp.json</code> 和 MCP 绑定<sup class="cite"><a href="#src-11">11</a></sup></td><td>OpenAI 3 月放弃站内结账后，ACP 在 ChatGPT 里主要用来接收商品数据<sup class="cite"><a href="#src-8">8</a></sup>；Forter 网络中 ChatGPT 的协议订单走 ACP<sup class="cite"><a href="#src-2">2</a></sup></td></tr>
+        <tr><td><strong>AP2</strong><span class="sub">授权层</span></td><td>怎么证明"用户确实授权代理买这个、花这么多钱"，出了错按什么追责</td><td>Google 于 2025-09-16 发布，60 多家机构参与<sup class="cite"><a href="#src-67">67</a></sup>；2026-04-28 捐给 FIDO Alliance，支付工作组由 Mastercard 和 Visa 的成员主持<sup class="cite"><a href="#src-68">68</a></sup></td><td>三类加密签名的"授权凭证"：意图凭证（"帮我找白色跑鞋"）、购物车凭证（确认具体商品和价格）、支付凭证，形成从意图到付款的不可抵赖记录<sup class="cite"><a href="#src-67">67</a></sup></td><td>v0.2 加入"用户不在场"的支付<sup class="cite"><a href="#src-69">69</a></sup>；可作为 UCP 的扩展使用<sup class="cite"><a href="#src-64">64</a></sup></td></tr>
+        <tr><td><strong>Visa TAP、Mastercard Agent Pay</strong><span class="sub">身份层</span></td><td>来访的是经过认证的代理还是恶意机器人；代理是在浏览还是在付款</td><td>Visa 于 2025-10-14 与 Cloudflare 合作推出 TAP，Adyen、Shopify、Stripe 等 12 家为首批伙伴<sup class="cite"><a href="#src-70">70</a></sup>；Mastercard 和 American Express 采用同一底层<sup class="cite"><a href="#src-71">71</a></sup></td><td>基于 Web Bot Auth：代理用私钥给每个 HTTP 请求签名（RFC 9421），公钥登记在卡组织维护的目录里，请求里注明是浏览还是付款<sup class="cite"><a href="#src-71">71</a></sup></td><td>由 Cloudflare 等 CDN 在边缘验证<sup class="cite"><a href="#src-71">71</a></sup>；未见卡组织要求商家强制采用</td></tr>
+        <tr><td><strong>Walmart Agent Gateway</strong><span class="sub">零售商私有接口</span></td><td>Walmart 允许哪些代理、以什么规则进入自己的商店</td><td>Walmart 自建，2026-10-21 宣布，先以面向企业和开发者的 beta 推出<sup class="cite"><a href="#src-22">22</a></sup></td><td>基于 MCP；每个代理有绑定用户账户的档案，可设消费上限和逐笔确认；代理不接触银行卡信息，违规可被封禁<sup class="cite"><a href="#src-22">22</a></sup>；据媒体报道还要求代理表明身份<sup class="cite"><a href="#src-56">56</a><a href="#src-57">57</a></sup></td><td>ChatGPT、Gemini、Muse 已接入<sup class="cite"><a href="#src-56">56</a></sup>；Muse 自 11 月 25 日起可下单<sup class="cite"><a href="#src-23">23</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Walmart 的开发者页面有反爬验证，未能读取；网关细节来自 Walmart 新闻稿和媒体报道。Mastercard Agent Pay 的官方页面返回 403，相关描述来自 Cloudflare 的说明。A2A（代理之间互相委托任务的协议）在本表中不单列：UCP 把它作为可选传输方式之一<sup class="cite"><a href="#src-64">64</a></sup>。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>真正正面竞争的只有 UCP 和 ACP，两者都想成为"商品和结账的通用格式"。MCP 是它们共用的管道，AP2 和 TAP 分别补上授权和身份，Walmart 网关则是在这些标准之上加了一层自己的规则。</li>
+      <li>UCP 和 ACP 都把商家定为卖方（merchant of record）<sup class="cite"><a href="#src-64">64</a><a href="#src-65">65</a></sup>。这是商家愿意接入的前提：客户关系、退款责任和税务仍在自己手里。</li>
+    </ul>
+  </div>
+
+  <h3>为什么会同时出现这么多协议</h3>
+  <p><strong>第一，问题本身是分层的，没有一个组织在每一层都有话语权。</strong>模型公司掌握代理入口，电商平台掌握商品和结账的数据结构，卡组织掌握身份核验与风控，零售商掌握库存、会员和履约。每一方只能在自己有权威的那一层定标准，所以出现了分层的协议栈，而不是一个大一统协议。</p>
+  <p><strong>第二，协议是入口之争的延伸，谁写协议谁定默认规则。</strong>ACP 是为 ChatGPT 站内结账设计的，章程里两家创始方保留否决权<sup class="cite"><a href="#src-13">13</a></sup>；UCP 由 Google 和 Shopify 常任治理，首个实现就是 Google 自己的 AI Mode 和 Gemini<sup class="cite"><a href="#src-12">12</a><a href="#src-62">62</a></sup>。Walmart 宁可自建网关，也要把商品匹配、支付和会员关系留在自己的系统里，这与第 12 节"受控开放"的逻辑一致。</p>
+  <p><strong>第三，商家面对"N×N 对接"难题，标准化有真实需求。</strong>Google 的原话是，商家被迫为每个消费界面单独做对接，UCP 要把它"压缩成一个接入点"<sup class="cite"><a href="#src-62">62</a></sup>。Shopify 的默认分发（路径①）和开放协议（路径②）都是在回答同一个问题，只是一个由平台代办，一个由标准代办。</p>
+  <p><strong>第四，卡组织要防止代理流量被误杀，同时守住自己在授权环节的位置。</strong>Visa 推出 TAP 的直接理由，是让商家能把合法代理和恶意机器人区分开<sup class="cite"><a href="#src-70">70</a></sup>。如果代理流量都被当作爬虫拦截，交易根本到不了卡组织；如果代理绕开卡组织自建支付，卡组织会失去风控和定价权。</p>
+
+  <h3>UCP 与 ACP：设计在趋同，治理仍分属两个阵营</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">维度</th><th>UCP</th><th>ACP</th></tr></thead>
+      <tbody>
+        <tr><td><strong>主导方</strong></td><td>Google、Shopify 常任，Stripe 于 2026 年 4 月加入治理委员会<sup class="cite"><a href="#src-12">12</a></sup></td><td>OpenAI、Stripe 创始并保留否决权，Meta 为牵头维护方之一<sup class="cite"><a href="#src-13">13</a></sup></td></tr>
+        <tr><td><strong>商家怎么被发现</strong></td><td><code>/.well-known/ucp</code> 能力清单<sup class="cite"><a href="#src-64">64</a></sup></td><td>2026-04-17 版加入 <code>/.well-known/acp.json</code><sup class="cite"><a href="#src-11">11</a></sup></td></tr>
+        <tr><td><strong>能力协商</strong></td><td>发布时即有，取双方能力交集<sup class="cite"><a href="#src-64">64</a></sup></td><td>2026-01-30 版加入，同样取交集<sup class="cite"><a href="#src-11">11</a></sup></td></tr>
+        <tr><td><strong>支付</strong></td><td>可插拔支付处理器（Google Pay、Shop Pay、AP2 凭证等），支付接受与支付处理解耦<sup class="cite"><a href="#src-64">64</a></sup></td><td>起初是 Stripe 共享支付令牌；2026-01-30 版改为结构化支付处理器，之后加入礼品卡、积分等商家自有支付方式<sup class="cite"><a href="#src-11">11</a></sup></td></tr>
+        <tr><td><strong>传输方式</strong></td><td>REST 为主，另有 MCP、A2A 和嵌入式结账绑定<sup class="cite"><a href="#src-64">64</a></sup></td><td>REST 为主，2026-04-17 版加入 MCP 绑定<sup class="cite"><a href="#src-11">11</a></sup></td></tr>
+        <tr><td><strong>覆盖范围</strong></td><td>购物之外已有酒店、餐饮草案，正在筹备 B2B 采购<sup class="cite"><a href="#src-12">12</a></sup></td><td>购物：商品数据、购物车、结账、订单<sup class="cite"><a href="#src-11">11</a></sup></td></tr>
+        <tr><td><strong>主要落地</strong></td><td>Google AI Mode、Gemini 的结账<sup class="cite"><a href="#src-62">62</a></sup></td><td>ChatGPT 的商品发现<sup class="cite"><a href="#src-8">8</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>两份规范的官方页面都没有提到对方，也未见互相兼容的公告。表中"ACP 加入某功能"的日期取自 ACP 仓库的变更日志。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>ACP 在 2026 年陆续补上的几项（能力协商、支付处理器、<code>/.well-known</code> 发现、MCP 绑定），UCP 在发布时就已具备。两套协议的技术形态越来越像，差别主要剩下谁来治理、谁的入口先用。</li>
+      <li>重叠的成员说明这不是你死我活的标准战：Stripe 同时在两边的治理层，Meta 既是 ACP 维护方又在 UCP 技术委员会，连封堵外部代理的 Amazon 也在 UCP 技术委员会里<sup class="cite"><a href="#src-12">12</a><a href="#src-13">13</a></sup>。支付公司和大平台都在两边下注，以免被任何一方锁定。</li>
+    </ul>
+  </div>
+
+  <h3>以后会怎么发展</h3>
+  <p>以下是基于上述证据的判断<span class="judg">view</span>，置信度均为中等或偏低。</p>
+  <ol>
+    <li><strong>分层会固化，而不是一个协议通吃。</strong>MCP 做管道，UCP/ACP 做商务语义，AP2 与卡组织的身份协议做信任层。AP2 已交给 FIDO，MCP 已交给 Linux Foundation，底层协议转入中立机构的趋势已经出现<sup class="cite"><a href="#src-68">68</a><a href="#src-61">61</a></sup>。</li>
+    <li><strong>UCP 与 ACP 更可能走向互相兼容或桥接，而不是一方消失。</strong>两者设计已在趋同，共享成员很多，ACP 章程也写明要转入中立基金会<sup class="cite"><a href="#src-13">13</a></sup>。对商家而言，Shopify、commercetools 这类平台会替他们同时支持两套协议，协议之争对中小商家的影响会被平台吸收。</li>
+    <li><strong>身份层会变成准入门槛，压缩浏览器代理的空间。</strong>今天八成代理订单走的是不表明身份的浏览器路径。一旦主要零售商和 CDN 默认只放行带签名、登记过的代理，没有身份的代理会越来越难下单。这和 Walmart 网关"代理必须表明身份"的规则方向一致。</li>
+    <li><strong>大零售商的私有网关会长期存在，但接口会向标准靠拢。</strong>Walmart 网关本身就建在 MCP 之上。大零售商要的是规则控制权，不是另一套技术格式，所以它们会采用标准的管道，同时保留自己的准入、额度和计费规则。</li>
+    <li><strong>真正的分歧会转移到授权与责任。</strong>"用户不在场"的自动下单（AP2 v0.2 已支持<sup class="cite"><a href="#src-69">69</a></sup>）一旦普及，出错时谁赔、如何举证将比"用哪个协议"重要得多。这一层目前由 FIDO 和卡组织主导，是零售商最应该参与的标准工作。</li>
+  </ol>
+  <p>相关的观察信号已并入第 22 节。</p>
+</section>
+
+<section id="sec-08" class="sec">
+  <div class="sec-head"><span class="num">08</span><span class="label">Shopify 怎么做</span></div>
+  <h2>Shopify 把每家店铺默认接入所有代理，因为代理带来的成交对它几乎是纯增量</h2>
+  <p class="sec-lede">Agentic Storefronts 是路径①"平台聚合分发"最完整的样本：商品数据、店铺事实、结账、管理分析和开发者接口五层全由 Shopify 代办，商家几乎不用做任何事。</p>
+
+  <h3>Agentic Storefronts 的五层结构</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">层</th><th>Shopify 做什么</th><th>商家要做什么</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 商品数据</strong><span class="sub">Shopify Catalog</span></td><td>把符合条件的商品自动分发给各 AI 渠道；自动推断类目、提取属性、合并规格、把同款商品归为一组，价格和库存实时同步<sup class="cite"><a href="#src-72">72</a></sup>。据财报会，覆盖超过 10 亿个商品页，基于 Catalog 的搜索转化率是普通 AI 搜索的 2 倍<sup class="cite"><a href="#src-73">73</a></sup></td><td>补齐描述、图片、评价；规格名不用缩写；价格不高于最低竞品 15% 以上；法律声明放在描述前 6,000 个字符内<sup class="cite"><a href="#src-44">44</a></sup></td></tr>
+        <tr><td><strong>② 店铺事实</strong><span class="sub">Knowledge base</span></td><td>扫描店铺，自动起草退货、运费、支付、品牌等"事实"，最多 1,000 条；代理通过 MCP 接口查询。原独立 app 于 2027-01-15 停用<sup class="cite"><a href="#src-74">74</a></sup></td><td>审核并点"批准并发布"，未发布的内容不会提供给代理；Shopify 不会自行修改<sup class="cite"><a href="#src-74">74</a></sup></td></tr>
+        <tr><td><strong>③ 结账</strong></td><td>ChatGPT：部分订单在对话内结账，多数在内置浏览器打开商家结账页。Google AI Mode/Gemini、Copilot：点"Buy"直接付款。Meta/Muse：在 Meta 界面结账，信息不全时转内置浏览器、保留购物车。Shop Pay 自动作为钱包，商家仍是卖方<sup class="cite"><a href="#src-15">15</a><a href="#src-17">17</a></sup></td><td>无需为代理单独开通 Shop Pay；注意商品组合、订阅商品、到店自提、自定义追踪像素在 Google、Meta、Copilot 的代理结账中不受支持<sup class="cite"><a href="#src-15">15</a></sup></td></tr>
+        <tr><td><strong>④ 管理与分析</strong></td><td>后台"销售渠道 &gt; Agentic"。默认"Manage for me"：所有渠道全开，新渠道自动加入。按渠道报告销售、订单和转化，订单标出来源，如"Meta AI and Muse"<sup class="cite"><a href="#src-14">14</a></sup></td><td>如需控制，切到手动模式逐个关闭；关闭商品数据共享最长需 7 天生效。用 robots.txt 屏蔽 AI 爬虫挡不住 Catalog 的分发<sup class="cite"><a href="#src-14">14</a><a href="#src-44">44</a></sup></td></tr>
+        <tr><td><strong>⑤ 开发者接口</strong></td><td>Shop MCP、shop.dev、shop.md、WebMCP（让网页向浏览器里的代理声明可调用功能的标准提案）：任何代理都可接入 Shopify 的商品、登录和结账，"任何代理都能在任何店铺完成结账"<sup class="cite"><a href="#src-73">73</a></sup></td><td>无</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>2025-12-10 随 Winter '26 Edition 发布，首批渠道为 ChatGPT、Perplexity、Copilot<sup class="cite"><a href="#src-72">72</a></sup>；帮助中心现列出 ChatGPT、Google AI Mode/Gemini、Microsoft Copilot、Meta（含 Muse），另有 Shop app 和一组"其他新兴代理"。各渠道另有国家要求，如 ChatGPT 要求店铺卖给美国客户。帮助页写明各渠道"没有费用，只付标准支付手续费"，但条款第 6.1 条保留按渠道收费和"费用减免试用期"的权利<sup class="cite"><a href="#src-17">17</a></sup>。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>Shopify 代办的不只是"上架"，而是代理需要的全部信息：商品、政策、结账和支付凭证。这正是单个独立商家自己做不到的部分。</li>
+      <li>默认开启加自动加入新渠道，意味着 Shopify 把"要不要进代理渠道"这个决定替商家做了。商家要退出需要主动操作，而且部分退出需要几天才生效。</li>
+    </ul>
+  </div>
+
+  <h3>Shopify 为什么这么积极</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">动机</th><th>证据</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>守住入口位置</strong></td><td>"我们对商家的责任是确保他们无处不在"；"我们不必选边，因为所有渠道都连回我们的平台"（Harley Finkelstein）<sup class="cite"><a href="#src-73">73</a></sup></td><td>入口从搜索转向代理，单个独立商家接不住。Shopify 聚合数百万商家，就成为 Amazon 之外最大的可购买商品供给池；Amazon 封堵外部代理，代理就更依赖 Shopify</td></tr>
+        <tr><td><strong>渠道中立没有损失</strong></td><td>顾客从 Muse 开始、落到 Shopify 商家下单，"对我们的经济效益完全一样"（CFO Jeff Hoffmeister）；74% 的 AI 订单来自前 100 大类目以外<sup class="cite"><a href="#src-73">73</a></sup></td><td>Shopify 的收入随商家成交额走。代理带来的订单无论来自哪个代理都是增量，长尾商品又正是 Shopify 的基本盘</td></tr>
+        <tr><td><strong>抢占钱包和身份</strong></td><td>4 亿购物者信任 Shop 和 Shop Pay，"这份信任会跟着他们进入每一个代理"；Shop Pay 成交额同比增长 50%<sup class="cite"><a href="#src-73">73</a></sup></td><td>代理越多，Shop Pay 越像代理默认的付款方式。这对应第 01 节提出的"身份、支付与责任"问题</td></tr>
+        <tr><td><strong>定标准，把代理引进自己的结账</strong></td><td>与 Google 共同牵头制定 UCP，"代理商务需要一套互联网通用的语言"<sup class="cite"><a href="#src-73">73</a></sup></td><td>代理用浏览器抓页面时，Shopify 失去控制和归因；给代理干净的接口，代理就走 Shopify 结账和 Shop Pay</td></tr>
+        <tr><td><strong>准备得早</strong></td><td>"三年前就开始建 Catalog，那时 agentic 还没进入商业词汇"（Jeff Hoffmeister）<sup class="cite"><a href="#src-73">73</a></sup></td><td>先发的数据层让它成为几乎所有主流 AI 渠道的商品来源</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>财报会日期 2026-11-03，引文来自 StockAnalysis 的转录稿，不是 Shopify 官方文件。同场披露：AI 流量同比增长 2.6 倍、AI 带来的订单增长 3.3 倍，AI 访客转化率比自然搜索高 64%，但绝对量"仍然很小"。第 02 节引用的一季度"AI 订单同比近 13 倍"与这里的 3.3 倍相差很大，较可能是基数效应：2025 年初 AI 订单几乎为零，越往后同比越低，与 Adobe 数据"增速放缓、转化优势扩大"的走势一致；Shopify 没有说明两次口径是否相同。Shopify 未披露代理渠道的单独收费或分成。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>Shopify 的利益是"商家无处不在"，商家的利益还包括控制权和定价权，两者并不完全一致：渠道可以覆盖商家的结账页品牌定制，价格竞争力检查把商家推向比价，在 Meta 内完成的结账第三方像素不触发，条款还保留了未来收费的权利<sup class="cite"><a href="#src-17">17</a><a href="#src-15">15</a></sup>。</li>
+      <li>对非 Shopify 的零售商，这个案例说明了"聚合层"的力量：代理优先接入最省事的供给。自建体系的零售商如果想进入代理的商品池，也需要提供同样干净的接口。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-09" class="sec">
+  <div class="sec-head"><span class="num">09</span><span class="label">支付与记录</span></div>
+  <h2>代理拿不到真实卡号，订单也留在商家；但跨商家的支付身份和购物意图正在流向钱包方和代理</h2>
+  <p class="sec-lede">付款有一条共同原则：代理不碰用户的真实卡号，用户逐笔授权，扣款仍由商家完成。差别在于谁替用户保管付款身份，以及代理能看到多少购物记录。这正是第 01 节提出的"身份、支付与责任"问题。</p>
+
+  <h3>五种付款方式</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">方式</th><th>怎么做</th><th>谁在用</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 钱包发一次性虚拟卡</strong></td><td>代理弹出显示商家和金额的确认卡，用户批准后，钱包才生成一个只能用一次的卡号；未处理的请求约 10 分钟作废<sup class="cite"><a href="#src-37">37</a></sup></td><td>Muse 推荐 Stripe Link，也支持 Shop Pay；Grok Bot 用 Link、X Money 或 Shop Pay；ChatGPT 的 dots 用 ChatGPT 钱包，每笔需 Face ID 或指纹确认<sup class="cite"><a href="#src-23">23</a></sup></td></tr>
+        <tr><td><strong>② 限定商家和金额的令牌</strong></td><td>ACP 的委托支付：令牌写死可用的商家、最高金额和过期时间，目前只能用一次<sup class="cite"><a href="#src-11">11</a></sup>。Stripe 的版本叫共享支付令牌，"只对指定商家和购物车金额有效"<sup class="cite"><a href="#src-66">66</a></sup></td><td>ChatGPT（ACP），Stripe 为首个兼容的支付服务商</td></tr>
+        <tr><td><strong>③ 协议里的支付处理器</strong></td><td>UCP 分三步：商家声明接受的付款方式；代理向钱包取得令牌；商家通过自己的支付服务商扣款。付款方式可插拔，如 Google Pay、Shop Pay、AP2 授权凭证<sup class="cite"><a href="#src-64">64</a></sup></td><td>Google AI Mode、Gemini 的结账；Shopify 店铺默认用 Shop Pay<sup class="cite"><a href="#src-15">15</a></sup></td></tr>
+        <tr><td><strong>④ 零售商账户授权</strong></td><td>代理拿不到任何卡号。用户登录零售商账户，给代理授权一个"代理档案"，默认逐笔批准，也可设消费上限；钱在零售商自己的系统里扣<sup class="cite"><a href="#src-22">22</a></sup></td><td>Walmart Agent Gateway；Walmart 在 ChatGPT 里的 app 支持账户关联和 Walmart 的支付方式<sup class="cite"><a href="#src-8">8</a></sup></td></tr>
+        <tr><td><strong>⑤ 浏览器代理直接填表</strong></td><td>代理打开结账页，填入虚拟卡号，或使用已登录账户里保存的卡</td><td>今天八成代理订单走这条路<sup class="cite"><a href="#src-2">2</a></sup>。Meta 提醒登录状态下要"始终监督" Muse<sup class="cite"><a href="#src-23">23</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>商家只付标准支付手续费；代理渠道如果收费，另行计算（第 11 节）。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>①②③ 把用户的付款身份交给钱包方（Stripe、Shopify、OpenAI、Google）保管，④ 把它留在零售商手里，⑤ 则没有任何一方真正在管。</li>
+      <li>谁成为代理默认的钱包，谁就在每笔交易里占一个位置。Shopify 说 Shop Pay 有 4 亿购物者、成交额同比增长 50%，"这份信任会跟着他们进入每一个代理"<sup class="cite"><a href="#src-73">73</a></sup>。</li>
+    </ul>
+  </div>
+
+  <h3>一笔订单从下单到扣款（以 Muse 加 Link 为例）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>步骤</th><th>谁在做</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td>用户说出需求和预算</td><td>用户 → 代理</td></tr>
+        <tr><td class="rank">2</td><td>代理选好商品，弹出确认：商品、商家、含运费总价、收货地址</td><td>代理</td></tr>
+        <tr><td class="rank">3</td><td>用户批准。Muse 默认每笔都问，可在设置中改为"总是允许"<sup class="cite"><a href="#src-23">23</a></sup></td><td>用户</td></tr>
+        <tr><td class="rank">4</td><td>钱包生成只对这个商家、这个金额有效的一次性卡号或令牌<sup class="cite"><a href="#src-23">23</a></sup></td><td>钱包方</td></tr>
+        <tr><td class="rank">5</td><td>代理提交订单：商家接入协议就走协议，否则在网页上填表。Grok Bot 下单前会再核对总价，与批准金额不一致就提醒<sup class="cite"><a href="#src-23">23</a></sup></td><td>代理</td></tr>
+        <tr><td class="rank">6</td><td>商家通过自己的支付服务商扣款，作为卖方负责发货和退款</td><td>商家</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>用户批准的是一个金额，而不是一件具体商品<sup class="cite"><a href="#src-23">23</a></sup>。第 2 步选错了，第 4 步的令牌照样有效，这就是错单责任难分的根源。</li>
+    </ul>
+  </div>
+
+  <h3>Walmart 用的是账户授权，不是虚拟卡</h3>
+  <p>Walmart 2026-10-21 的官方新闻稿写明："代理拿不到顾客的支付卡信息，也不能添加或更改顾客的付款方式。"用户第一次用某个代理在 Walmart 购物时，Walmart 自动建立代理档案，用户登录账户授权；默认每笔批准，也可设上限，Walmart 举例为 50、100 或 200 美元，即使在上限内 Walmart 也可要求额外确认。代理的购买单独显示，档案可随时删除；代理买错了也按 Walmart 的正常退货流程处理。Walmart 的比喻是"就像在你的信用卡上加一个附属持卡人"<sup class="cite"><a href="#src-22">22</a></sup>。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">维度</th><th>虚拟卡模式（Link、Shop Pay、ChatGPT 钱包）</th><th>Walmart 账户授权模式</th></tr></thead>
+      <tbody>
+        <tr><td><strong>代理拿到什么</strong></td><td>一个一次性卡号或令牌</td><td>什么都拿不到，只有一个被授权的档案</td></tr>
+        <tr><td><strong>钱从哪里扣</strong></td><td>钱包生成卡号，商家用卡号扣款</td><td>Walmart 在顾客自己的账户里扣款</td></tr>
+        <tr><td><strong>额度谁控制</strong></td><td>钱包，每笔批准一个金额</td><td>Walmart，每个代理一个额度</td></tr>
+        <tr><td><strong>适用范围</strong></td><td>任何接受这张卡的商家</td><td>只在 Walmart 内</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>新闻稿没有说明扣款用账户里的哪种付款方式；有媒体称是账户里保存的卡，仅单一来源。Walmart 旗下 OnePay 已接入 Google 的代理支付协议，但新闻稿未提及 OnePay，两者关系不明。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>把支付留在自己的账户体系里，Walmart 同时守住了付款关系、顾客数据、额度规则和退货责任，代理只是一个"被授权的买手"。这与第 12 节"受控开放"的逻辑一致；虚拟卡模式则把这些控制交给了钱包方。</li>
+    </ul>
+  </div>
+
+  <h3>结账和购物记录存在哪里</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">存在哪里</th><th>存什么</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td><strong>商家 / 购物平台</strong><span class="sub">订单主记录</span></td><td>订单、付款、发货、退货、收货信息</td><td>UCP、ACP 都规定商家是卖方，订单、支付和履约"用商家现有的系统处理"<sup class="cite"><a href="#src-65">65</a><a href="#src-64">64</a></sup>。Shopify 后台按 AI 渠道标注订单，如"Meta AI and Muse"<sup class="cite"><a href="#src-14">14</a></sup>；Walmart 把代理的购买单独列出<sup class="cite"><a href="#src-22">22</a></sup></td></tr>
+        <tr><td><strong>代理</strong></td><td>对话、需求和偏好、候选商品、确认记录、订单状态副本</td><td>ACP 2026-04-17 版加入订单功能和 webhook，商家可把订单状态推给代理<sup class="cite"><a href="#src-11">11</a></sup>；UCP 有订单功能并用 OAuth 关联账户<sup class="cite"><a href="#src-64">64</a></sup>；Grok Bot 下单后发回收据<sup class="cite"><a href="#src-36">36</a></sup></td></tr>
+        <tr><td><strong>钱包 / 支付方</strong></td><td>交易记录、保存的银行卡、每笔授权</td><td>Link、Shop Pay、ChatGPT 钱包保管真实卡号<sup class="cite"><a href="#src-23">23</a></sup>；Shopify 称 Shop 是"完整的买家档案"<sup class="cite"><a href="#src-73">73</a></sup></td></tr>
+        <tr><td><strong>发卡行 / 卡组织</strong></td><td>账单和扣款记录</td><td>与普通刷卡相同</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Meta、OpenAI、xAI 各自保存对话和购物数据多久、是否用于训练或广告，本报告未逐一核查其隐私政策。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>接入方式决定代理能看到多少。协议或平台接入时，代理只经接口拿到订单状态；Walmart 网关只给代理"完成任务所需、且用户允许的信息"，可以帮用户买常买的东西，但看不到完整购物历史<sup class="cite"><a href="#src-22">22</a></sup>；浏览器代理以用户身份登录，理论上能看到账户里的一切。Amazon 封堵 Muse 的理由正是它似乎会获取并保存登录凭证、抓取账户数据<sup class="cite"><a href="#src-38">38</a></sup>。</li>
+      <li>记录存在哪里，本质上是"谁掌握客户关系"。商家在流失一部分第一方数据：在 Meta 界面完成的结账，第三方追踪像素不会触发<sup class="cite"><a href="#src-14">14</a></sup>。代理积累的是跨商家的偏好和意图，比任何一家商家看到的都完整，这是代理公司长期最有价值的资产<span class="judg">view</span>。</li>
+    </ul>
+  </div>
+
+  <h3>出了错谁负责</h3>
+  <p>付款方式决定了出错时谁能举证：身份层（Visa TAP、Mastercard Agent Pay）和授权层（AP2 的加密授权凭证）正是为了让争议有据可查（第 07 节）。现行的商家条款、卡组织规则和各方保护措施见第 16 节。</p>
+</section>
+
+<section id="sec-10" class="sec">
+  <div class="sec-head"><span class="num">10</span><span class="label">Muse 合作结构</span></div>
+  <h2>Muse 对用户免费，对商家收取未公开比例的交易费，卖方身份仍归商家</h2>
+  <p class="sec-lede">Meta 的模式是：用户端补贴，按促成的交易收费，订阅作为补充。合作条款通过统一的卖家协议附录来签署，而不是一家一家单独谈判。</p>
+
+  <h3>Muse 与商家合作的主要条款</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>维度</th><th>已知事实</th><th>置信度</th></tr></thead>
+      <tbody>
+        <tr><td><strong>收费模式</strong></td><td>Zuckerberg 在财报会上说："the product should be free, and we will build commerce tools so we get paid a fee based on the transactions that we help facilitate"<sup class="cite"><a href="#src-16">16</a></sup>。比例从未公布，按什么基数计费、由谁支付，也都没有说明。</td><td><span class="chip c-high" style="margin-left:0">高</span></td></tr>
+        <tr><td><strong>签约方式</strong></td><td>商家主动选择加入，并接受 Meta Seller Agreement Addendum；目录以结构化数据流推送给 Meta，Meta 决定如何排序和展示<sup class="cite"><a href="#src-53">53</a></sup>。Shopify 商家通过 Facebook &amp; Instagram 渠道，经 Shopify 条款接入<sup class="cite"><a href="#src-17">17</a></sup>。</td><td><span class="chip c-medium" style="margin-left:0">中</span></td></tr>
+        <tr><td><strong>卖方与结账</strong></td><td>商家仍是 merchant of record<sup class="cite"><a href="#src-53">53</a></sup>。带"agentic checkout"标记的目录商品可以在 Muse 内通过 Shopify 流程结账，网页上找到的商品则走浏览器结账<sup class="cite"><a href="#src-60">60</a></sup>。commercetools 称"在 Meta 应用内结账"仍在准备中，说明各接入路径的进度并不一致。</td><td><span class="chip c-medium" style="margin-left:0">中</span></td></tr>
+        <tr><td><strong>支付</strong></td><td>Link by Stripe 和 Shopify Shop Pay 已可用<sup class="cite"><a href="#src-75">75</a></sup>。PayPal 9 月下旬宣布与 Meta 合作，让用户通过 Muse 在 PayPal 商家购物付款<sup class="cite"><a href="#src-104">104</a></sup>，但 CNBC 10 月初报道时还不能用 PayPal<sup class="cite"><a href="#src-75">75</a></sup>，11 月底的用户指南也只列出 Link 和 Shop Pay<sup class="cite"><a href="#src-23">23</a></sup>，是否已上线未能确认。每笔交易都需要用户在"approval card"上确认，Muse 看不到用户的密码和卡号。上线第一周交易量超出预期，Meta 不得不与 Stripe 一起提高信用额度<sup class="cite"><a href="#src-16">16</a></sup>。</td><td><span class="chip c-high" style="margin-left:0">高</span></td></tr>
+        <tr><td><strong>零售合作方</strong></td><td>Walmart、Gap、Sephora、Wayfair、Best Buy、Expedia，Instacart 即将加入<sup class="cite"><a href="#src-58">58</a></sup>。据汇总媒体报道，Walmart 于 2026-11-24 宣布可在 Muse 内完成购买，由 Walmart 选品、用户设定消费上限<sup class="cite"><a href="#src-51">51</a></sup>；Yahoo 的用户指南写的是 11 月 25 日起可下单<sup class="cite"><a href="#src-23">23</a></sup>，差一天可能是宣布日与可用日之别。</td><td><span class="chip c-medium" style="margin-left:0">中</span></td></tr>
+        <tr><td><strong>排序规则</strong></td><td>据 Profound 提取的 Muse 指令文件（9 月 25 日版本）：前五个结果必须来自知名商家；价格明显偏离常规区间的商品会被剔除；每次请求最多在开放网页上检查 3 家店；品牌官网优先于经销商<sup class="cite"><a href="#src-60">60</a></sup>。</td><td><span class="chip c-low" style="margin-left:0">低</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>排序规则来自第三方从产品中提取的文件，可能已经改版；配套测试只有 50 个提示词、1 个账号，Profound 自己也称之为"小规模探索"。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>Muse 的结构更接近"按成交付费的分发渠道"，而不是广告位：商家不预付费，成交后才付费。Meta 管理层表示，这次会比以往"更早"开始变现<sup class="cite"><a href="#src-16">16</a></sup>，而推高服务成本、规模化的代价都在 Meta 一侧<sup class="cite"><a href="#src-16">16</a></sup>。</li>
+      <li>不公布费率本身就是一种策略。在份额尚未稳固时，先让商家习惯这个渠道，等到议价权转移后再定价。这与 ChatGPT 收取约 4%（媒体转述）、五周后就撤回的经历形成对照（第 11 节）。</li>
+      <li>排序偏向知名商家，对大品牌和大零售商是利好，对挑战者品牌是门槛。即便这份规则文件已经过时，也说明"代理排序"会成为新的竞争维度，类似当年的搜索排名。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-11" class="sec">
+  <div class="sec-head"><span class="num">11</span><span class="label">渠道经济学</span></div>
+  <h2>代理渠道的显性费率远低于市场平台，但隐性成本和未来涨价风险都未定价</h2>
+  <p class="sec-lede">按每 100 美元订单计算，代理渠道的显性渠道费在 0 到几美元之间；Amazon 第三方卖家光佣金和站内广告就要 15–30 美元，再加上 FBA 履约，综合成本在 50 美元上下，而走代理渠道时履约仍要商家自己付。代理渠道的代价藏在别处：错单、身份不明的订单、客户关系，以及费率随时可能上调。</p>
+
+  <h3>商家在不同渠道每成交一单要付出什么</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>渠道</th><th>显性费率（不含支付处理）</th><th>客户关系与数据</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Amazon 第三方卖家</strong></td><td>佣金一般 15%（最低 8%）；FBA 20–35%；广告最高 15%；典型卖家综合 &gt; 50%<sup class="cite"><a href="#src-76">76</a></sup></td><td>归 Amazon</td><td>综合费率在 5 年内从 40% 升至 50% 以上（2023 年数据）</td></tr>
+        <tr><td><strong>联盟营销（以 Amazon Associates 为例）</strong></td><td>按品类 1–10%，默认 4%<sup class="cite"><a href="#src-77">77</a></sup></td><td>归商家</td><td>为引流付费，交易仍在商家站内完成</td></tr>
+        <tr><td><strong>ChatGPT（当前）</strong></td><td>0；Shopify 称在 ChatGPT 销售"没有费用"<sup class="cite"><a href="#src-15">15</a></sup></td><td>主要归商家（跳转到商家结账）</td><td>2026-01-26 起曾按 Instant Checkout 收取约 4%（媒体转述），约五周后取消<sup class="cite"><a href="#src-78">78</a></sup></td></tr>
+        <tr><td><strong>Google AI Mode / Gemini（UCP）</strong></td><td>未公布任何费用<sup class="cite"><a href="#src-35">35</a><a href="#src-78">78</a></sup></td><td>商家是 merchant of record，结账在 Google 界面完成</td><td>Google 同步试点 Direct Offers 广告<sup class="cite"><a href="#src-54">54</a></sup>，变现可能更多来自广告</td></tr>
+        <tr><td><strong>Microsoft Copilot Checkout</strong></td><td>未见额外费用<sup class="cite"><a href="#src-78">78</a></sup></td><td>商家是 merchant of record，沿用自己的支付、风控、税务和履约系统<sup class="cite"><a href="#src-105">105</a></sup></td><td>Shopify 商家自动加入；Microsoft Merchant Center 将支持 UCP<sup class="cite"><a href="#src-105">105</a></sup></td></tr>
+        <tr><td><strong>Meta Muse</strong></td><td>"small fee"，比例未披露<sup class="cite"><a href="#src-16">16</a></sup></td><td>商家是 merchant of record；需求数据在 Meta</td><td>用户免费，另有订阅收入</td></tr>
+        <tr><td><strong>Shopify Agentic Storefronts</strong></td><td>条款允许对"部分渠道"按交易收费，金额显示在后台<sup class="cite"><a href="#src-17">17</a></sup></td><td>商家是 seller of record</td><td>收费权已写进 2026-10-06 版条款</td></tr>
+        <tr><td><strong>浏览器代理（无合作）</strong></td><td>0</td><td>商家拿到订单，但往往不知道下单的是代理</td><td>商家无法定价，也无法管控</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>所有渠道都要另付支付处理费。Amazon 的数据来自 Marketplace Pulse 对卖家损益表的抽样（2023），不是 Amazon 公布的数字。Amazon 的综合费率包含 FBA 仓储和配送，其他渠道的费率都不含履约，商家仍要自己承担；与代理渠道可比的是佣金加广告，约 15–30%。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>在显性费率上，代理渠道目前是除自然流量外最便宜的渠道，低于联盟营销，更远低于市场平台。</li>
+      <li>收入端看起来也更好：Forter 网络中，代理订单的平均客单价为 222 美元，直接购买为 98 美元<sup class="cite"><a href="#src-2">2</a></sup>；AI 引流访客的转化率高 68%<sup class="cite"><a href="#src-6">6</a></sup>。<strong>但这两个数字都有构成偏差。</strong>客单价里混入了旅行订单（平均 509 美元），实物商品的平均值是 249 美元；高转化则可能只是因为从 AI 点进来的访客本来购买意向就更强。所以它们只能说明"相关"，不能证明代理让人多花钱。</li>
+      <li>隐性成本还没有被计入：Visa 测试中，失败的运行有 54% 仍然下了单<sup class="cite"><a href="#src-3">3</a></sup>，错单会转化为退货和客服成本；浏览器代理订单难以做反欺诈识别；需求数据沉淀在代理一方，商家会逐步失去"第一接触点"。</li>
+      <li><span class="judg">view</span> 还有两项我们认为会出现、但尚无数据的成本。一是代理按指令直接比价下单，会绕过商品页和购物车里的加价购、凑单和会员转化，压低客单价和毛利。二是归因冲突：代理如果覆盖了原有的联盟 Cookie，同一笔订单可能既付联盟佣金又付代理渠道费；ACP 的提案目录里已经有一项 affiliate_attribution（联盟归因）<sup class="cite"><a href="#src-109">109</a></sup>。</li>
+    </ul>
+  </div>
+
+  <h3>费率为什么现在低，以后可能高</h3>
+  <div class="prose">
+    <p>渠道费率由议价权决定，而议价权取决于谁掌握不可替代的需求。今天代理掌握的需求还很少（不到电商交易的 1%），反而需要商家的目录和商品来证明自己有用，所以费率低。ChatGPT 的经历就是证据：在份额还小的时候收取约 4%（媒体转述），五周后被迫撤回，OpenAI 给出的理由是"不够灵活"<sup class="cite"><a href="#src-8">8</a></sup>。</p>
+    <p><span class="judg">view</span> 历史先例指向另一个方向。市场平台在份额稳固后会逐步提高抽成，Amazon 的综合费率就在五年内从 40% 升到了 50% 以上<sup class="cite"><a href="#src-76">76</a></sup>。Shopify 已经把按渠道收费的权利写进条款，Meta 承诺会"更早"变现。如果流量集中到一两个代理，费率上调是大概率事件。策略上，应趁免费期测量真实增量，同时避免对单一代理形成依赖。</p>
+  </div>
+</section>
+
+<section id="sec-12" class="sec">
+  <div class="sec-head"><span class="num">12</span><span class="label">平台开放度</span></div>
+  <h2>平台在走向受控开放：开放的是有身份、有额度的接口，而不是开放网页</h2>
+  <p class="sec-lede">2025 年的主基调是封堵和诉讼；到 2026 年，Shopify、Google 和 Walmart 都把代理接入做成了正式产品。仍在大范围封堵的主要是 Amazon，它有用户最多的自有购物助手，同时表示预计会与第三方代理合作。</p>
+
+  <h3>主要平台对第三方代理的立场（截至 2026 年 11 月）</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>立场</th><th>谁</th><th>怎么做</th></tr></thead>
+      <tbody>
+        <tr><td><strong>受控开放</strong></td><td>Walmart、Sephora、Best Buy、Shopify、Google</td><td>Walmart 开放 Agent Gateway，代理需遵守其定价、退货规则<sup class="cite"><a href="#src-57">57</a></sup>；Best Buy 把代理下单视同用户本人下单<sup class="cite"><a href="#src-20">20</a></sup>；Shopify 默认开启代理渠道<sup class="cite"><a href="#src-15">15</a></sup>；Google UCP 由零售商共同制定<sup class="cite"><a href="#src-54">54</a></sup></td></tr>
+        <tr><td><strong>只许浏览</strong></td><td>Coach、Gap</td><td>允许代理浏览商品，但不允许结账<sup class="cite"><a href="#src-20">20</a></sup></td></tr>
+        <tr><td><strong>限制或封堵</strong></td><td>Amazon、eBay、Kohl's、United Airlines</td><td>Amazon 9 月封堵 Muse、10 月封堵 Grok Bot<sup class="cite"><a href="#src-20">20</a></sup>，并起诉 Perplexity<sup class="cite"><a href="#src-79">79</a></sup>；eBay 自 2026-06-28 起要求购物代理事先获得明确授权<sup class="cite"><a href="#src-51">51</a></sup></td></tr>
+        <tr><td><strong>基础设施层面限制</strong></td><td>JPMorgan Chase、Cloudflare</td><td>JPMorgan 10 月起禁止第三方代理代客户操作<sup class="cite"><a href="#src-20">20</a></sup>；Cloudflare 对有广告的页面默认屏蔽用户指令型代理<sup class="cite"><a href="#src-80">80</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Gap 同时出现在 Muse 合作方名单<sup class="cite"><a href="#src-58">58</a></sup>和"只许浏览"名单<sup class="cite"><a href="#src-20">20</a></sup>中，两者可能同时成立：Gap 提供目录与发现，但不开放代理结账。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>与 2025 年相比，方向是更开放。2025 年 7 月，Shopify 在 robots.txt 中写明不允许"没有最终确认步骤的 buy-for-me 代理"<sup class="cite"><a href="#src-81">81</a></sup>；2026 年，它把代理渠道变成了默认开启的产品。</li>
+      <li>但开放有前提：代理要有身份，要遵守规则，要有消费上限，还要能被撤销。没有身份的浏览器代理反而面临更多封堵（eBay、Cloudflare）。</li>
+      <li>法律工具在变弱。Amazon 2026 年 3 月拿到了针对 Perplexity 的初步禁令<sup class="cite"><a href="#src-82">82</a></sup>，但第九巡回法院随后推翻了它，理由是"代表用户行事的代理就是用户本人"<sup class="cite"><a href="#src-83">83</a></sup>。诉讼仍在继续，但"告代理未经授权访问"这条路已经不好走，平台更可能转向技术和条款手段。</li>
+    </ul>
+  </div>
+
+  <h3>为什么 Amazon 封堵而 Walmart 开放</h3>
+  <div class="prose">
+    <p>最初的假设是"有大广告业务的平台会封堵"。这个假设<strong>被推翻了</strong>：Walmart 同样有零售媒体业务，却选择了开放。更好的解释变量是：<strong>自己有没有一个用户已经在用的强代理，以及自己是领先者还是挑战者。</strong></p>
+    <ul>
+      <li><strong>Amazon</strong>：Q3 广告收入 196 亿美元，同比增长 12%；自家 Alexa for Shopping 过去 12 个月有 4 亿用户使用，互动量增长 570%<sup class="cite"><a href="#src-21">21</a></sup>。外部代理绕过 Amazon 的搜索结果页，也就绕过了广告位和"第一入口"的地位。Jassy 的表态是：会和"horizontal agents"合作，但 Alexa for Shopping 将是"primary shopping agent"<sup class="cite"><a href="#src-21">21</a></sup>；他还认为外部代理目前体验还不好，也不比直接去零售商更方便<sup class="cite"><a href="#src-21">21</a></sup>。</li>
+      <li><strong>Walmart</strong>：作为挑战者，它在每个代理里都出现，意味着增量分发。它通过网关保留了选品、规则和支付数据的控制权。它同时与 OpenAI（ChatGPT 内应用）<sup class="cite"><a href="#src-8">8</a></sup>、Google（UCP 共同制定）<sup class="cite"><a href="#src-54">54</a></sup>和 Meta（Muse 结账）<sup class="cite"><a href="#src-51">51</a></sup>合作，不押注单一代理。</li>
+    </ul>
+    <p>两家的选择都出自各自的位置和诉求，并不存在一种适用于所有零售商的做法。</p>
+  </div>
+</section>
+
+<section id="sec-13" class="sec">
+  <div class="sec-head"><span class="num">13</span><span class="label">自建还是接入</span></div>
+  <h2>自建助手和接入外部代理不是二选一：Amazon 自建并封堵，Walmart 两条路一起走，频次和品类决定该怎么配</h2>
+  <p class="sec-lede">零售商面对的不只是"放不放外部代理进来"，还有"要不要自己做一个代理"。目前看到的做法分成三类。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">零售商</th><th>自建</th><th>对外部代理</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Amazon</strong><span class="sub">自建并封堵</span></td><td>2026 年 5 月把 Rufus 和 Alexa+ 合并为 Alexa for Shopping，已在 13 国上线：一年价格历史、到价自动购买、定期采购，并能通过"Buy for Me"用用户的默认地址和信用卡去其他网站下单<sup class="cite"><a href="#src-50">50</a></sup>；会在相关时插入广告<sup class="cite"><a href="#src-84">84</a></sup>。Rufus 2025 年服务了 3 亿多用户<sup class="cite"><a href="#src-50">50</a></sup>，这套技术带来近 120 亿美元增量收入<sup class="cite"><a href="#src-85">85</a></sup></td><td>封堵大量外部代理，同时称正与第三方代理"对话"、预计会合作<sup class="cite"><a href="#src-84">84</a></sup>。还通过 AWS 把整套购物代理技术卖给其他零售商，约 60 天可上线，作为交换获得这些零售商的第一方数据<sup class="cite"><a href="#src-85">85</a></sup></td></tr>
+        <tr><td><strong>Walmart</strong><span class="sub">两条路一起走</span></td><td>自家购物助手用户同比增长 70%，使用者每单多花 40%（公司自报，经转引）<sup class="cite"><a href="#src-28">28</a></sup></td><td>Agent Gateway、ChatGPT 内的 app、Muse 结账同时推进（第 06、09 节）<sup class="cite"><a href="#src-22">22</a><a href="#src-8">8</a></sup></td></tr>
+        <tr><td><strong>Kohl's</strong><span class="sub">只自建</span></td><td>推自家的 AI 购物助手</td><td>不支持第三方代理下单<sup class="cite"><a href="#src-38">38</a></sup></td></tr>
+        <tr><td><strong>Booking、Expedia</strong><span class="sub">旅行业的对照</span></td><td>自家助手"目前没有带来转化"（据 Conduit 引述财报会）<sup class="cite"><a href="#src-40">40</a></sup></td><td>积极进入 ChatGPT、Google AI Mode，并参与 OpenAI 的广告测试（第 04 节）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>Amazon 的"Buy for Me"曾引发部分零售商不满，它们表示从未同意被代购<sup class="cite"><a href="#src-84">84</a></sup>。中型品牌也可以借云平台自建：Kate Spade 在 Amazon Bedrock 上做了礼品顾问，测试约两个半月<sup class="cite"><a href="#src-85">85</a></sup>。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li><span class="judg">view</span> 决定怎么配的变量是购买频次、品类宽度和直接访问的占比。Amazon 三者都高，自建助手能守住老顾客的每一次购买；Booking、Expedia 的用户低频且比价，自家助手就带不来转化，只能去外部代理里争取曝光。</li>
+      <li>只自建的风险是错过新入口：Kohl's 不接外部代理，在 Muse 里只能被推荐、不能被购买（第 03 节）。只接入的风险是被中间化：顾客关系和数据落到代理手里。</li>
+      <li>用对手的技术自建也有代价。Amazon 用 AWS 的购物代理换取零售商的第一方数据，分析师提醒"过度依赖单一供应商也有风险"<sup class="cite"><a href="#src-85">85</a></sup>。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-14" class="sec">
+  <div class="sec-head"><span class="num">14</span><span class="label">付费排序与品牌</span></div>
+  <h2>广告已经进入 AI 助手，但代理会给"赞助"标签打折扣；决定推荐的主要仍是商品本身，品牌优势真实但脆弱</h2>
+  <p class="sec-lede">代理渠道的显性抽成接近零（第 11 节），但另一种成本已经出现：付费让商品出现在代理的回答旁边。与此同时，研究开始量化代理到底按什么挑商品。</p>
+
+  <h3>广告进入了哪些助手</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">平台</th><th>做法</th><th>规则</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ChatGPT</strong></td><td>2026-02-09 起在美国的免费层和低价订阅 Go 层测试，回答下方显示标注"Sponsored"的商品；8 月已扩展到英国、墨西哥、巴西、日本、韩国<sup class="cite"><a href="#src-18">18</a></sup></td><td>"广告不影响 ChatGPT 的回答"；广告主只拿到浏览、点击等汇总数据；未成年人和健康、心理健康、政治等话题不投放；付费层没有广告<sup class="cite"><a href="#src-86">86</a><a href="#src-18">18</a></sup></td></tr>
+        <tr><td><strong>Google AI Mode</strong></td><td>Direct Offers 自 2026 年 1 月试点（Chewy、Gap、L'Oréal），5 月扩展到 AI Mode 的回答里，并计划支持 UCP 商家的原生结账和旅行优惠；另有对话式发现广告和"Highlighted Answers"，让广告出现在推荐列表里<sup class="cite"><a href="#src-19">19</a><a href="#src-87">87</a></sup></td><td>标注"Sponsored"并附独立的 AI 说明<sup class="cite"><a href="#src-19">19</a></sup></td></tr>
+        <tr><td><strong>Amazon Alexa for Shopping</strong></td><td>在"相关时"插入广告<sup class="cite"><a href="#src-84">84</a></sup></td><td>未公布细则</td></tr>
+        <tr><td><strong>Meta Muse</strong></td><td>未见广告，改为按交易收"小额费用"（第 10 节）</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>OpenAI 未公布广告收入或广告主数量；网上流传的收入数字未见官方来源，本报告不采用。旅行业已有大广告主进场：Booking 参与了 OpenAI 的按点击付费测试，Expedia 自称是早期用户（据 Conduit 引述财报会）<sup class="cite"><a href="#src-40">40</a></sup>。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>目前的广告都放在回答"旁边"，而不是"里面"：OpenAI 承诺广告不影响回答，Google 也把广告单独标注。付费买的是曝光，还不是代理的选择。</li>
+      <li>一旦代理替用户自动下单，"旁边"的广告就看不到了。Google 把 Direct Offers 接到 UCP 原生结账，是把广告从"展示位"变成"给代理的报价"的第一步。欧盟的提案则要求：代理推荐的交易如果有人付了钱，必须披露并逐笔确认（第 17 节）<sup class="cite"><a href="#src-88">88</a></sup>。</li>
+    </ul>
+  </div>
+
+  <h3>代理按什么挑商品：研究证据</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">研究</th><th>发现</th><th>对商家的含义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ACES 沙盒实验</strong><span class="sub">Allouah 等，2025</span></td><td>位置偏差很强：对 Claude Sonnet 4 和 GPT-4.1，从第二行移到第一行带来的吸引力，大约抵得上价格翻倍的损失。"赞助"标签让被选概率从 10% 降到 8–9%；平台的"Overall Pick"背书让它升到 20–43%。模型一更新，同一商品的份额可以从 45% 变成 77%，或从 25% 变成 6%<sup class="cite"><a href="#src-89">89</a></sup></td><td>买位置不如拿到平台背书；每次模型更新后都要重新测试</td></tr>
+        <tr><td><strong>品牌偏好实验</strong><span class="sub">Chu、Hou，2026</span></td><td>规格完全相同时，知名品牌在 100% 的试验中胜出；但评分高 0.075 星、价格低 7.3% 或评论数是对方的 1.6 倍，新品牌的胜率就升到 64–80%。商品参数解释了 82.4% 的排序差异，位置 6.5%，品牌只有 1.2%<sup class="cite"><a href="#src-90">90</a></sup></td><td>品牌优势真实但脆弱，最好的防守是更好的商品数据，而不是更多广告</td></tr>
+        <tr><td><strong>卖家话术的价格当量</strong><span class="sub">Buecheler 等，2026</span></td><td>权威背书可以抵消约 20% 的价格劣势，强社会证明约 13%，稀缺提示只有约 1.6%；在两个选项中，代理有 56% 的时候选第一个<sup class="cite"><a href="#src-91">91</a></sup></td><td>描述里的话术有可度量的价格效果，也意味着代理可以被操纵</td></tr>
+        <tr><td><strong>聊天机器人推荐审计</strong><span class="sub">Uberti-Bona Marin 等，2026</span></td><td>ChatGPT 79% 的回答会明确表态偏好某个产品，Gemini 只有 7%；两者显示的来源网站平均只重合 5.4%，同一问题重复问三次，ChatGPT 给出的商品集合重合度也很低<sup class="cite"><a href="#src-92">92</a></sup></td><td>不同代理的推荐几乎不重叠，而且不稳定，需要逐个、反复抽样监测</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>以上均为实验或审计研究，使用的模型版本与线上产品不完全相同，样本品类有限（如护肤品、耳机、咖啡机）。Muse 的内部规则要求前五个结果来自知名商家（第 10 节）<sup class="cite"><a href="#src-60">60</a></sup>，与"品牌优势脆弱"的实验结论并不矛盾：前者是平台规则，后者是模型在规则之外的偏好。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>价格透明在加剧。Shopify 的完整度检查要求价格不高于最低竞品 15%<sup class="cite"><a href="#src-44">44</a></sup>，代理会在预算内自动比价。在规格容易比较的品类，品牌溢价最先受到压力；在评价和体验难以量化的品类，品牌仍有作用。</li>
+      <li><span class="judg">view</span> 代理对"赞助"标签打折扣，对平台背书加分，这会把付费排序的形态推向"给代理更好的报价"（折扣、赠品、保障），而不是传统的竞价排名。对商家来说，营销预算会从买位置转向给代理可验证的理由。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-15" class="sec">
+  <div class="sec-head"><span class="num">15</span><span class="label">代理优化（ASO）</span></div>
+  <h2>AI 搜索带来的流量只有自然搜索的约 1%，但它在压缩 SEO 的点击；电商做 ASO 的重点是商品数据</h2>
+  <p class="sec-lede">这里的 ASO 指面向 AI 搜索和购物代理的优化，业内也叫 GEO 或 AEO，不是应用商店优化。它与 SEO 高度重叠，多出来的工作主要是被 Google 以外的 AI 系统读懂，以及让代理能直接下单。</p>
+
+  <h3>ASO 与 SEO 的区别</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">维度</th><th>SEO</th><th>ASO（GEO / AEO）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>目标</strong></td><td>在搜索结果里排名靠前，被用户点击</td><td>被 AI 的回答引用、被推荐、被购物代理选中下单</td></tr>
+        <tr><td><strong>结果形态</strong></td><td>一页 10 条链接，排第 5 也有流量</td><td>一个答案或几张商品卡片，赢家拿走大部分</td></tr>
+        <tr><td><strong>面对的系统</strong></td><td>主要是 Google 的索引</td><td>多套系统：Google AI Overviews / AI Mode（仍用 Google 索引）、ChatGPT（网页加商家推送的商品数据）、Muse（浏览器加 Meta 目录）等</td></tr>
+        <tr><td><strong>关键信号</strong></td><td>关键词、外链、页面体验</td><td>内容清楚可信、商品数据完整、第三方提及与评价、价格竞争力、政策清晰</td></tr>
+        <tr><td><strong>衡量方式</strong></td><td>排名、点击率、自然流量</td><td>被引用比例、AI 来源访问、代理订单，目前难以精确衡量</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>Google 的官方立场是"为生成式 AI 搜索做优化就是为搜索体验做优化，因此仍然是 SEO"，并明确说不需要专门的 llms.txt、特殊标记或为 AI 改写内容<sup class="cite"><a href="#src-10">10</a></sup>。在 Google 体系内，ASO 是 SEO 的延伸而不是替代。</li>
+      <li>真正的增量工作在 Google 之外：ChatGPT、Muse 等代理读取的是商品数据推送和浏览器看到的页面，而且最终要能完成结账（第 06、08 节）。</li>
+    </ul>
+  </div>
+
+  <h3>ASO 现在有多大：三个口径，结论不同</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">口径</th><th>数据</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><strong>流量</strong></td><td>AI 来源访问占全部流量 1.08%（Conductor，1,215 个企业网站，2025 年 5–9 月）；ChatGPT 带来的访问量是 Google 自然搜索的 0.62%（Marie Haynes，100 个网站、1.45 亿次访问）<sup class="cite"><a href="#src-9">9</a></sup></td><td>约为自然搜索的 1%。两项均转引自汇总页，未读原文</td></tr>
+        <tr><td><strong>转化与增长</strong></td><td>Shopify：AI 访客转化率比自然搜索高 64%，AI 订单同比增长 3.3 倍<sup class="cite"><a href="#src-73">73</a></sup>；Adobe：AI 引流转化率高 68%<sup class="cite"><a href="#src-6">6</a></sup></td><td>量小但质量高、增长快</td></tr>
+        <tr><td><strong>对 SEO 的冲击</strong></td><td>美国 Google 搜索 68% 没有产生点击（SparkToro，2026 年 1–4 月）；有 AI Overview 时自然结果点击率 2.36%，没有时 3.82%（Seer，2026 年 2 月）<sup class="cite"><a href="#src-9">9</a></sup></td><td>AI 本身流量小，但在压缩 SEO 能拿到的点击</td></tr>
+        <tr><td><strong>预算</strong></td><td>无可靠数据</td><td>流传的"AEO 占搜索预算 15%"出自一份页面自标"示意数据"的调查<sup class="cite"><a href="#src-93">93</a></sup>；其他 9–15% 的说法多来自 GEO 服务商，分母不一</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>各研究的分母不同（全部流量、自然搜索访问、页面浏览），不能直接相加或比较。Position Digital 是 SEO 机构，汇总页本身提示"AI 可见度数据只能作方向参考"。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>如果只看流量，ASO 还不值得大规模投入；但如果看转化和对 SEO 的冲击，它已经影响到自然流量这块最大的免费渠道。合理的做法是把 ASO 并入 SEO 团队，而不是另起一摊。</li>
+      <li>对电商来说，第 02 节的"代理代为下单不到 1%"和这里的"AI 流量约 1%"是同一个阶段的两面：发现已经开始转移，交易还没有。</li>
+    </ul>
+  </div>
+
+  <h3>电商商家怎么做 ASO</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>做什么</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><strong>先做好 SEO 基础</strong>：页面被收录、可显示摘要；在 Search Console 加入生成式 AI 功能并查看效果报告</td><td>Google 只在 AI 功能中展示已收录、可显示摘要的页面<sup class="cite"><a href="#src-10">10</a></sup></td></tr>
+        <tr><td class="rank">2</td><td><strong>把商品数据做完整</strong>：进入 Google Merchant Center、Shopify Catalog 和 ChatGPT 的商品数据推送；补齐描述、图片、评价、规格和实时价格库存</td><td>Shopify 的完整度检查：价格不高于最低竞品 15% 以上、规格名不用缩写、法律声明在描述前 6,000 字符<sup class="cite"><a href="#src-44">44</a></sup>；Google 也建议商品走 Merchant Center<sup class="cite"><a href="#src-10">10</a></sup></td></tr>
+        <tr><td class="rank">3</td><td><strong>把店铺事实讲清楚</strong>：退货、运费、保修、联系方式结构化发布</td><td>代理会查询这些事实，Shopify 用 Knowledge base 专门提供<sup class="cite"><a href="#src-74">74</a></sup>；Muse 的排序规则偏向知名、可信的商家<sup class="cite"><a href="#src-60">60</a></sup></td></tr>
+        <tr><td class="rank">4</td><td><strong>写有信息量的内容</strong>：先给答案，提供原创数据、对比和选购指南</td><td>Google 强调"非同质化"内容，并警告为覆盖各种问法批量生成页面属于规模化内容滥用<sup class="cite"><a href="#src-10">10</a></sup></td></tr>
+        <tr><td class="rank">5</td><td><strong>争取第三方提及和真实评价</strong></td><td>AI 回答常引用媒体、评测和论坛，而不只是品牌官网；Google 提醒刻意制造的"提及"作用有限<sup class="cite"><a href="#src-10">10</a></sup></td></tr>
+        <tr><td class="rank">6</td><td><strong>让代理能读、能买</strong>：检查 robots.txt 是否误封 AI 爬虫；开通代理结账；可提供 agents.md 或 llms.txt</td><td>Shopify 自动生成 agents.md、llms.txt<sup class="cite"><a href="#src-44">44</a></sup>；Google 明确说它不需要这类文件<sup class="cite"><a href="#src-10">10</a></sup></td></tr>
+        <tr><td class="rank">7</td><td><strong>单独衡量 AI 渠道</strong>：分析工具里拆出 AI 来源；看平台的代理渠道报表；定期抽样各代理的推荐结果</td><td>Search Console 有生成式 AI 效果报告<sup class="cite"><a href="#src-10">10</a></sup>；Shopify 后台按 AI 渠道报告销售与转化<sup class="cite"><a href="#src-14">14</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>第 2、3 项是电商 ASO 与内容型网站 ASO 最大的区别：代理选商品时看的是结构化数据和政策，而不是文章写得多好。这两项也是第 20 节启示 1 的具体做法。</li>
+      <li>代理会按自己的逻辑重新排序，Shopify 也提示完整度只是"方向性信号"<sup class="cite"><a href="#src-14">14</a></sup>。ASO 能提高被选中的概率，但没有 SEO 那样稳定的排名可以争取。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-16" class="sec">
+  <div class="sec-head"><span class="num">16</span><span class="label">错单、欺诈与安全</span></div>
+  <h2>代理订单的拒付率目前与人工订单几乎相同，但利用代理的欺诈在快速增长，而规则默认让商家和持卡人兜底</h2>
+  <p class="sec-lede">代理带来的风险分成四类：买错、被骗、被盗用、被操纵。前两类已经有数据，后两类主要来自安全研究。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">风险</th><th>目前的证据</th><th>谁承担</th></tr></thead>
+      <tbody>
+        <tr><td><strong>拒付与纠纷</strong></td><td>Forter：个人代理订单的拒付率与同一批商家的人工订单只差 0.012 个百分点（60 天数据，代理订单近四五周才放量，结论尚早）；金额最大的纠纷多是"货不对板"一类的服务纠纷，最大一笔 5,514 美元<sup class="cite"><a href="#src-4">4</a></sup></td><td>默认由商家承担；Worldpay 认为代理交易尚无正式的责任转移（据 Chargeflow 转引）<sup class="cite"><a href="#src-5">5</a></sup></td></tr>
+        <tr><td><strong>欺诈</strong></td><td>Forter：利用自动化的欺诈尝试两个月翻倍；一个团伙用同一个购物代理，在一天内把某网站的代理订单从十几单推到 130 多单，几百个"买家"只对应几十台设备<sup class="cite"><a href="#src-4">4</a></sup>。Riskified 测试 ChatGPT 站内结账时发现，交易缺少风控模型常用数据的约 34%，本应拒绝的订单被批准（据 The Paypers）<sup class="cite"><a href="#src-94">94</a></sup></td><td>商家的风控层</td></tr>
+        <tr><td><strong>买错</strong></td><td>Visa 测试中失败率 42.8%，失败的运行里 54% 仍然下单<sup class="cite"><a href="#src-3">3</a></sup>；用户批准的是金额，不是具体商品（第 09 节）<sup class="cite"><a href="#src-23">23</a></sup></td><td>用户与商家；Visa 规则把代理的行为算在持卡人头上（见下）</td></tr>
+        <tr><td><strong>被操纵与账户被盗</strong></td><td>Brave 演示：Reddit 评论里隐藏的指令让 Perplexity Comet 读取用户邮箱、触发并读取一次性验证码，进而接管账户，修复后仍未完全解决<sup class="cite"><a href="#src-95">95</a></sup>。基准测试中，6 个前沿模型平均在 25% 的任务里被网页中的诱导改变行为（13%–43%）<sup class="cite"><a href="#src-96">96</a></sup>。对 12 亿个网址的扫描发现 1.53 万个真实的提示注入实例，约 70% 藏在页面不显示的 HTML 里<sup class="cite"><a href="#src-97">97</a></sup></td><td>用户与代理厂商；商家的商品页和评论区可能被用作攻击载体</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>未找到代理订单退货率的公开数据。Forter 的数据来自其自有网络，未披露样本量和"代理订单"的定义。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>拒付率与人工订单持平，说明代理订单目前并不比人工订单"更危险"；但这是代理放量才四五周时的数据，而欺诈者的采用速度与消费者同步。Forter 的原话是："消费者在采用这项技术，欺诈者也在采用。"<sup class="cite"><a href="#src-4">4</a></sup></li>
+      <li>代理把两种新风险带进了商家的系统：被批量伪造的"代理买家"，以及藏在页面和评论里、针对代理的指令。前者是风控问题，后者意味着商家自己的网站也可能成为攻击别人的工具。</li>
+      <li><span class="judg">view</span> 自动盯价会放大标价错误。淘宝千问可设到价自动下单<sup class="cite"><a href="#src-45">45</a></sup>，Alexa for Shopping 也有到价自动购买<sup class="cite"><a href="#src-50">50</a></sup>；Grok Bot 的 Deal Watcher 会盯价，但下单前要用户同意<sup class="cite"><a href="#src-23">23</a></sup>。这类功能普及后，商家一旦标错价或限时折扣设置失误，代理可能在很短时间内集中下单，损失扩散得比人工抢购更快。</li>
+    </ul>
+  </div>
+
+  <h3>责任规则：默认让持卡人和商家兜底</h3>
+  <p>商家条款先把责任放在用户一侧：Best Buy 把代理下的单视同用户本人下单<sup class="cite"><a href="#src-20">20</a></sup>；Shopify 提醒用户，自己批准过的付款事后申诉可能不成功<sup class="cite"><a href="#src-23">23</a></sup>。Visa 2026 年 10 月版的核心规则新增"代理平台要求"，规定持卡人对代理支付服务商的行为负责，"如同交易由持卡人本人发起"，并要求订单确认至少保留 120 天，但没有为代理交易单设纠纷流程（据 Chargeflow 转引，未读 Visa 原文）<sup class="cite"><a href="#src-5">5</a></sup>。Mastercard 的商户指南写明，标准的欺诈检测、拒付权和纠纷流程同样适用于代理交易<sup class="cite"><a href="#src-98">98</a></sup>。保护措施正在出现：美国符合条件、用 Link 付款的 Muse 订单可享受 Stripe 的购物保障<sup class="cite"><a href="#src-23">23</a></sup>；据 Briefs，American Express 4 月表示会让符合条件的持卡人免于承担"AI 代理出错产生的费用"<sup class="cite"><a href="#src-33">33</a></sup>；Walmart 承诺代理买错也走正常退货<sup class="cite"><a href="#src-22">22</a></sup>。</p>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>在规则明确之前，商家能做的是留证据：代理的身份签名（TAP 或 Agent Pay）、用户的授权凭证（AP2 或 Verifiable Intent）、"批准时"与"下单时"的购物车对比、通知和取消记录<sup class="cite"><a href="#src-5">5</a></sup>。这正是第 07 节身份层和授权层协议要解决的问题。</li>
+      <li>建议把代理订单的拒付率单独统计。卡组织对商家的整体纠纷率有警戒线，代理订单的纠纷如果集中爆发，会拖累整个商户账户。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-17" class="sec">
+  <div class="sec-head"><span class="num">17</span><span class="label">监管与法律</span></div>
+  <h2>美国监管选择观望、交给合同和卡组织规则；欧盟则拟立法：代理替消费者签约时，必须让消费者选择确认级别，收了钱要披露</h2>
+  <p class="sec-lede">现行规则都是按"人下单"设计的。各地的分歧在于：是先让市场和卡组织定规则，还是先把消费者的控制权写进法律。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="min-width:7.5rem">辖区</th><th>现状</th><th>对代理和商家的含义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>美国：法院</strong></td><td>第九巡回法院推翻了 Amazon 针对 Perplexity 的初步禁令，理由是"代表用户行事的代理就是用户本人"；诉讼仍在继续<sup class="cite"><a href="#src-83">83</a></sup></td><td>"未经授权访问"这条法律路径变窄，平台更多转向技术和条款手段（第 12 节）</td></tr>
+        <tr><td><strong>美国：支付法规</strong></td><td>Regulation E 和 Regulation Z 都没有提到 AI 代理。按研究机构的解读，消费者把凭证交给代理很可能被视为授权，纠纷权利因此不明确<sup class="cite"><a href="#src-99">99</a></sup>；截至 2026 年 11 月，CFPB 没有发布针对代理的规则或指引<sup class="cite"><a href="#src-100">100</a></sup></td><td>用户事后申诉可能失败（第 16 节）；业内建议 CFPB 明确"授权代理不等于放弃纠纷权利"，目前只是建议<sup class="cite"><a href="#src-99">99</a></sup></td></tr>
+        <tr><td><strong>美国：FTC</strong></td><td>FTC 主席 Ferguson 2026-09-25 表示"现在不是制定新的 AI 代理法律的时候"，同时警告企业不要拿代理推卸责任（据 Chargeflow 转引）<sup class="cite"><a href="#src-100">100</a></sup></td><td>短期内没有专门立法，现有的反欺诈和虚假宣传执法照常适用</td></tr>
+        <tr><td><strong>卡组织与标准</strong></td><td>Visa 核心规则 4.1.23（持卡人对代理负责）；EMVCo 代理支付框架草案 2026-09-01 发布、9 月底截止征求意见；Mastercard 2026-09-30 推出 Agent Pay 信任框架；AP2 已交给 FIDO<sup class="cite"><a href="#src-100">100</a><a href="#src-68">68</a></sup></td><td>在美国，事实上的规则由卡组织和标准组织在写（第 16 节）</td></tr>
+        <tr><td><strong>英国</strong></td><td>财政部 2026-07-14 发起支付服务监管现代化咨询，询问同意、核验和责任规则是否需要为代理支付修改，10 月 6 日截止，尚无政府回应（截至 11 月中）<sup class="cite"><a href="#src-100">100</a></sup></td><td>英国可能是第一个改写支付授权规则的市场</td></tr>
+        <tr><td><strong>欧盟：AI 法案</strong></td><td>第 50 条透明度义务已生效（用户须知道自己在与 AI 互动）；高风险清单 2027-12-02 起适用，不包括消费购物代理<sup class="cite"><a href="#src-100">100</a></sup></td><td>购物代理主要受透明度义务约束</td></tr>
+        <tr><td><strong>欧盟：《数字公平法》提案</strong></td><td>2026-11-11 发布，第 26 条专门规定替消费者签约的 AI 代理：消费者首次使用时选择"每笔都确认""按条件确认（如价格上限、有效期）"或"不确认"，可随时修改；代理推荐的交易若有人付费或存在利益冲突，无论哪种设置都必须披露并逐笔确认；商家须发送简明的订单确认，且不得强制消费者使用代理<sup class="cite"><a href="#src-88">88</a><a href="#src-101">101</a></sup>。同时提出的《消费者保护合作条例》修订案拟让欧盟委员会直接调查跨多国的大规模案件，最高罚全球年营业额的 6%<sup class="cite"><a href="#src-108">108</a></sup></td><td>仍是提案，需经欧洲议会和理事会通过。若通过，"付费推荐"在自动下单模式下将基本失效（第 14 节）</td></tr>
+        <tr><td><strong>印度</strong></td><td>NPCI 用支付基础设施定义代理授权：额度内委托（第 05 节）<sup class="cite"><a href="#src-49">49</a></sup></td><td>授权模型由公共基础设施统一规定</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-note"><p>《数字公平法》的条款依据律所和媒体的解读，未读委员会原文；Visa 规则与 Worldpay 的分析只见 Chargeflow 转引。本节没有覆盖隐私法规（如 GDPR、CCPA）对浏览器代理保存登录状态、跨商家建立用户画像的适用问题。以上不构成法律意见。</p></div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>两种模式会塑造不同的代理产品。美国由合同和卡组织规则主导，"持卡人对代理负责"让代理厂商的激励偏向多做自动下单；欧盟若通过《数字公平法》，确认分级和付费披露会写进代理的产品设计，自动下单与付费推荐难以并存。</li>
+      <li>对零售商，三件事与辖区无关、现在就可以做：保留可举证的订单记录；不强制消费者使用代理；准备机器可读的售前信息（欧盟提案已为"双方都是自动化系统"的交易预留这一做法<sup class="cite"><a href="#src-88">88</a></sup>）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-18" class="sec">
+  <div class="sec-head"><span class="num">18</span><span class="label">各方得失</span></div>
+  <h2>每一方的策略都由同一个问题决定：新入口会抢走自己的哪一部分利润</h2>
+  <p class="sec-lede">代理把"需求入口"从搜索、市场平台和品牌官网移到了对话里。各方的选择，是在保护旧入口的利润和抢占新入口之间做权衡。</p>
+
+  <h3>参与方的得失与策略动机</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>参与方</th><th>得</th><th>失 / 风险</th><th>当前策略与原因</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Meta</strong></td><td>第一次直接拿到交易环节的收入和数据；10M+ 用户的新入口</td><td>算力成本高：2026 年资本开支 1,350–1,450 亿美元，Q3 自由现金流为 −21 亿美元<sup class="cite"><a href="#src-16">16</a></sup></td><td>用户免费、按交易收费、提前变现。Meta 没有自己的电商要保护，只有广告要升级，所以最激进。</td></tr>
+        <tr><td><strong>OpenAI</strong></td><td>购物意图最大的入口（17 亿次/周）</td><td>结账环节难做，商家不配合</td><td>退回发现层，让商家用自己的结账，并在免费层投放广告；ChatGPT 里的 ACP 主要用于接收商品数据（第 07 节）。原因是不掌握履约和售后，强行抽成会失去商家目录。</td></tr>
+        <tr><td><strong>Google</strong></td><td>把 AI Mode 和 Gemini 变成可成交的界面</td><td>搜索广告被对话分流</td><td>与零售商共同制定开放协议（UCP），商家保留卖方身份，变现走广告：AI Mode 已有对话式广告和 Direct Offers（第 14 节）。目标是成为中立的基础设施，保住广告主。</td></tr>
+        <tr><td><strong>Amazon</strong></td><td>自有代理（4 亿用户）巩固闭环</td><td>外部代理绕过广告位（Q3 广告收入 196 亿美元）和"首选入口"地位</td><td>封堵外部代理、诉讼，推广 Alexa for Shopping（13 国上线、插入广告、可代用户去其他网站下单）；口头表示未来会合作。最领先、广告最重的一方，开放的代价最大（第 13 节）。</td></tr>
+        <tr><td><strong>Walmart</strong></td><td>出现在每一个代理里，获得增量分发</td><td>代理成为新的中间商，掌握消费者</td><td>受控开放（MCP 网关、代理档案、消费限额、代理拿不到卡号），同时与 OpenAI、Google、Meta 合作（第 09、12 节）。挑战者开放的收益大于代价。</td></tr>
+        <tr><td><strong>Shopify</strong></td><td>成为数百万商家通向所有代理的"总线"</td><td>代理直接对接大品牌，绕过平台</td><td>默认开启、免费起步、保留收费权，并争当代理的默认钱包（Shop Pay）。中小商家没有能力逐个对接代理，Shopify 的价值在于聚合（第 08 节）。</td></tr>
+        <tr><td><strong>品牌与中小商家</strong></td><td>低成本的新渠道；目录可一次分发到多个代理</td><td>排序偏向知名商家；客户关系和数据被代理截留</td><td>大多被动加入（通过 Shopify 默认开启）。大品牌受益更多，挑战者品牌的门槛更高。</td></tr>
+        <tr><td><strong>支付方（Stripe、Shop Pay、PayPal）</strong></td><td>代理需要已绑定的支付凭证，支付方成为必经之路</td><td>代理错单引发拒付和纠纷</td><td>争当代理的默认钱包。Stripe 为 Muse 提高了信用额度<sup class="cite"><a href="#src-16">16</a></sup>；PayPal 与 Perplexity 合作<sup class="cite"><a href="#src-55">55</a></sup>，并宣布支持 Muse<sup class="cite"><a href="#src-104">104</a></sup>。谁持有凭证，谁就有议价权。</td></tr>
+        <tr><td><strong>银行与卡组织</strong></td><td>新的交易量</td><td>欺诈与责任边界不清</td><td>分化明显：JPMorgan 禁止第三方代理<sup class="cite"><a href="#src-20">20</a></sup>；American Express 为代理错误提供保护<sup class="cite"><a href="#src-33">33</a></sup>；Visa 用基准测试和身份协议（TAP）建立行业标准<sup class="cite"><a href="#src-3">3</a><a href="#src-70">70</a></sup>；FIDO 的代理支付工作组由 Visa 和 Mastercard 成员主持<sup class="cite"><a href="#src-68">68</a></sup>。</td></tr>
+        <tr><td><strong>消费者</strong></td><td>省时间、比价、找优惠</td><td>错单（失败的运行中 54% 仍然下单）；推荐中立性存疑</td><td>尝试多，信任少：只有 20–25% 的人信任代理完成购买。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>一条规律可以解释大部分策略：<strong>旧入口利润越大的一方越保守（Amazon、银行），没有旧入口要保护的一方越激进（Meta），夹在中间的选择做标准制定者（Google、Shopify）。</strong></li>
+      <li>新的"过路费"可能落在三个位置：代理（排序权）、支付凭证（钱包）、聚合平台（目录）。商家应避免在这三个位置同时依赖同一家公司。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-19" class="sec">
+  <div class="sec-head"><span class="num">19</span><span class="label">长期走向</span></div>
+  <h2>最可能的终局是混合结构：大零售商靠自有代理保持闭环，长尾走协议，代理靠排序收费</h2>
+  <p class="sec-lede">三种力量在拉扯：代理想成为新的聚合者，大零售商想用自有代理守住闭环，协议想让代理和商家点对点交易。不同类别的商家会落在不同的结构里。</p>
+
+  <h3>三种情景</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>情景</th><th>描述</th><th>需要什么条件</th><th>今天的证据</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A. 代理成为新聚合者</strong></td><td>一两个代理掌握消费者习惯、身份和支付，像当年的搜索和市场平台一样收取渠道费</td><td>流量高度集中；支付凭证沉淀在代理一侧；商家离不开</td><td>Muse 已占 53% 的代理订单；Meta 要求"更早"变现；Stripe/Shop Pay 凭证已绑定在 Muse 内</td></tr>
+        <tr><td><strong>B. 零售商自有代理主导</strong></td><td>高频、品类全的零售商用自有代理守住闭环，外部代理只能触达长尾</td><td>零售商有足够的频次、个性化数据和支付信息</td><td>Alexa for Shopping 4 亿用户；Jassy："primary shopping agent"<sup class="cite"><a href="#src-21">21</a></sup></td></tr>
+        <tr><td><strong>C. 协议化的代理网络</strong></td><td>消费者代理与商家代理通过开放协议直接交易，商家保留卖方身份，代理之间按推荐质量竞争</td><td>协议成熟；身份与责任规则清晰；代理可靠性过关</td><td>UCP、ACP、MCP 网关；Meta CFO："consumer and business agents could connect and transact directly"<sup class="cite"><a href="#src-16">16</a></sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li><span class="judg">view</span> 我们认为最可能出现三者混合：Amazon 这类巨头走 B；中长尾商家经 Shopify、Google 或零售商自建的网关走 C；代理则在 C 的基础上通过排序和广告收取 A 式的过路费，类似搜索引擎在开放网页上靠广告赚钱。</li>
+      <li>决定落在哪种情景的关键变量有四个：①身份与支付凭证由谁持有；②代理错单的责任规则；③代理排序是否允许付费；④代理的可靠性能否越过"三次都成功"的门槛（目前只有 34%）。</li>
+      <li>中国提供了情景 B 的现实样本：阿里巴巴把淘宝天猫全部商品接入自家的千问，目录、支付、物流和代理都在一家公司（第 05 节）。美国最接近这一模式的是 Amazon。</li>
+      <li>Bain 预测到 2030 年，代理将占美国电商的 15–25%（3,000–5,000 亿美元）<sup class="cite"><a href="#src-102">102</a></sup>。今天的 0.2% 是全球金额份额，美国单独的份额没有公布；假设美国也在 0.2% 左右，4 年内份额要放大 75–125 倍，相当于每年扩大约 3 倍。这个数字更适合作为方向，而不是规划基数。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-20" class="sec">
+  <div class="sec-head"><span class="num">20</span><span class="label">启示</span></div>
+  <h2>先把商品变得"能被代理读懂"，再用受控网关和账户授权管住代理下单</h2>
+  <p class="sec-lede">以下按"对零售商、品牌或平台决策的影响"排序。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>启示</th><th>证据</th><th>怎么做</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rank">1</td>
+          <td><strong>发现层是现在的主战场</strong><br><span class="chip k-opportunity" style="margin-left:0">机会</span> <span class="chip c-high">高</span></td>
+          <td>AI 引流翻倍、转化率高 68%；ChatGPT 每周 17 亿次零售提问；OpenAI 退回发现层（第 02 节）</td>
+          <td>结构化目录、实时价格与库存；经 Shopify Catalog、Google Merchant Center/UCP、Meta 目录分发；跟踪各代理的推荐份额。具体做法见第 15 节</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td><strong>对代理流量做主动选择：封堵、放行或受控接入</strong><br><span class="chip k-risk" style="margin-left:0">风险</span> <span class="chip c-medium">中</span></td>
+          <td>80% 的代理订单走商家网页，而且代理往往不表明身份；第九巡回法院削弱了法律封堵手段（第 06、17 节）</td>
+          <td>无论选哪种，都在结账环节识别代理流量；如选择开放，可用的控制手段包括代理身份档案、消费限额、人工确认、不暴露卡号和违规即封</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td><strong>高频零售商：自建助手与开放网关并行</strong><br><span class="chip k-structure" style="margin-left:0">结构</span> <span class="chip c-medium">中</span></td>
+          <td>Amazon 的购物助手 2025 年服务 3 亿多用户、带来近 120 亿美元增量收入；Walmart 两条路一起走；Booking、Expedia 的自家助手"目前没有带来转化"（第 13 节）</td>
+          <td>频次高、品类全的零售商自建助手守住老顾客，同时用网关接住外部代理；中小零售商把投入放在被外部代理读懂，而不是自建</td>
+        </tr>
+        <tr>
+          <td class="rank">4</td>
+          <td><strong>守住付款身份和购物记录</strong><br><span class="chip k-structure" style="margin-left:0">结构</span> <span class="chip c-medium">中</span></td>
+          <td>代理拿不到真实卡号，付款身份落在钱包方或零售商手里；Walmart 用账户授权守住了付款关系、数据和退货规则（第 09 节）</td>
+          <td>有账户体系的零售商，可以用代理档案和消费上限把付款留在自己的账户里；其余商家至少支持代理常用的钱包（Shop Pay、Link、Google Pay）；只给代理完成任务所需的数据</td>
+        </tr>
+        <tr>
+          <td class="rank">5</td>
+          <td><strong>趁免费期测量增量，但成本会以广告和付费排序回来</strong><br><span class="chip k-opportunity" style="margin-left:0">机会</span> <span class="chip c-medium">中</span></td>
+          <td>当前抽成为 0 到"小额"；ChatGPT 已在免费层投放广告，Google 把广告和 Direct Offers 放进 AI Mode，Booking、Expedia 已参与 OpenAI 的按点击付费测试（第 11、14 节）</td>
+          <td>按代理拆分归因，并用留出对照组测增量（第 02 节）；在长期模型中按 3–5% 的渠道费加代理广告预算做敏感性分析</td>
+        </tr>
+        <tr>
+          <td class="rank">6</td>
+          <td><strong>错单与责任是最大的隐性成本</strong><br><span class="chip k-risk" style="margin-left:0">风险</span> <span class="chip c-high">高</span></td>
+          <td>Visa：失败率 42.8%，失败的运行中 54% 仍然下单；代理订单拒付率目前与人工订单几乎相同，但自动化欺诈尝试两个月翻倍；拒付默认由商家承担（第 16 节）</td>
+          <td>为代理订单单设退货和客服流程；留存代理身份签名、用户授权凭证和"批准时与下单时"的购物车记录；单独统计代理订单的拒付率</td>
+        </tr>
+        <tr>
+          <td class="rank">7</td>
+          <td><strong>不押注单一协议，把投入放在商品数据和身份上</strong><br><span class="chip k-structure" style="margin-left:0">结构</span> <span class="chip c-medium">中</span></td>
+          <td>UCP 与 ACP 设计趋同、成员重叠；协议订单只占 20%；Shopify 等平台替商家同时支持多套协议（第 07、08 节）</td>
+          <td>通过平台或一套标准接口接入；发布机器可读的能力清单（<code>/.well-known</code>）；跟踪 Web Bot Auth 等身份标准，准备识别和放行签名代理</td>
+        </tr>
+        <tr>
+          <td class="rank">8</td>
+          <td><strong>挑战者品牌有机会，但要赢在可验证的商品属性上</strong><br><span class="chip k-opportunity" style="margin-left:0">机会</span> <span class="chip c-medium">中</span></td>
+          <td>Muse 的规则偏向知名商家；但实验显示品牌优势脆弱：评分高 0.075 星或价格低 7.3%，新品牌胜率就升到 64–80%；代理对"赞助"标签打折扣（第 14 节）</td>
+          <td>补齐评分、评论和规格等可验证属性；争取平台背书而不是购买"赞助"位置；每次模型更新后重新抽样测试推荐结果</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>第 1、5 条共享同一个驱动因素：代理目前还在争取商家。两者是同一个赌注，应该在免费窗口内一起推进。</li>
+      <li>第 2、4、6 条也共享同一个驱动因素：代理不可靠、身份不明，而付款身份决定出错时谁来兜底。网关加账户授权能同时解决这三个问题，优先级应该高于为单个代理做定制集成。</li>
+      <li>第 7 条是"少做"的建议：协议之争的大部分成本会被平台吸收，商家不需要提前站队。</li>
+    </ul>
+  </div>
+
+  <h3>Not the Story</h3>
+  <div class="prose">
+    <ul>
+      <li><strong>"ChatGPT 会成为最大的购物入口，并直接拿走结账。"</strong>OpenAI 在收取 4% 五周后就放弃了站内结账，回到做发现；在代理订单份额上，ChatGPT（18%）落后于 Muse（53%）。</li>
+      <li><strong>"AI 代理已经在大规模替代人购物。"</strong>代理代为结账只占全球电商交易的 0.4%、金额的 0.2%。规模化的是 AI 影响下的人工购买。</li>
+      <li><strong>"开放协议会成为主要接入方式。"</strong>目前 80% 的代理订单走商家网页结账，协议只占 20%。协议是方向，还不是现实。</li>
+      <li><strong>"UCP 和 ACP 是你死我活的标准战，商家必须选边。"</strong>两者的设计在趋同，Stripe、Meta 同时出现在两边的治理或维护名单里<sup class="cite"><a href="#src-12">12</a><a href="#src-13">13</a></sup>；协议订单目前只占 20%。对多数商家，平台会替它们同时支持两套协议。</li>
+      <li><strong>"ASO 会取代 SEO。"</strong>AI 带来的流量只有自然搜索的约 1%<sup class="cite"><a href="#src-9">9</a></sup>，Google 明确说为生成式 AI 搜索做优化"仍然是 SEO"<sup class="cite"><a href="#src-10">10</a></sup>。ASO 增加的是商品数据和代理结账的工作，不是另一套排名游戏。</li>
+      <li><strong>"大品牌在代理里天然占优，挑战者没有机会。"</strong>要把模型和平台分开看。模型本身并不无条件偏爱大品牌：规格相同时代理确实偏爱知名品牌，但评分略高或价格略低的新品牌就能翻盘，商品参数解释了 82.4% 的排序差异，品牌只占 1.2%<sup class="cite"><a href="#src-90">90</a></sup>。平台规则却可能向大商家倾斜：Muse 的指令文件要求前五个结果来自知名商家（第 10 节）。挑战者要先进入目录、过了平台的门槛，再靠可验证的评分和价格取胜。</li>
+      <li><strong>"代理订单会立刻引爆欺诈和拒付。"</strong>目前代理订单的拒付率与人工订单几乎相同<sup class="cite"><a href="#src-4">4</a></sup>。风险在增长，但还不是现实中的主要成本。</li>
+      <li><strong>"Amazon 封堵外部代理，必然会输。"</strong>Amazon 自家代理有 4 亿用户，Jassy 称外部代理没有对广告业务造成实质影响<sup class="cite"><a href="#src-21">21</a></sup>。这是公司自己的说法，但目前没有反证。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-21" class="sec">
+  <div class="sec-head"><span class="num">21</span><span class="label">反方观点</span></div>
+  <h2>最强的反方观点：代为结账可能在两年内越过拐点，比本报告预期的更快</h2>
+  <p class="sec-lede">本报告的主线是"发现已规模化，结账还很小"。下面分别从两个方向挑战这条主线，然后列出排除了哪些解释。</p>
+  <div class="prose">
+    <h3>反方一：拐点比预期更近</h3>
+    <p>Muse 只用六周就有 1,000 万人设置了个人代理，交易量大到让 Stripe 不得不提高额度<sup class="cite"><a href="#src-16">16</a></sup>；Forter 网络的代理订单同比增长 100 倍以上，代理订单的客单价是人工订单的两倍多<sup class="cite"><a href="#src-2">2</a></sup>；Walmart、Shopify、Google 都已把接入做成正式产品，供给侧的障碍正在快速消失。模型能力也在快速进步：最好的模型通过率已达 82%。如果可靠性再提升一个台阶，从 0.4% 起步、每年增长 3–5 倍，两年内就能达到几个百分点。中国的经验也提示，当平台同时拥有目录和支付时，代理购物可以很快放量：阿里巴巴称已有 2.5 亿用户通过千问首次体验 AI 购物（第 05 节）。届时，费率和排序权会比本报告设想的更早成为现实问题。</p>
+    <h3>反方二：只是一阵热潮</h3>
+    <p>平均失败率 42.8%，三次运行全部成功只有 34%<sup class="cite"><a href="#src-3">3</a></sup>；只有 20–25% 的人信任代理完成购买<sup class="cite"><a href="#src-1">1</a></sup>；Jassy 认为外部代理"体验还不好，也不比直接去零售商更方便"<sup class="cite"><a href="#src-21">21</a></sup>；最大的零售商仍在封堵。黑五的增长可能主要来自 Muse 上线带来的一次性新奇效应。</p>
+    <h3>已排除的解释</h3>
+    <ul>
+      <li><strong>"Forter 的 199–204× 代表全市场增长"</strong>：这是单一风控厂商网络的数据，而且基数极低，只能说明方向，不能说明规模。</li>
+      <li><strong>"代理让人多花钱"</strong>：222 美元对 98 美元的客单价差距里混入了旅行订单（509 美元），属于构成效应，不是因果关系。</li>
+      <li><strong>"AI 引流转化高 68%，说明 AI 推荐更有效"</strong>：从 AI 点进来的访客本来购买意向就更强，属于选择效应，只能说明两者相关。</li>
+      <li><strong>"Muse 的领先说明它的模型最强"</strong>：Muse 的份额主要来自分发和已绑定的支付凭证；在能力测试中，Google 与之并列。</li>
+    </ul>
+    <p><span class="judg">view</span> 综合两边的观点，我们维持主线判断，但把"结账拐点"的置信度从"低"上调为"待定"，交给第 22 节的信号来验证。</p>
+  </div>
+</section>
+
+<section id="sec-22" class="sec">
+  <div class="sec-head"><span class="num">22</span><span class="label">观察信号</span></div>
+  <h2>未来六个月，有五个信号会决定这份判断是否需要修正</h2>
+  <p class="sec-lede">每个信号都可以由他人从公开来源复核。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>信号</th><th>当前</th><th>如果变化，意味着</th><th>去哪里看</th><th>何时查</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Meta 是否披露 Muse 的交易费率或商务收入</strong></td><td>未披露</td><td>费率超过 5%：代理开始行使议价权，情景 A 加速</td><td>Meta Q4 2026 财报电话会</td><td class="num">2027-01</td></tr>
+        <tr><td><strong>代理代为结账的份额</strong></td><td>0.4% 交易 / 0.2% 金额</td><td>超过 2%：拐点到来，反方一成立</td><td>Bain、Accertify、Forter 的更新</td><td class="num">2027-06</td></tr>
+        <tr><td><strong>协议与身份：协议结账的占比；主要零售商是否要求代理签名认证；UCP 与 ACP 是否互认</strong></td><td>协议 20% / 网页 80%；未见强制签名；两份规范互不提及</td><td>协议超过 50%、强制签名或两者互认：受控接入成为主流，情景 C 加速，浏览器代理受压</td><td>Forter 代理数据页；Amazon、Walmart 开发者条款；ucp.dev 公告与 ACP 仓库</td><td class="num">2027-02</td></tr>
+        <tr><td><strong>法律边界：Amazon 诉 Perplexity 的后续；欧盟《数字公平法》立法进程</strong></td><td>第九巡回法院已推翻禁令；欧盟提案 2026-11-11 发布</td><td>封堵被判合法：封闭模式的法律基础更稳。欧盟正式立法通常要一年以上，六个月内能看到的是议会和理事会的立场；若立场保留确认分级与付费披露，自动下单与付费推荐将难以并存</td><td>北加州联邦法院案卷 3:25-cv-09514；欧洲议会与理事会进程</td><td class="num">2027-03</td></tr>
+        <tr><td><strong>渠道收费与付费排序：Shopify 是否收费；代理内广告是否进入代为下单流程</strong></td><td>条款保留收费权；ChatGPT 与 AI Mode 的广告与回答分开展示</td><td>开始收费或广告进入代为下单：渠道成本上升，第 14 节的利益冲突变成现实</td><td>Shopify 条款与帮助中心；OpenAI、Google 的广告公告</td><td class="num">2027-03</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>最关键的是第一个信号。费率是商家经济学里最大的未知数，Meta 的定价也会成为其他代理的参照；第五个信号决定这笔成本会不会换成广告的形式出现。</li>
+      <li>第二和第三个信号合起来，可以区分"量在涨"（份额）和"涨得是否可控"（协议与身份）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-23" class="sec">
+  <div class="sec-head"><span class="num">23</span><span class="label">仍待验证</span></div>
+  <h2>有六个关键数字目前仍没有可靠的公开数据，它们是下一轮研究最值得追的</h2>
+  <p class="sec-lede">以下问题都查过，但没有可靠的公开数据或原文。它们都可能改变第 11 节的渠道经济学或第 16、17 节的风险判断。</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th style="min-width:7.5rem">问题</th><th>为什么还没有答案</th><th>去哪里找</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><strong>代理订单的退货率</strong></td><td>风控厂商只公布拒付率差距，没有退货数据</td><td>Forter、Riskified 等风控厂商的后续报告；零售商财报</td></tr>
+        <tr><td class="rank">2</td><td><strong>代理内广告的价格和效果</strong></td><td>OpenAI、Google 未公布广告收入、广告主数量或转化数据</td><td>Alphabet 财报；OpenAI 广告主文档；早期广告主的案例</td></tr>
+        <tr><td class="rank">3</td><td><strong>Visa 代理平台规则的原文</strong></td><td>只见服务商转引</td><td>Visa Core Rules 2026 年 10 月版第 4.1.23 节</td></tr>
+        <tr><td class="rank">4</td><td><strong>《数字公平法》的最终文本</strong></td><td>仍在立法程序中</td><td>欧洲议会与理事会的立法进程；EUR-Lex</td></tr>
+        <tr><td class="rank">5</td><td><strong>中国代理购物的交易额</strong></td><td>阿里巴巴只披露"首次体验"人数；支付宝的交易笔数只有单一媒体来源</td><td>阿里巴巴、蚂蚁集团财报与官方发布</td></tr>
+        <tr><td class="rank">6</td><td><strong>企业采购代理的规模</strong></td><td>Amazon Business 官方博客无法访问，第三方报道没有给出交易数据</td><td>Amazon Business 后续披露；采购软件厂商财报</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="read">
+    <h4>How to read this</h4>
+    <ul>
+      <li>第 1、2 项决定"代理渠道到底贵不贵"：今天的低费率只算了显性抽成，退货和广告是两块尚未定价的成本。建议作为下一轮研究的起点。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources" class="sec">
+  <div class="sec-head"><span class="num">↗</span><span class="label">来源</span></div>
+  <ol class="sources">
+    <li id="src-1"><a href="https://www.bain.com/insights/reality-check-agentic-commerce-in-retail-interactive/">Reality Check: Agentic Commerce in Retail</a> — Bain &amp; Company, 2026-11-20. Accessed 2026-11-30.</li>
+    <li id="src-2"><a href="https://ai.forter.com/agentic-bfcm">Agentic BFCM: AI agents on Black Friday &amp; Cyber Monday 2026</a> — Forter, live page. Accessed 2026-11-30; re-read 2026-12-03. <span class="src-note">Main figures from the 2026-11-30 snapshot; the page updated on 2026-12-03 is quoted separately where noted. Single-vendor network.</span></li>
+    <li id="src-3"><a href="https://investor.visa.com/news/news-details/2026/Visa-Releases-First-of-Its-Kind-Industry-Benchmark-for-AI-Shopping-Almost-Half-of-Test-Runs-Fail/default.aspx">Visa Releases First-of-Its-Kind Industry Benchmark for AI Shopping; Almost Half of Test Runs Fail</a> — Visa, 2026-11-05. Accessed 2026-11-30.</li>
+    <li id="src-4"><a href="https://www.forter.com/blog/agentic-transaction-data/">What Agentic Transaction Data Says About How Muse, Instinct, and Grok Shop</a> — Forter, 2026-11-18. Accessed 2026-12-02. <span class="src-note">Vendor network data; sample size not disclosed.</span></li>
+    <li id="src-5"><a href="https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need">Agentic Commerce Chargebacks: The Evidence Playbook Merchants Need</a> — Chargeflow, 2026-07-19, updated 2026-11-17. Accessed 2026-12-02. <span class="src-note">Vendor blog; source for Visa rule 4.1.23 and Worldpay statements (not read in original).</span></li>
+    <li id="src-6"><a href="https://www.techtimes.com/articles/331795/20261130/black-friday-online-sales-hit-131-billion-ai-referred-visits-turn-sales-68-more-often.htm">Black Friday Online Sales Hit $13.1 Billion; AI-Referred Visits Turn Into Sales 68% More Often</a> — Tech Times, 2026-11-30. Accessed 2026-11-30. <span class="src-note">Reports Adobe Analytics data; Adobe’s own release could not be loaded.</span></li>
+    <li id="src-7"><a href="https://sureno.ai/news/2026-11-30/meet-americas-newest-most-frustrating-middleman">Meet America’s newest, most frustrating middleman</a> — Business Insider (reprint on Sureno), 2026-11-30. Accessed 2026-11-30. <span class="src-note">OpenAI figure as reported; original OpenAI statement not seen.</span></li>
+    <li id="src-8"><a href="https://openai.com/index/powering-product-discovery-in-chatgpt/">Powering product discovery in ChatGPT</a> — OpenAI, 2026-03-24. Accessed 2026-11-30.</li>
+    <li id="src-9"><a href="https://www.position.digital/blog/ai-seo-statistics/">140+ AI SEO Statistics for 2026</a> — Position Digital, updated 2026-11-24. Accessed 2026-12-02. <span class="src-note">SEO agency aggregator; underlying studies (Conductor, Marie Haynes, SparkToro, Seer) not read directly.</span></li>
+    <li id="src-10"><a href="https://developers.google.com/search/docs/appearance/ai-features">Optimizing your website for generative AI features on Google Search</a> — Google Search Central, undated. Accessed 2026-12-02.</li>
+    <li id="src-11"><a href="https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/tree/main/changelog">ACP changelog (2026-01-30, 2026-04-17 releases)</a> — Agentic Commerce Protocol repository (GitHub). Accessed 2026-12-02. <span class="src-note">Latest stable release seen: 2026-04-17.</span></li>
+    <li id="src-12"><a href="https://ucp.dev/documentation/announcements/">UCP announcements</a> — ucp.dev, entries through 2026-11-13. Accessed 2026-12-02.</li>
+    <li id="src-13"><a href="https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/main/docs/governance.md">ACP governance and MAINTAINERS</a> — Agentic Commerce Protocol repository (GitHub), read 2026-12-02. Accessed 2026-12-02. <span class="src-note">README still says maintained by OpenAI and Stripe; MAINTAINERS.md lists Meta as a lead maintainer.</span></li>
+    <li id="src-14"><a href="https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/agentic-home">Managing agentic storefronts</a> — Shopify Help Center, undated. Accessed 2026-12-02.</li>
+    <li id="src-15"><a href="https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts">Shopify agentic storefronts</a> — Shopify Help Center, undated. Accessed 2026-11-30.</li>
+    <li id="src-16"><a href="https://stockanalysis.com/stocks/meta/transcripts/718643-q3-2026/">Meta Platforms Q3 2026 Earnings Call Transcript</a> — StockAnalysis, call held 2026-10-21. Accessed 2026-11-30.</li>
+    <li id="src-17"><a href="https://shopify.com/legal/terms-agentic-storefronts">Agentic Storefronts Supplemental Terms of Service</a> — Shopify, last updated 2026-10-06. Accessed 2026-11-30.</li>
+    <li id="src-18"><a href="https://openai.com/index/testing-ads-in-chatgpt/">Testing ads in ChatGPT</a> — OpenAI, 2026-02-09, updated 2026-08-11. Accessed 2026-12-02.</li>
+    <li id="src-19"><a href="https://blog.google/products/ads-commerce/google-marketing-live-search-ads/">A new generation of ads for the AI era of Search</a> — Google, 2026-05-20. Accessed 2026-12-02.</li>
+    <li id="src-20"><a href="https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html">AI shopping agents are having a moment, but Amazon and a growing number of sites threaten to stunt their growth</a> — CNBC, 2026-11-27. Accessed 2026-11-30.</li>
+    <li id="src-21"><a href="https://stockanalysis.com/stocks/amzn/transcripts/720308-q3-2026/">Amazon.com Q3 2026 Earnings Call Transcript</a> — StockAnalysis, call held 2026-10-29. Accessed 2026-11-30.</li>
+    <li id="src-22"><a href="https://corporate.walmart.com/content/corporate/en_us/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers.html">Walmart Makes It Possible for Agents to Shop on Behalf of Customers, While Keeping Customers in Control</a> — Walmart, 2026-10-21. Accessed 2026-12-02.</li>
+    <li id="src-23"><a href="https://www.yahoo.com/news/us/article/using-muse-chatgpts-dots-or-grok-bot-on-cyber-monday-how-to-let-an-ai-agent-shop-without-getting-burned-173553106.html">Using Muse, ChatGPT’s dots or Grok Bot on Cyber Monday? How to let an AI agent shop without getting burned</a> — Yahoo News (Jack Brewster), 2026-11-29. Accessed 2026-12-01. <span class="src-note">Cites Meta, xAI changelog, TechCrunch, Salesforce survey.</span></li>
+    <li id="src-24"><a href="https://www.coindesk.com/business/2026/11/30/ai-shopping-agents-reached-half-of-black-friday-merchants-but-handled-under-1-of-orders">AI shopping agents reached half of Black Friday merchants but handled under 1% of orders</a> — CoinDesk, 2026-11-30. Accessed 2026-11-30. <span class="src-note">Cites Accertify, Forter, Stripe.</span></li>
+    <li id="src-25"><a href="https://aisearch.similarweb.com/blog/ai-referral-traffic-by-industry/">AI Referral Traffic by Industry: 2026 Data</a> — Similarweb, 2026-09-03. Accessed 2026-11-30.</li>
+    <li id="src-26"><a href="https://www.sec.gov/Archives/edgar/data/0001326801/000119312526431036/d116268dfwp.htm">Meta Platforms, Inc. Free Writing Prospectus</a> — SEC EDGAR, 2026-10-26. Accessed 2026-11-30.</li>
+    <li id="src-27"><a href="https://ppc.land/amazons-ai-shopping-assistant-drove-12-billion-in-sales-for-2025/">Amazon’s AI shopping assistant drove $12 billion in sales for 2025</a> — PPC Land, 2026-02-07. Accessed 2026-11-30. <span class="src-note">Amazon’s own release not verified.</span></li>
+    <li id="src-28"><a href="https://www.zeroclickproject.com/insights/research/agentic-commerce-kpi-stack">The Agentic Commerce KPI Stack</a> — Zero Click Project, 2026-09-18. Accessed 2026-12-02. <span class="src-note">Cites Adobe Digital Insights and company-reported data.</span></li>
+    <li id="src-29"><a href="https://www.digitalcommerce360.com/2026/06/17/adobe-ai-referred-traffic-to-retail-sites-doubles-in-a-year/">Adobe: AI-referred traffic to retail sites doubles in a year</a> — Digital Commerce 360, 2026-06-17. Accessed 2026-12-02. <span class="src-note">Reports Adobe Analytics data.</span></li>
+    <li id="src-30"><a href="https://www.digitalcommerce360.com/2026/08/19/adobe-ai-referral-traffic-data-july-2026/">Adobe AI referral traffic data, July 2026</a> — Digital Commerce 360, 2026-08-19. Accessed 2026-12-02. <span class="src-note">Reports Adobe Analytics data.</span></li>
+    <li id="src-31"><a href="https://finance.yahoo.com/technology/ai/articles/shopify-13x-ai-referral-surge-130412285.html">Shopify’s 13x AI-Referral Surge Hides the Real Agentic Commerce Story</a> — Yahoo Finance / Forkast, 2026-08-01. Accessed 2026-12-02. <span class="src-note">Cites Shopify Q1 2026 data.</span></li>
+    <li id="src-32"><a href="https://fortune.com/2026/11/05/ai-agents-shopping-ranking-best-agent/">Visa tested AI shopping agents—and they failed nearly 50% of the time</a> — Fortune, 2026-11-05. Accessed 2026-11-30. <span class="src-note">Model names in the article appear garbled.</span></li>
+    <li id="src-33"><a href="https://www.briefs.co/news/meta-s-muse-runs-into-retail-and-bank-roadblocks/">Meta’s Muse Runs into Retail and Bank Roadblocks</a> — Briefs, 2026-11-27. Accessed 2026-11-30.</li>
+    <li id="src-34"><a href="https://techcrunch.com/2026/09/30/instincts-new-product-recommendations-are-giving-some-users-the-ick/">Instinct’s new product recommendations are giving some users the ick</a> — TechCrunch, 2026-09-30. Accessed 2026-11-30.</li>
+    <li id="src-35"><a href="https://support.google.com/merchants/answer/16837055?hl=en">About the Universal Commerce Protocol (UCP) and UCP-powered checkout feature on Google</a> — Google Merchant Center Help, undated. Accessed 2026-11-30.</li>
+    <li id="src-36"><a href="https://247wallst.com/cards/xpost-01m4ngyvtegeyecx5arht8yvjr">Grok Bot Can Now Shop and Check Out for You, Musk Says</a> — 24/7 Wall St., 2026-10-11. Accessed 2026-12-01. <span class="src-note">Based on Elon Musk’s X post.</span></li>
+    <li id="src-37"><a href="https://dev.to/rohan_techofficial_81a0f/grok-bot-got-a-wallet-what-xais-shopping-agent-actually-does-with-your-money-1n3g">Grok Bot Got a Wallet: What xAI’s Shopping Agent Actually Does With Your Money</a> — DEV Community, 2026-11-01. Accessed 2026-12-01. <span class="src-note">Secondary blog; not xAI documentation.</span></li>
+    <li id="src-38"><a href="https://krro.com/2026/11/30/can-an-ai-shopping-assistant-make-santas-job-easier/">Can an AI shopping assistant make Santa’s job easier?</a> — Reuters (Arriana McLymore), syndicated by KRRO, 2026-11-30. Accessed 2026-12-01. <span class="src-note">Test ran 2026-11-09 to 11-20.</span></li>
+    <li id="src-39"><a href="https://fintechnize.substack.com/p/agentic-commerce-meets-the-real-world">Agentic Commerce Meets the Real World</a> — Fintechnize (Charlie Liu), 2026-11-30. Accessed 2026-12-01. <span class="src-note">Commentary; summarizes the Toronto Star test, original not read.</span></li>
+    <li id="src-40"><a href="https://www.conduit.ai/blog/will-ai-agents-replace-booking-com">Will AI Agents Replace Booking.com? The 2026 Evidence</a> — Conduit, updated 2026-10-30. Accessed 2026-12-02. <span class="src-note">Vendor blog quoting filings, earnings calls and Skift.</span></li>
+    <li id="src-41"><a href="https://resonanceco.com/insights/ai-agents-have-started-booking-travel-will-they-choose-your-destination/">AI agents have started booking travel. Will they choose your destination?</a> — Resonance, 2026-10-08. Accessed 2026-12-02. <span class="src-note">Consultancy analysis citing Skift.</span></li>
+    <li id="src-42"><a href="https://openai.com/index/introducing-apps-in-chatgpt/">Introducing apps in ChatGPT and the new Apps SDK</a> — OpenAI, 2025-10-06. Accessed 2026-12-02.</li>
+    <li id="src-43"><a href="https://cporising.com/2026/12/01/amazon-business-reshape-2026/">Amazon Business Reshape 2026: AI, Integration, and a Broader Procurement Ambition</a> — CPO Rising (Ardent Partners), 2026-12-01. Accessed 2026-12-02. <span class="src-note">Third-party account of the event; Amazon Business blog returned 403.</span></li>
+    <li id="src-44"><a href="https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products">Products in agentic storefronts and Shopify Catalog</a> — Shopify Help Center, undated. Accessed 2026-12-02.</li>
+    <li id="src-45"><a href="https://www.alibabagroup.com/en-US/document-1991231293551017984">Alibaba Opens All of Taobao to Qwen AI, Ushering in a New Agentic Shopping Experience</a> — Alibaba Group, 2026-05-11. Accessed 2026-12-02.</li>
+    <li id="src-46"><a href="https://www.sec.gov/Archives/edgar/data/0001577552/000110465926099220/tm2623667d1_ex99-1.htm">Alibaba Group June Quarter 2026 Results (Form 6-K, Exhibit 99.1)</a> — SEC EDGAR, 2026-08-20. Accessed 2026-12-02.</li>
+    <li id="src-47"><a href="https://thenextweb.com/news/chinas-tech-giants-are-replacing-the-search-bar-with-ai-agents-that-shop-for-you">China’s tech giants are replacing the search bar with AI agents that shop for you</a> — The Next Web, 2026-05-15. Accessed 2026-12-02.</li>
+    <li id="src-48"><a href="https://www.businesstoday.in/amp/technology/news/story/npci-anthropic-test-ai-driven-shopping-pilot-using-upi-payments-516761-2026-02-18">NPCI, Anthropic test AI-driven shopping pilot using UPI payments</a> — Business Today, 2026-02-18. Accessed 2026-12-02.</li>
+    <li id="src-49"><a href="https://inc42.com/buzz/npci-to-launch-agentic-payments-on-upi-report/">NPCI To Launch Agentic Payments On UPI: Report</a> — Inc42, 2026-09-01. Accessed 2026-12-02. <span class="src-note">Based on Reuters; launch not confirmed.</span></li>
+    <li id="src-50"><a href="https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant">Meet Alexa for Shopping, your personalized, agentic AI assistant on Amazon</a> — Amazon, 2026-05-13, updated 2026-11-13. Accessed 2026-12-02.</li>
+    <li id="src-51"><a href="https://finance.biggo.com/news/0a25208b-ba26-420e-a787-cfb9eec56450">Shopping AI Becomes a “New Middleman”</a> — BigGo Finance, 2026-11-30. Accessed 2026-11-30. <span class="src-note">Aggregator; eBay and Walmart–Muse dates not verified against primary sources.</span></li>
+    <li id="src-52"><a href="https://syntropicsignal.ai/blog/shopify-agentic-storefronts-shop-mcp/">Shopify Agentic Storefronts and Shop MCP</a> — Syntropic, 2026-10-14. Accessed 2026-11-30. <span class="src-note">Vendor blog; Shop MCP details not verified against Shopify’s changelog.</span></li>
+    <li id="src-53"><a href="https://commercetools.com/meta-muse-for-merchants">Meta Muse for Merchants</a> — commercetools, undated. Accessed 2026-11-30. <span class="src-note">Vendor page.</span></li>
+    <li id="src-54"><a href="https://blog.google/products/ads-commerce/agentic-commerce-ai-tools-protocol-retailers-platforms/">New tech and tools for retailers to succeed in an agentic shopping era</a> — Google, 2026-01-11. Accessed 2026-11-30.</li>
+    <li id="src-55"><a href="https://newsroom.paypal-corp.com/2025-11-PayPal-and-Perplexity-Launch-Instant-Buy">PayPal and Perplexity Launch Instant Buy</a> — PayPal, 2025-11-25. Accessed 2026-11-30.</li>
+    <li id="src-56"><a href="https://techstrong.ai/agentic-ai/walmart-opens-gateway-to-ai-agents-drawing-stark-contrast-with-amazons-walled-garden/">Walmart Opens Gateway to AI Agents, Drawing Stark Contrast with Amazon’s Walled Garden</a> — Techstrong.ai, 2026-10-22. Accessed 2026-11-30.</li>
+    <li id="src-57"><a href="https://streetfightmag.com/2026/10/22/walmart-is-building-the-access-rules-for-agentic-commerce/">Walmart Is Building the Access Rules for Agentic Commerce</a> — Street Fight, 2026-10-22. Accessed 2026-11-30.</li>
+    <li id="src-58"><a href="https://techcrunch.com/2026/09/23/everything-new-coming-to-metas-ai-agent-muse/">Everything new coming to Meta’s AI agent Muse</a> — TechCrunch, 2026-09-23. Accessed 2026-11-30.</li>
+    <li id="src-59"><a href="https://www.tryprofound.com/blog/the-era-of-personal-agents-muse-and-instinct">The era of personal agents: Muse and Instinct</a> — Profound, 2026-10-02. Accessed 2026-11-30. <span class="src-note">Vendor research; small sample.</span></li>
+    <li id="src-60"><a href="https://www.thestateofbrand.com/news/meta-muse-ai-shopping-agent-ranking-rules">Meta Told Its Shopping Agent to Rank Well-Known Merchants First</a> — State of Brand, 2026-10-08. Accessed 2026-11-30. <span class="src-note">Rules extracted by Profound on 2026-09-25; may have changed.</span></li>
+    <li id="src-61"><a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">Donating the Model Context Protocol and establishing the Agentic AI Foundation</a> — Anthropic, 2025-12-09. Accessed 2026-12-02.</li>
+    <li id="src-62"><a href="https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/">Under the hood: Universal Commerce Protocol (UCP)</a> — Google Developers Blog, 2026-01-11. Accessed 2026-12-02.</li>
+    <li id="src-63"><a href="https://shopify.engineering/ucp">UCP</a> — Shopify Engineering (Ilya Grigorik), 2026-01-11. Accessed 2026-12-02.</li>
+    <li id="src-64"><a href="https://ucp.dev/documentation/core-concepts/">UCP core concepts</a> — ucp.dev, undated. Accessed 2026-12-02.</li>
+    <li id="src-65"><a href="https://openai.com/index/buy-it-in-chatgpt/">Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol</a> — OpenAI, 2025-09-29. Accessed 2026-12-02.</li>
+    <li id="src-66"><a href="https://stripe.com/newsroom/news/stripe-openai-instant-checkout">Stripe powers Instant Checkout in ChatGPT and releases Agentic Commerce Protocol codeveloped with OpenAI</a> — Stripe, 2025-09-29. Accessed 2026-12-02.</li>
+    <li id="src-67"><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol">Announcing Agent Payments Protocol (AP2)</a> — Google Cloud, 2025-09-16. Accessed 2026-12-02.</li>
+    <li id="src-68"><a href="https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/">FIDO Alliance to develop standards for trusted AI agent interactions</a> — FIDO Alliance, 2026-04-28. Accessed 2026-12-02.</li>
+    <li id="src-69"><a href="https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/">Donating the Agent Payments Protocol to the FIDO Alliance</a> — Google, 2026-04-28. Accessed 2026-12-02.</li>
+    <li id="src-70"><a href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21716.html">Visa introduces Trusted Agent Protocol</a> — Visa, 2025-10-14. Accessed 2026-12-02.</li>
+    <li id="src-71"><a href="https://blog.cloudflare.com/secure-agentic-commerce">Securing agentic commerce: helping AI agents transact with Visa and Mastercard</a> — Cloudflare, 2025-10-24. Accessed 2026-12-02.</li>
+    <li id="src-72"><a href="https://www.shopify.com/news/winter-26-edition-agentic-storefronts">Introducing Shopify Agentic Storefronts: Sell your products everywhere AI conversations happen</a> — Shopify, 2025-12-10. Accessed 2026-12-02.</li>
+    <li id="src-73"><a href="https://stockanalysis.com/stocks/shop/transcripts/725032-q3-2026/">Shopify Q3 2026 Earnings Call Transcript</a> — StockAnalysis, call held 2026-11-03. Accessed 2026-12-02. <span class="src-note">Third-party transcript; minor transcription inconsistencies.</span></li>
+    <li id="src-74"><a href="https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/knowledge-base">Knowledge base in agentic storefronts</a> — Shopify Help Center, undated. Accessed 2026-12-02.</li>
+    <li id="src-75"><a href="https://www.cnbc.com/2026/10/03/meta-muse-shopping-ai-agent.html">Meta’s Muse can shop and check out for you. Here’s how it works</a> — CNBC, 2026-10-03. Accessed 2026-11-30.</li>
+    <li id="src-76"><a href="https://www.marketplacepulse.com/articles/amazon-takes-a-50-cut-of-sellers-revenue">Amazon Takes a 50% Cut of Sellers’ Revenue</a> — Marketplace Pulse, 2023-02-13. Accessed 2026-11-30. <span class="src-note">Sample of seller P&amp;Ls; dated.</span></li>
+    <li id="src-77"><a href="https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ/">Associates Program Standard Commission Income Statement</a> — Amazon, undated. Accessed 2026-11-30.</li>
+    <li id="src-78"><a href="https://paymentreview.com/blog/agentic-commerce-merchants-2026/">Agentic commerce for merchants in 2026: what shipped, what it costs</a> — Payment Review, 2026-09-20. Accessed 2026-11-30. <span class="src-note">4% fee relayed from The Information via PYMNTS.</span></li>
+    <li id="src-79"><a href="https://ppc.land/amazon-sues-perplexity-over-covert-ai-agent-access-to-marketplace/">Amazon sues Perplexity over covert AI agent access to marketplace</a> — PPC Land, 2025-11-09. Accessed 2026-11-30.</li>
+    <li id="src-80"><a href="https://www.pymnts.com/news/artificial-intelligence/2026/cloudflare-blocks-ai-agents-from-ad-supported-pages/">Cloudflare Blocks AI Agents From Ad-Supported Pages</a> — PYMNTS, 2026-09-17. Accessed 2026-11-30.</li>
+    <li id="src-81"><a href="https://www.modernretail.co/technology/shopify-has-quietly-set-boundaries-for-buy-for-me-ai-bots-on-merchant-sites/">Shopify quietly sets boundaries for AI agents on merchant sites</a> — Modern Retail, 2025-07-14. Accessed 2026-11-30.</li>
+    <li id="src-82"><a href="https://www.geekwire.com/2026/judge-blocks-perplexitys-ai-bot-from-shopping-on-amazon-in-early-test-of-agentic-commerce/">Judge blocks Perplexity’s AI bot from shopping on Amazon</a> — GeekWire, 2026-03-10. Accessed 2026-11-30.</li>
+    <li id="src-83"><a href="https://thenextweb.com/news/amazon-loses-perplexity-comet-ai-shopping-ruling">Court lets Perplexity’s AI agent shop on Amazon, overturning a ban</a> — The Next Web, 2026-08-05. Accessed 2026-11-30. <span class="src-note">Ninth Circuit opinion itself not read.</span></li>
+    <li id="src-84"><a href="https://www.cnbc.com/2026/05/13/amazon-ditches-rufus-ai-chatbot-in-favor-of-alexa-shopping-agent.html">Amazon ditches Rufus AI chatbot in favor of Alexa shopping agent</a> — CNBC, 2026-05-13. Accessed 2026-12-02.</li>
+    <li id="src-85"><a href="https://www.retailbrew.com/stories/amazon-opens-its-ai-shopping-tech-for-business-with-retailers">Amazon opens its AI shopping tech for business with retailers</a> — Retail Brew, 2026-05-29. Accessed 2026-12-02.</li>
+    <li id="src-86"><a href="https://openai.com/index/our-approach-to-advertising-and-expanding-access/">Our approach to advertising and expanding access</a> — OpenAI, 2026-01-16. Accessed 2026-12-02.</li>
+    <li id="src-87"><a href="https://business.google.com/us/accelerate/announcements/direct-offers/">Direct Offers</a> — Google, undated. Accessed 2026-12-02.</li>
+    <li id="src-88"><a href="https://www.pymnts.com/news/artificial-intelligence/2026/eu-targets-ai-shopping-agents-in-digital-consumer-overhaul/">EU Targets AI Shopping Agents in Digital Consumer Overhaul</a> — PYMNTS, 2026-11-23. Accessed 2026-12-02. <span class="src-note">Commission proposal text not read.</span></li>
+    <li id="src-89"><a href="https://arxiv.org/abs/2508.02630">What Is Your AI Agent Buying? Evaluation, Biases, Model Dependence, & Emerging Implications for Agentic E-Commerce</a> — Allouah et al., arXiv, v3 2025-12. Accessed 2026-12-02. <span class="src-note">Coefficients read from the HTML version.</span></li>
+    <li id="src-90"><a href="https://arxiv.org/abs/2606.17443">Incumbent Advantage: Brand Bias and Cognitive Manipulation Dynamics in LLM Recommendation Systems</a> — Chu, Hou, arXiv, v3 2026-10-10. Accessed 2026-12-02.</li>
+    <li id="src-91"><a href="https://arxiv.org/abs/2610.25843">A Cue’s Hidden Price: Auditing Seller Influence on AI Shoppers</a> — Buecheler, Berbeglia, Guo, arXiv, 2026-10-19. Accessed 2026-12-02.</li>
+    <li id="src-92"><a href="https://arxiv.org/abs/2609.18729">"If I Had to Buy Just ONE": Auditing AI-Generated Product Recommendations</a> — Uberti-Bona Marin et al., arXiv, 2026-09-16. Accessed 2026-12-02.</li>
+    <li id="src-93"><a href="https://www.aeocanon.com/state-of-aeo-2026">The State of AEO 2026</a> — AEO Canon, dated 2026-06-08. Accessed 2026-12-02. <span class="src-note">Page labels its figures as placeholder data; cited only to show the 15% figure is not usable.</span></li>
+    <li id="src-94"><a href="https://thepaypers.com/fraud-and-fincrime/expert-views/riskified-report-key-takeaways-the-benefits-and-risks-of-agentic-ai-in-ecommerce">Riskified report key takeaways: the benefits and risks of agentic AI in ecommerce</a> — The Paypers, 2026-09-15. Accessed 2026-12-02. <span class="src-note">Secondary summary of a Riskified report.</span></li>
+    <li id="src-95"><a href="https://brave.com/blog/comet-prompt-injection/">Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet</a> — Brave, 2025-08-20. Accessed 2026-12-02.</li>
+    <li id="src-96"><a href="https://arxiv.org/abs/2512.23128">It’s a TRAP! Task-Redirecting Agent Persuasion Benchmark for Web Agents</a> — Korgul et al., arXiv, v3 2026-07-02. Accessed 2026-12-02. <span class="src-note">Abstract only.</span></li>
+    <li id="src-97"><a href="https://arxiv.org/abs/2604.27202">Indirect Prompt Injection in the Wild: An Empirical Study of Prevalence, Techniques, and Objectives</a> — Khodayari et al., arXiv, v2 2026-11-04. Accessed 2026-12-02. <span class="src-note">Abstract only.</span></li>
+    <li id="src-98"><a href="https://developer.mastercard.com/merchant-cloud/documentation/tutorials-and-guides/agentic-commerce-guide/21/">Level 1 Agentic Commerce: merchant guide</a> — Mastercard Developers, undated. Accessed 2026-12-02.</li>
+    <li id="src-99"><a href="https://datainnovation.org/2026/03/agentic-commerce-is-coming-but-regulation-meant-for-humans-will-slow-it-down/">Agentic Commerce Is Coming, but Regulation Meant for Humans Will Slow It Down</a> — Center for Data Innovation, 2026-03-23. Accessed 2026-12-02.</li>
+    <li id="src-100"><a href="https://www.chargeflow.io/blog/agentic-commerce-regulation-what-merchants-need-to-know">Agentic Commerce Regulation: What Merchants Must Know</a> — Chargeflow, 2026-07-09, updated 2026-11-17. Accessed 2026-12-02. <span class="src-note">Vendor regulation tracker; status checks dated 2026-11-16.</span></li>
+    <li id="src-101"><a href="https://www.pinsentmasons.com/out-law/news/ai-agents-dark-patterns-digital-fairness-act">AI agents and dark patterns targeted by Digital Fairness Act</a> — Pinsent Masons Out-Law, 2026-11-11. Accessed 2026-12-02.</li>
+    <li id="src-102"><a href="https://www.bain.com/insights/2030-forecast-how-agentic-ai-will-reshape-us-retail-snap-chart/">2030 Forecast: How Agentic AI Will Reshape US Retail</a> — Bain &amp; Company, 2025-12-17. Accessed 2026-11-30.</li>
+    <li id="src-103"><a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record">Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY</a> — Adobe, 2026-12-01. Accessed 2026-12-03.</li>
+    <li id="src-104"><a href="https://thepaypers.com/payments/news/paypal-partners-with-meta-to-bring-checkout-to-muse-ai-agent">PayPal partners with Meta to bring checkout to Muse AI agent</a> — The Paypers, 2026-09-24. Accessed 2026-12-03. <span class="src-note">Trade press; PayPal's own release not read. American Banker reported the same partnership on 2026-09-23.</span></li>
+    <li id="src-105"><a href="https://about.ads.microsoft.com/en/solutions/technology/agentic-commerce">Agentic commerce: Copilot Checkout</a> — Microsoft Advertising, undated. Accessed 2026-12-03. <span class="src-note">Merchant-facing page; no fee terms stated on the page.</span></li>
+    <li id="src-106"><a href="https://claude.com/resources/articles/connectors-for-everyday-life">New connectors in Claude for everyday life</a> — Anthropic, 2026-04-23. Accessed 2026-12-03.</li>
+    <li id="src-107"><a href="https://company.instacart.com/updates/instacart-is-now-available-in-claude">Instacart is now available in Claude</a> — Instacart, 2026-04-23. Accessed 2026-12-03.</li>
+    <li id="src-108"><a href="https://www.euronews.com/2026/11/11/eu-targets-subscription-traps-addictive-design-and-hidden-fees-with-new-digital-rules">EU targets subscription traps, addictive design and hidden fees with new digital rules</a> — Euronews, 2026-11-11. Accessed 2026-12-03. <span class="src-note">News report; Commission texts not read.</span></li>
+    <li id="src-109"><a href="https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/tree/main/rfcs">ACP RFCs directory</a> — Agentic Commerce Protocol repository (GitHub). Accessed 2026-12-02. <span class="src-note">Directory listing only; RFC texts not read.</span></li>
+  </ol>
+</section>
+
+<footer class="colophon">
+  AI 购物代理与电商 · 研究报告 · as of 2026-12-03 · 观点代表个人，所有数据来自公开来源。
+</footer>
+
+</div>
+</main>
+</div>
+
+<script>
+(function () {
+  // Highlight the rail link for the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && byId[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          byId[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  // Theme toggle (remembered per viewer when storage is available).
+  var root = document.documentElement, KEY = 'report-theme';
+  try { var saved = localStorage.getItem(KEY); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  var btn = document.querySelector('.theme-toggle');
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
