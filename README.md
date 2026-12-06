@@ -30,6 +30,7 @@ python3 tools/publish_report.py <slug> en=<path/to/report-en.html> zh-CN=<path/t
 ```
 
 - The first edition listed is the default, served at `/research/<slug>/`; the others at `/research/<slug>/<lang>/`.
+- Images the report references with a relative `src` (e.g. `images/cover.jpg`, relative to the source HTML) are copied to `research/<slug>/`, JPEGs re-encoded when that makes them smaller, and the page is pointed at the copies, so every edition shares one set.
 - Re-run it after every report change. The copies are regenerated from the source, so don't edit them by hand.
 - New report: also add an entry to `research/index.html`, and update the "Latest research" block in `index.html`.
 - Preview locally with `python3 -m http.server` from the repo root, then open http://localhost:8000.

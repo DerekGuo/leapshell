@@ -10,6 +10,8 @@ Each further edition is served at /research/<slug>/<short-lang>/ (e.g. zh-CN -> 
 For each edition the script:
   - adds description, canonical, hreflang, Open Graph and Twitter card tags to <head>
   - adds a small LeapShell bar (back to Research + language switch) to the top of the rail
+  - copies local images the report references (src="images/...") to research/<slug>/,
+    re-encoding JPEGs when that makes them smaller, and points the page at the copies
   - writes research/<slug>/[<short-lang>/]index.html
   - renders a 1200x630 social card (og.png / og-<short-lang>.png) with headless Chrome
 
@@ -19,6 +21,7 @@ regenerated from scratch, so never hand-edit the copied report.
 import html
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -158,8 +161,38 @@ p{{font-size:34px;line-height:1.3;color:#3d3d42;margin:0;max-width:960px;border-
 </style></head><body>
 <div class="top">{mark}<span>{card}</span></div>
 <div><h1>{title}</h1><p>{deck}</p></div>
-<div class="foot"><span>{kicker} · {date} · {sources}</span><span>leapshell.com</span></div>
+<div class="foot"><span>{foot}</span><span>leapshell.com</span></div>
 </body></html>"""
+
+
+JPEG_QUALITY = "82"
+COPIED = set()  # assets already copied in this run (shared by all editions)
+
+
+def copy_assets(slug, src_html, src_dir):
+    """Copy relative src="..." images next to the report and rewrite them to absolute site paths."""
+    def repl(m):
+        rel = m.group(2)
+        src = os.path.normpath(os.path.join(src_dir, rel))
+        if not os.path.isfile(src):
+            sys.exit(f"Missing asset referenced by the report: {src}")
+        dest = os.path.join(ROOT, "research", slug, rel)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        if dest not in COPIED:
+            shutil.copyfile(src, dest)
+            if rel.lower().endswith((".jpg", ".jpeg")) and shutil.which("sips"):
+                tmp = dest + ".tmp.jpg"
+                subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", JPEG_QUALITY, src, "--out", tmp],
+                               check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if os.path.getsize(tmp) < os.path.getsize(dest):
+                    os.replace(tmp, dest)
+                else:
+                    os.remove(tmp)
+            COPIED.add(dest)
+            print(f"  asset {os.path.relpath(dest, ROOT)}  ({os.path.getsize(dest) // 1024} KB)")
+        return f'{m.group(1)}/research/{slug}/{rel}"'
+
+    return re.sub(r'(\bsrc=")(?!https?:|//|/|data:)([^"]+)"', repl, src_html)
 
 
 def render_card(info, out_png):
@@ -169,9 +202,9 @@ def render_card(info, out_png):
     ui = UI[short(info["lang"])]
     sources = next((s for s in info["spans"] if re.search(r"\d+\s*(sources|个来源)", s)), "")
     size = 94 if len(info["title"]) <= 34 else 76
+    foot = " · ".join(p for p in (info["kicker"], fmt_date(info["asof"], info["lang"]), sources) if p)
     page = CARD.format(lang=info["lang"], card=ui["card"], mark=MARK, title=html.escape(info["title"]),
-                       deck=html.escape(info["deck"]), kicker=html.escape(info["kicker"]),
-                       date=fmt_date(info["asof"], info["lang"]), sources=html.escape(sources), size=size)
+                       deck=html.escape(info["deck"]), foot=html.escape(foot), size=size)
     with tempfile.TemporaryDirectory() as tmp:
         card = os.path.join(tmp, "card.html")
         with open(card, "w") as f:
@@ -192,8 +225,10 @@ def main(argv):
     editions = []
     for i, pair in enumerate(args[1:]):
         lang, path = pair.split("=", 1)
-        src = open(os.path.expanduser(path), encoding="utf-8").read()
+        path = os.path.expanduser(path)
+        src = open(path, encoding="utf-8").read()
         info = read_meta(src)
+        src = copy_assets(slug, src, os.path.dirname(os.path.abspath(path)))
         if info["lang"] != lang:
             sys.exit(f"{path}: <html lang> is {info['lang']!r}, expected {lang!r}")
         if short(lang) not in UI:

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="A half-built glass tower on the way to Kung Fu class opens a door from Bauhaus to the future of AI.">
+<link rel="canonical" href="https://leapshell.com/research/bauhaus-architecture-and-ai/">
+<link rel="alternate" hreflang="en" href="https://leapshell.com/research/bauhaus-architecture-and-ai/">
+<link rel="alternate" hreflang="zh-CN" href="https://leapshell.com/research/bauhaus-architecture-and-ai/zh/">
+<link rel="alternate" hreflang="x-default" href="https://leapshell.com/research/bauhaus-architecture-and-ai/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LeapShell">
+<meta property="og:title" content="From a Half-Built Glass Tower to the Future of AI">
+<meta property="og:description" content="A half-built glass tower on the way to Kung Fu class opens a door from Bauhaus to the future of AI.">
+<meta property="og:url" content="https://leapshell.com/research/bauhaus-architecture-and-ai/">
+<meta property="og:image" content="https://leapshell.com/research/bauhaus-architecture-and-ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From a Half-Built Glass Tower to the Future of AI">
+<meta name="twitter:description" content="A half-built glass tower on the way to Kung Fu class opens a door from Bauhaus to the future of AI.">
+<meta name="twitter:image" content="https://leapshell.com/research/bauhaus-architecture-and-ai/og.png">
+<title>From a Half-Built Glass Tower to the Future of AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===================================================== */
+:root {
+  --bg: #fafaf8; --bg-rail: #f2f2ef; --bg-muted: #f0f0ec;
+  --ink: #111114; --ink-2: #3b3b42; --ink-3: #6b6b74;
+  --line: #e2e2dc; --line-strong: #c9c9c1;
+  --accent: #1f4fa3; --accent-soft: #e5ecf8;
+  --b-red: #d6402b; --b-yellow: #f2b632; --b-blue: #1f4fa3;
+  --tip: #1d6b45; --tip-bg: #e9f4ee;
+  --note: #1f4fa3; --note-bg: #e9eff9;
+  --imp: #9a5a0c; --imp-bg: #fbf1df;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure: 46rem; --wide: 54rem; --rail-w: 15rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+    --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+    --line: #2a2a31; --line-strong: #3a3a43;
+    --accent: #8fb0f0; --accent-soft: #1c2740;
+    --tip: #7fd3a4; --tip-bg: #15281d; --note: #8fb0f0; --note-bg: #182238; --imp: #f0bd6e; --imp-bg: #2f2414;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+  --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+  --line: #2a2a31; --line-strong: #3a3a43;
+  --accent: #8fb0f0; --accent-soft: #1c2740;
+  --tip: #7fd3a4; --tip-bg: #15281d; --note: #8fb0f0; --note-bg: #182238; --imp: #f0bd6e; --imp-bg: #2f2414;
+}
+
+/* ===== Base ======================================================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.75 var(--sans);
+  font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
+li { margin: .35em 0; }
+li > ul, li > ol { margin: .35em 0 .6em; }
+strong { font-weight: 650; }
+code { font: 500 .88em var(--mono); background: var(--bg-muted); padding: .08em .3em; border-radius: 3px; }
+
+/* ===== Layout ===================================================== */
+.layout { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); min-height: 100vh; }
+.rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--bg-rail);
+  border-right: 1px solid var(--line); padding: 1.5rem 0 2rem; }
+.rail-label { font: 600 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  padding: 0 1.25rem 1.25rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.rail a { display: flex; gap: .75rem; align-items: baseline; padding: .42rem 1.25rem; color: var(--ink-2);
+  font-size: .875rem; border-left: 3px solid transparent; }
+.rail a:hover { background: var(--bg-muted); text-decoration: none; }
+.rail a.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
+.rail a .n { font: 500 .72rem var(--mono); color: var(--ink-3); min-width: 1.4rem; }
+.rail-group { font: 600 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+  padding: 1.25rem 1.25rem .4rem; }
+.theme-toggle { margin: 1.5rem 1.25rem 0; font: 500 .72rem var(--mono); color: var(--ink-3); background: none;
+  border: 1px solid var(--line-strong); border-radius: 4px; padding: .3rem .6rem; cursor: pointer; }
+main { min-width: 0; }
+.wrap { max-width: calc(var(--wide) + 4rem); padding: 0 2rem; margin: 0 auto 0 clamp(1rem, 7vw, 8rem); }
+
+/* ===== Overview =================================================== */
+.overview { padding: 4rem 0 3rem; border-bottom: 1px solid var(--line); }
+.bauhaus-mark { display: flex; gap: .45rem; align-items: center; margin-bottom: 1.6rem; }
+.bauhaus-mark i { display: block; width: 1.1rem; height: 1.1rem; }
+.bauhaus-mark .c { background: var(--b-red); border-radius: 50%; }
+.bauhaus-mark .s { background: var(--b-blue); }
+.bauhaus-mark .t { width: 0; height: 0; border-left: .62rem solid transparent; border-right: .62rem solid transparent;
+  border-bottom: 1.1rem solid var(--b-yellow); }
+.kicker { font: 500 .78rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.1rem; }
+h1 { font-size: clamp(1.85rem, 4.2vw, 2.7rem); line-height: 1.18; letter-spacing: -.02em; font-weight: 800; margin: 0 0 .9rem; max-width: 42rem; }
+.subtitle { font-size: 1.0625rem; color: var(--ink-3); margin: 0 0 1rem; max-width: var(--measure); }
+.meta { font: 400 .8rem var(--mono); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: 2.5rem; }
+.meta b { font-weight: 600; color: var(--ink-2); }
+.deck { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.4; letter-spacing: -.01em; font-weight: 700;
+  border-left: 3px solid var(--ink); padding: .1rem 0 .1rem 1.4rem; margin: 0 0 2.2rem; max-width: 34rem; }
+
+/* ===== Sections =================================================== */
+.sec { padding: 4.25rem 0 3.25rem; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; align-items: center; gap: .9rem; font: 500 .78rem/1.3 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; margin-bottom: 1.1rem; }
+.sec-head .num { color: var(--ink-3); padding-right: .9rem; border-right: 1px solid var(--line-strong); }
+.sec-head .label { color: var(--accent); font-weight: 600; }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.3; letter-spacing: -.015em; font-weight: 800; margin: 0 0 1.6rem; max-width: 42rem; }
+h3 { font-size: 1.15rem; line-height: 1.4; letter-spacing: -.01em; font-weight: 700; margin: 2.6rem 0 .9rem; max-width: var(--measure); }
+.prose > p, .prose > ul, .prose > ol, .prose > h3 { max-width: var(--measure); }
+
+/* Illustrations */
+figure.illo { margin: .4rem 0 2rem; max-width: var(--wide); }
+figure.illo img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-muted); }
+
+/* Quotes and callouts */
+blockquote.quote { margin: 1.6rem 0; max-width: var(--measure); padding: .2rem 0 .2rem 1.3rem; border-left: 3px solid var(--b-yellow); color: var(--ink-2); }
+blockquote.quote p { margin: 0 0 .7rem; }
+blockquote.quote p:last-child { margin-bottom: 0; }
+blockquote.dedication { font-size: 1.02rem; margin: 0; }
+.callout { max-width: var(--measure); margin: 1.8rem 0; padding: 1.1rem 1.3rem 1rem; border-radius: 6px;
+  border-left: 4px solid var(--c); background: var(--c-bg); }
+.callout > :last-child { margin-bottom: 0; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout-title { font-weight: 700; color: var(--c); margin-bottom: .55rem; }
+.callout-title strong { font-weight: 700; }
+.callout-tip { --c: var(--tip); --c-bg: var(--tip-bg); }
+.callout-note { --c: var(--note); --c-bg: var(--note-bg); }
+.callout-important { --c: var(--imp); --c-bg: var(--imp-bg); }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; margin: 1.2rem 0 2rem; max-width: var(--measure); }
+.tbl-wrap.wide { max-width: var(--wide); }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.55; }
+thead th { text-align: left; font: 600 .7rem/1.35 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
+  padding: .6rem .9rem .7rem 0; border-bottom: 1px solid var(--line-strong); vertical-align: bottom; }
+tbody td { padding: .85rem .9rem .85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody td:first-child { font-weight: 500; min-width: 7.5rem; }
+.tbl-wrap.wide td { min-width: 9.5rem; }
+
+/* Era flow */
+ol.flow { list-style: none; padding: 0; margin: 1.6rem 0 2.4rem; max-width: var(--measure); }
+.flow-step { display: flex; gap: .9rem; align-items: flex-start; margin: 0; padding: .75rem 1rem;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.flow-n { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center;
+  font: 600 .78rem var(--mono); color: #fff; background: var(--accent); margin-top: .1rem; }
+.flow-step b { display: block; font-weight: 700; }
+.flow-sub { display: block; color: var(--ink-3); font-size: .9rem; line-height: 1.5; }
+.flow-edge { margin: 0; padding: .3rem 0 .3rem 1.85rem; border-left: 2px dashed var(--line-strong); margin-left: 1.85rem;
+  font: 500 .78rem/1.4 var(--mono); color: var(--ink-3); min-height: 1.2rem; }
+
+/* Scavenger hunt */
+.hunt { max-width: var(--measure); margin: 1.2rem 0 1rem; }
+.hunt-list { list-style: none; padding: 0; margin: 0; }
+.hunt-list li { margin: 0 0 .6rem; }
+.hunt-list label { display: flex; gap: .85rem; align-items: flex-start; padding: .85rem 1rem; border: 1px solid var(--line);
+  border-radius: 6px; cursor: pointer; transition: background .15s, border-color .15s; }
+.hunt-list label:hover { border-color: var(--line-strong); }
+.hunt-list input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .3rem; accent-color: var(--accent); }
+.hunt-list input:checked + span { color: var(--ink-3); }
+.hunt-list label:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.hunt-score { font: 500 .9rem var(--mono); color: var(--ink-2); margin-top: 1rem; }
+.hunt-score b { color: var(--accent); font-size: 1.1rem; }
+
+footer.colophon { padding: 2.5rem 0 4rem; font: 400 .78rem/1.6 var(--mono); color: var(--ink-3); }
+
+/* ===== Responsive ================================================= */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { min-width: 0; position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  .rail-group, .theme-toggle { display: none; }
+  .rail nav { display: flex; overflow-x: auto; }
+  .rail a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: .4rem .9rem; }
+  .rail a.active { border-bottom-color: var(--accent); }
+  .rail-label { border-bottom: 0; padding-bottom: .6rem; margin: 0; }
+  .wrap { margin: 0 auto; padding: 0 16px; }
+  .overview { padding-top: 2.5rem; }
+  .sec { padding: 3rem 0 2.5rem; }
+}
+@media print {
+  .rail { display: none; }
+  .layout { display: block; }
+  .wrap { margin: 0 auto; }
+}
+</style>
+<style>
+/* LeapShell site bar, added on publish */
+.ls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .75rem;
+  padding: 0 1.25rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.ls-crumb { font-size: .8rem; color: var(--ink-3); white-space: nowrap; }
+.rail .ls-bar a { display: inline; padding: 0; border: 0; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
+.rail .ls-bar a:hover { background: none; color: var(--ink); text-decoration: underline; }
+.rail .ls-bar a.ls-home { font-weight: 700; color: var(--ink); }
+.ls-home svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
+.ls-lang { display: flex; gap: .2rem; font: 500 .72rem var(--mono); }
+.rail .ls-lang a, .ls-lang span { font: inherit; padding: .18rem .45rem; border-radius: 4px; }
+.ls-lang span[aria-current] { background: var(--ink); color: var(--bg); }
+@media (max-width: 900px) { .ls-bar { padding: 0 16px .75rem; margin-bottom: .6rem; } }
+@media print { .ls-bar { display: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="rail">
+  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="58,50 80,50 46,84 24,84" fill="#FF8A1F"/><polygon points="24,16 46,16 80.6,50.6 58.6,50.6" fill="currentColor"/></svg>LeapShell</a> / <a href="/research/">Research</a></span><div class="ls-lang"><span aria-current="true">EN</span><a href="/research/bauhaus-architecture-and-ai/zh/" hreflang="zh-CN" lang="zh-CN">中文</a></div></div>
+  <div class="rail-label">Bauhaus and AI</div>
+  <nav>
+    <a href="#overview"><span class="n">–</span>Overview</a>
+    <div class="rail-group">For young detectives</div>
+    <a href="#sec-00"><span class="n">00</span>The half-dressed building</a>
+    <a href="#sec-01"><span class="n">01</span>What is Bauhaus</a>
+    <a href="#sec-02"><span class="n">02</span>2,500 years of change</a>
+    <a href="#sec-03"><span class="n">03</span>Bauhaus around you</a>
+    <a href="#sec-04"><span class="n">04</span>Trends today</a>
+    <a href="#sec-05"><span class="n">05</span>Scavenger hunt</a>
+    <div class="rail-group">For grown-ups</div>
+    <a href="#sec-06"><span class="n">06</span>Seven lessons for AI</a>
+    <a href="#sec-07"><span class="n">↵</span>Epilogue</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐ theme</button>
+</aside>
+
+<main>
+<div class="wrap">
+
+<header id="overview" class="overview">
+  <div class="bauhaus-mark" aria-hidden="true"><i class="c"></i><i class="s"></i><i class="t"></i></div>
+  <div class="kicker">Illustrated essay · Architecture and AI</div>
+  <h1>From a Half-Built Glass Tower to the Future of AI</h1>
+  <p class="subtitle">An illustrated architecture adventure for an 8-year-old detective and her dad: from Bauhaus and 2,500 years of buildings to seven lessons for building AI.</p>
+  <div class="meta">
+    <span>As of <b class="asof">2026-12-06</b></span>
+    <span>About 15 min read</span>
+    <span>5 illustrations</span>
+    <span>Views are my own</span>
+  </div>
+
+  <blockquote class="deck">A half-built glass tower on the way to Kung Fu class opens a door from Bauhaus to the future of AI.</blockquote>
+
+<blockquote class="quote dedication"><p><strong>Dedicated to a magical car ride on the way to Kung Fu class</strong><br>Looking out the window at a building under construction — bare structural frame on top, gleaming glass panels going up on the bottom — an 8-year-old girl remarked, <em>"The glass part at the bottom looks prettier than the top!"</em> That single observation unlocked the greatest revolution in modern architecture — <strong>Bauhaus</strong> — and unexpectedly opened a door into the hidden design secrets of <strong>Artificial Intelligence</strong>.</p></blockquote>
+</header>
+
+<section id="sec-00" class="sec">
+  <div class="sec-head"><span class="num">00</span><span class="label">Prologue</span></div>
+  <h2>The Secret Magic Behind the Half-Dressed Glass Building</h2>
+<div class="prose">
+<figure class="illo"><img src="/research/bauhaus-architecture-and-ai/images/curtain-wall-magic.jpg" alt="X-ray cutaway comparing a heavy stone house with a modern Bauhaus-inspired glass curtain wall building" width="1376" height="768" fetchpriority="high" decoding="async"></figure>
+<aside class="callout callout-tip"><p class="callout-title"><strong>👧 A Secret Note for Our Junior Architecture Detective:</strong></p><p>What you saw from the car window today was like an <strong>X-ray photo</strong> of a building! The top half hasn't put on its clothes yet, so you can see its strong inner "bones." The bottom half is already slipping into its sparkling "crystal cloak"!</p></aside>
+<p>About 150 years ago, before steel-framed buildings arrived, it was almost <strong>impossible</strong> to build a skyscraper wrapped from floor to ceiling in glass. Why?</p>
+<ul><li><strong>Old-Fashioned Buildings (Left): The Walls Were Weightlifters.</strong> Older stone buildings had no steel skeleton inside. Their <strong>thick, heavy stone walls</strong> had to hold up the entire roof all by themselves. If you cut windows too big, the walls would grow weak and the roof could collapse! That's why old castles have thick walls, small windows, and cozy, dim rooms.</li><li><strong>Modern Buildings (Right): Bones Do the Lifting, Clothes Stay Light.</strong> Once engineers invented strong <strong>steel and reinforced-concrete skeletons</strong>, the inner columns and floor slabs took over all the heavy lifting — just like holding a rock-solid <strong>Kung Fu horse stance</strong>! Freed from holding up the roof, the outer wall could become a lightweight, shimmering sheet of glass hung effortlessly on the outside like a curtain. Architects even gave it a poetic name: a <strong>Curtain Wall</strong>.</li></ul>
+<p>That's why the building you passed today can build its skeleton all the way up first, and then hang its glass panels floor by floor. (Fun fact: downtown San Francisco's <strong>Hallidie Building</strong> got a full glass curtain wall back in 1918 — one of the very first in America!) And one of the most famous champions that made glass curtain walls the signature of modern architecture is the very place Dad visited 10 years ago — <strong>the Bauhaus</strong>!</p>
+</div>
+</section>
+
+<section id="sec-01" class="sec">
+  <div class="sec-head"><span class="num">01</span><span class="label">Chapter 1</span></div>
+  <h2>What Is Bauhaus? — The "Design Magic School" Dad Visited 10 Years Ago</h2>
+<div class="prose">
+<p>In 1919, a remarkable school opened in Germany. It existed for only <strong>14 short years</strong> (1919–1933), yet it reshaped how the entire modern world looks. Its name was <strong>Bauhaus</strong> — from the German <em>Bau</em> (to build) and <em>Haus</em> (house), literally meaning <strong>"House of Building."</strong></p>
+<p>Its founder, <strong>Walter Gropius</strong>, along with a band of brilliant, playful masters (including painter Wassily Kandinsky and architect Mies van der Rohe), believed buildings and everyday objects had become far too heavy, fussy, and expensive. So they reimagined design around <strong>three magic spells</strong>:</p>
+<ol><li><strong>Form Follows Function</strong>: A chair should first be comfortable to sit in, and a building should first be bright, airy, and joyful to live in — not weighed down by heavy plaster carvings just to show off. (American architect Louis Sullivan coined the phrase; Bauhaus made it famous.)</li><li><strong>Less Is More</strong>: Strip away the extra "ribbons and frills." Celebrate clean lines, honest materials (steel, glass, concrete), and the purest building blocks of shape and color — <strong>circles, squares, and triangles in primary red, yellow, and blue</strong>. (The motto comes from Mies van der Rohe, who later became the school's director.)</li><li><strong>Great Design Belongs to Everyone</strong>: In the past, only kings and nobles could afford hand-carved furniture. Bauhaus united art with modern factories so everyday families could enjoy beautiful, practical, affordable design.</li></ol>
+<h3>⚔️ The Ultimate Showdown: San Francisco City Hall vs. Bauhaus Dessau</h3>
+<figure class="illo"><img src="/research/bauhaus-architecture-and-ai/images/bauhaus-vs-sf-city-hall.jpg" alt="Side-by-side illustration comparing San Francisco City Hall and the Bauhaus Dessau building with a girl in a black Chinese kung fu uniform" width="1376" height="768" loading="lazy" decoding="async"></figure>
+<p><strong>San Francisco City Hall</strong>, which you've seen up close, and the <strong>Bauhaus Dessau</strong> building, which Dad visited 10 years ago, are like two completely different personalities in the world of architecture:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Category</th><th>🏛️ San Francisco City Hall (Beaux-Arts)</th><th>🧊 Bauhaus Dessau (Modernism)</th></tr></thead><tbody><tr><td><strong>Year Built</strong></td><td>1915 (over 110 years old!)</td><td>1926 (only 11 years younger, yet it feels like a century ahead!)</td></tr><tr><td><strong>Outfit</strong></td><td>A <strong>royal ballgown</strong>: soaring gilded dome, grand Roman columns, ornate stone carvings</td><td>A sleek <strong>futuristic uniform</strong>: crisp white geometric cubes, wrap-around glass walls, slim dark window frames (the colors hide inside, on walls and ceilings)</td></tr><tr><td><strong>How It Stands</strong></td><td>Dressed to look like monumental stone walls and columns holding up a massive dome (there's a steel frame hidden inside, disguised as a classical stone palace)</td><td>Proudly shows off its lightweight steel-and-concrete skeleton wrapped in a transparent glass curtain wall — <strong>honest and open</strong></td></tr><tr><td><strong>Light &amp; Windows</strong></td><td>Windows neatly framed inside heavy stone walls, creating a solemn, majestic palace interior</td><td>The whole workshop wing glows like a <strong>giant crystal sunroom</strong> — from outside, you can even see students walking up the stairs</td></tr><tr><td><strong>Symmetry</strong></td><td><strong>Strictly symmetrical</strong> (mirror-image left and right, radiating dignity and ceremony)</td><td><strong>Playfully asymmetrical</strong>, arranged like LEGO blocks according to what each room needs to do</td></tr><tr><td><strong>🥋 Kung Fu Archetype</strong></td><td><strong>"Imperial Iron-Clad General"</strong>: grand, mighty, dignified, commanding presence</td><td><strong>"Cloud-Stepping Minimalist Master"</strong>: light, effortless, pure, zero wasted motion</td></tr></tbody></table></div>
+<aside class="callout callout-note"><p class="callout-title"><strong>Neither style is "better" than the other!</strong></p><p>San Francisco City Hall feels like a golden storybook palace filled with history, ceremony, and pride (no wonder so many couples take wedding photos there!). Bauhaus feels like a crisp, sunlit poem about freedom, clarity, and stepping boldly into the future.</p></aside>
+<h3>🎹 A Special Memory: When You Played Piano, Bauhaus Framed San Francisco City Hall!</h3>
+<figure class="illo"><img src="/research/bauhaus-architecture-and-ai/images/piano-concert-hall-city-hall.jpg" alt="An 8-year-old girl playing a grand piano in a sunlit glass recital hall framing San Francisco City Hall&#x27;s golden dome" width="1376" height="768" loading="lazy" decoding="async"></figure>
+<p>Remember performing piano at the <strong>SF Conservatory of Music</strong>? You were actually sitting right in the middle of a <strong>100-year architectural duet</strong>!</p>
+<ul><li>The recital hall you played in features a soaring, minimalist <strong>glass curtain wall</strong> — a direct descendant of the Bauhaus revolution, making the heavy wall disappear.</li><li>And looking straight through that crystal-clear modern glass, the century-old <strong>golden dome of San Francisco City Hall</strong> (Beaux-Arts) was framed behind you like a glowing, living oil painting!</li></ul>
+<p>In architecture, this is the highest form of <strong>dialogue across time</strong>: the modern glass wall didn't try to compete with the gilded dome — it stepped humbly aside and became a <strong>giant crystal picture frame</strong>. The great German poet Goethe once wrote, <strong>"Architecture is frozen music."</strong> On that afternoon, as your fingers danced across the piano keys, a 1915 classical dome, a modern Bauhaus glass wall, and your music came together in one unforgettable harmony.</p>
+</div>
+</section>
+
+<section id="sec-02" class="sec">
+  <div class="sec-head"><span class="num">02</span><span class="label">Chapter 2</span></div>
+  <h2>2,500 Years of Architecture's Wildest Transformations</h2>
+<div class="prose">
+<p>Building houses is like leveling up in an adventure game: every era solves a problem left behind by the era before it, while expressing what people of that time dreamed was most beautiful. Walk from left to right down this enchanted street, and you'll travel through 2,500 years of architectural history!</p>
+<figure class="illo"><img src="/research/bauhaus-architecture-and-ai/images/architecture-evolution-timeline.jpg" alt="Panoramic architectural timeline from a Classical Greek temple to a futuristic biophilic skyscraper" width="1376" height="768" loading="lazy" decoding="async"></figure>
+<ol class="flow" aria-label="Six eras of architecture, in order"><li class="flow-step"><span class="flow-n">1</span><span><b>Classical</b><span class="flow-sub">Stone columns &amp; mathematical harmony</span></span></li><li class="flow-edge" aria-hidden="true"><span></span></li><li class="flow-step"><span class="flow-n">2</span><span><b>Gothic</b><span class="flow-sub">External flying buttresses &amp; stained-glass light</span></span></li><li class="flow-edge" aria-hidden="true"><span></span></li><li class="flow-step"><span class="flow-n">3</span><span><b>Beaux-Arts</b><span class="flow-sub">Like SF City Hall: grand symmetrical palaces</span></span></li><li class="flow-edge" aria-hidden="true"><span>Industrial Revolution: steel &amp; plate glass</span></li><li class="flow-step"><span class="flow-n">4</span><span><b>Bauhaus &amp; Modernism</b><span class="flow-sub">Skeleton + glass curtain wall, Less is More</span></span></li><li class="flow-edge" aria-hidden="true"><span>Glass boxes got too repetitive!</span></li><li class="flow-step"><span class="flow-n">5</span><span><b>Postmodernism</b><span class="flow-sub">Less is a bore! Color, wit &amp; playfulness return</span></span></li><li class="flow-edge" aria-hidden="true"><span>Algorithms + climate awakening</span></li><li class="flow-step"><span class="flow-n">6</span><span><b>Contemporary &amp; Future</b><span class="flow-sub">Flowing curves, vertical forests, mass timber</span></span></li></ol>
+<h3>🗺️ Six Architectural Eras at a Glance</h3>
+<ol><li><strong>Classical Greece &amp; Rome (c. 500 BCE onward)</strong><ul><li><strong>Remember it in one line</strong>: A triangular stone roof ("pediment") resting on a neat row of fluted stone columns.</li><li><strong>Its secret</strong>: Ancient architects used mathematical ratios to sculpt timeless balance and calm.</li></ul></li><li><strong>Gothic (12th–16th centuries)</strong><ul><li><strong>Remember it in one line</strong>: Sky-piercing pointed spires and dazzling circular stained-glass rose windows — just like <strong>Notre-Dame de Paris, where Mom and Dad once visited together!</strong> (Someday Mom and Dad can take you back to Paris to see those giant stone arms and glowing rose windows up close.)</li><li><strong>Its secret</strong>: Builders wanted cathedrals to reach the heavens and flood with colorful sunlight without collapsing. Their genius invention? <strong>Flying buttresses</strong> — giant stone arms propping up the tall walls from the <em>outside</em>, freeing the interior for luminous glass!</li></ul></li><li><strong>Beaux-Arts / Classical Revival (Late 19th–Early 20th centuries)</strong><ul><li><strong>Remember it in one line</strong>: San Francisco City Hall is its superstar! Towering ornate domes, grand staircases, and gilded carvings.</li><li><strong>Its secret</strong>: It remixed the grandest hits of Greek, Roman, and Renaissance palaces to give city halls, museums, and train stations an unforgettable sense of civic pride.</li></ul></li><li><strong>Bauhaus &amp; Modernism (1920s–1960s)</strong><ul><li><strong>Remember it in one line</strong>: Crisp white cubes + transparent glass curtain walls + primary red, blue, and yellow.</li><li><strong>Its secret</strong>: It stopped pretending steel buildings were ancient stone palaces and invented the sleek, sunlit skyline of the modern world.</li></ul></li><li><strong>Postmodernism (1970s–1990s)</strong><ul><li><strong>Remember it in one line</strong>: The cheeky rebel of architecture! Pastel colors, oversized arches, whimsical shapes, and skyscrapers wearing playful vintage "hats."</li><li><strong>Why did it happen?</strong> Because cities everywhere were filling up with identical, chilly glass boxes. Architect Robert Venturi famously poked fun at Mies van der Rohe's <em>"Less is more"</em> by declaring: <strong>"Less is a bore!"</strong></li></ul></li><li><strong>Contemporary &amp; Future Architecture (2000s–Today)</strong><ul><li><strong>Remember it in one line</strong>: Buildings that flow like silk ribbons and breathe like living forests!</li></ul></li></ol>
+</div>
+</section>
+
+<section id="sec-03" class="sec">
+  <div class="sec-head"><span class="num">03</span><span class="label">Chapter 3</span></div>
+  <h2>Five Secret Places Where Bauhaus Is Hiding in Your Daily Life</h2>
+<div class="prose">
+<p>You might think Bauhaus is just a 100-year-old school in Germany — but half the world you touch every morning is actually Bauhaus's great-grandchild!</p>
+<ul><li><strong>🛋️ IKEA Furniture</strong>: Flat-packed in cardboard boxes, modular, clean-lined, and affordable — that's Bauhaus's dream of <em>"good design for everyone"</em> brought to life.</li><li><strong>📱 Dad's iPhone &amp; Apple Products</strong>: Steve Jobs was a huge admirer of Bauhaus, and Jony Ive was deeply inspired by German designer Dieter Rams, an heir to the Bauhaus spirit. Removing extra buttons and letting a pure slab of glass take center stage is <em>Less Is More</em> in your pocket.</li><li><strong>🧱 LEGO Brick Thinking</strong>: Primary red, yellow, and blue shapes that snap together into infinite worlds — Bauhaus master Wassily Kandinsky famously studied how basic shapes and primary colors spark human imagination.</li><li><strong>🔤 Street Signs &amp; Phone Fonts</strong>: Old books used letters with fancy little "feet" (serifs). Bauhaus championed crisp, clean <strong>sans-serif</strong> letters so you can read a highway sign in a split second.</li><li><strong>🏙️ Glass Skylines Everywhere</strong>: From San Francisco's Salesforce Tower to New York, Shanghai, and Tokyo, every glass skyscraper carries Bauhaus's DNA — a strong inner skeleton wearing a shimmering glass cloak.</li></ul>
+</div>
+</section>
+
+<section id="sec-04" class="sec">
+  <div class="sec-head"><span class="num">04</span><span class="label">Chapter 4</span></div>
+  <h2>What's Trending in Architecture Today? (The Next 20 Years)</h2>
+<div class="prose">
+<p>If Bauhaus was the coolest rebel of 100 years ago, what are today's architects dreaming up?</p>
+<ol><li><strong>🌿 Biophilic Architecture &amp; Vertical Forests</strong><ul><li>Planting hundreds of real trees right onto skyscraper balconies (like Milan's <em>Bosco Verticale</em> or Singapore's lush green towers). The leaves shade the glass in summer, birds move into the 20th floor, and the building becomes a <strong>breathing forest in the sky</strong>.</li></ul></li><li><strong>🌊 Parametric &amp; Fluid Architecture</strong><ul><li>With rulers and compasses, architects mostly drew straight lines and circles. Today, using computer algorithms, visionaries like the late <strong>Zaha Hadid</strong> design buildings that ripple like ocean waves, floating ribbons, and friendly spaceships.</li></ul></li><li><strong>🪵 "Super Wood" Skyscrapers (Mass Timber / CLT)</strong><ul><li>Not log cabins — engineers cross-laminate layers of wood into <strong>Cross-Laminated Timber (CLT)</strong> that is remarkably strong for its weight, chars on the surface to protect its core in a fire, feels warm inside, and actually <strong>locks carbon inside the building</strong>! Wooden skyscrapers more than twenty stories tall are already standing around the world (most are hybrids built around a concrete core).</li></ul></li><li><strong>♻️ Giving Old Buildings a New Heart (Adaptive Reuse)</strong><ul><li>Architects now know the greenest building is often the one that's <em>already standing</em>. Turning retired power plants into world-famous art museums (like London's Tate Modern) or old grain silos into dazzling museums (like Cape Town's Zeitz MOCAA, by Heatherwick Studio — you'll meet them again below!) lets old memories and new life live side by side.</li></ul></li><li><strong>🤖 AI Co-Design &amp; 3D-Printed Homes</strong><ul><li>AI helps architects simulate sunlight and breezes across every season to sculpt ultra-energy-efficient buildings — and giant robotic arms can even <strong>3D-print</strong> curved concrete homes layer by layer like frosting a cake!</li></ul></li></ol>
+<aside class="callout callout-tip"><p class="callout-title"><strong>🗼 A Family Travel Easter Egg: You've Already Walked Inside "The Future"! — Tokyo's Azabudai Hills</strong></p><p>Remember visiting the magical <strong>teamLab Borderless</strong> digital art museum in Tokyo? It sits inside <strong>Azabudai Hills</strong> (opened in 2023), a real-world showcase of both <strong>Biophilic</strong> and <strong>Organic Fluid Architecture</strong>!</p>
+<ul><li><strong>A Woven-Basket Green Hill</strong>: British designer <strong>Thomas Heatherwick (Heatherwick Studio)</strong> broke away from rigid Bauhaus boxes by curving the lower Garden Plaza's steel-and-glass pergolas into undulating waves covered in terraced trees and flowers — a walkable <strong>"Modern Urban Village."</strong></li><li><strong>A Blooming-Petal Skyscraper</strong>: Towering beside it, <strong>Mori JP Tower</strong> (by Pelli Clarke &amp; Partners) inherits Bauhaus's glass curtain wall, yet gently curves inward at the crown like a blooming lotus flower.</li><li><strong>Our Family's Architecture Passport</strong>: From <strong>Notre-Dame de Paris</strong> (12th-century Gothic — Mom &amp; Dad!) → <strong>San Francisco City Hall</strong> (1915 Beaux-Arts — You!) → <strong>Bauhaus Dessau</strong> (Dad!) &amp; the <strong>SF Conservatory of Music</strong> glass recital hall (Modernism — You!) → <strong>Tokyo's Azabudai Hills</strong> (2023 Contemporary Biophilic — the whole family!), our family's travels already span <strong>more than 850 years of architectural history</strong>!</li></ul></aside>
+</div>
+</section>
+
+<section id="sec-05" class="sec">
+  <div class="sec-head"><span class="num">05</span><span class="label">Chapter 5</span></div>
+  <h2>🚗 The 8-Year-Old Architecture Detective's Car-Window Scavenger Hunt</h2>
+<div class="prose">
+<p>Bring this mini-checklist along on your next drive to Kung Fu class and see how many points you can score!</p>
+<div class="hunt"><ul class="hunt-list"><li><label><input type="checkbox" data-pts="10"><span><strong>⭐ Mission 1 (10 pts): Spot an "X-Ray Building"</strong> — Find a building under construction showing its inner columns and floor slabs. Guess whether it will wear a glass cloak or a brick coat!</span></label></li><li><label><input type="checkbox" data-pts="10"><span><strong>⭐ Mission 2 (10 pts): Spot a "Bauhaus Grandchild"</strong> — Find a sleek, boxy modern building wrapped in big flat glass walls with zero fancy carvings.</span></label></li><li><label><input type="checkbox" data-pts="15"><span><strong>⭐ Mission 3 (15 pts): Spot a "Royal Palace Cousin"</strong> — Find an older building with tall stone columns, a triangular roof, a dome, or carved stone trim (a cousin of SF City Hall).</span></label></li><li><label><input type="checkbox" data-pts="20"><span><strong>⭐ Mission 4 (20 pts): Spot a "Playful Rebel"</strong> — Find a building painted in bold, unexpected colors or shaped like wavy blocks or stacked puzzles.</span></label></li><li><label><input type="checkbox" data-pts="30"><span><strong>⭐ Mission 5 (30 pts): Spot a "Breathing Green Building"</strong> — Find a building with real trees or lush gardens growing right on its balconies or rooftop!</span></label></li></ul><p class="hunt-score" aria-live="polite">Score: <b class="hunt-total">0</b> / 85 ⭐</p></div>
+</div>
+</section>
+
+<section id="sec-06" class="sec">
+  <div class="sec-head"><span class="num">06</span><span class="label">Chapter 6 (Now, for the Grown-Ups &amp; AI Builders)</span></div>
+  <h2>Seven Hidden Philosophy Lessons Architecture Teaches the Age of AI</h2>
+<div class="prose">
+<figure class="illo"><img src="/research/bauhaus-architecture-and-ai/images/architecture-meets-ai.jpg" alt="Conceptual illustration of a luminous Bauhaus glass pavilion filled with golden neural-network threads and crowned with primary geometric shapes evolving into biophilic foliage" width="1376" height="768" loading="lazy" decoding="async"></figure>
+<aside class="callout callout-important"><p class="callout-title"><strong>Why is architectural history such an uncanny lens for understanding AI?</strong></p><p>Because architecture and AI engineering wrestle with the exact same primal challenge: <strong>How do you use finite physical or computational materials to build structures that resist gravity (complexity) while gracefully sheltering human life?</strong> Every mistake architecture took 2,500 years to make — and every breakthrough that saved it — AI is now replaying at 100× speed.</p></aside>
+<p>First, a cross-century map of <strong>Architecture ↔ AI Isomorphisms</strong>:</p>
+<div class="tbl-wrap wide"><table><thead><tr><th>Architectural Era / Breakthrough</th><th>Core Structural Shift</th><th>Uncanny AI Parallel</th><th>The Takeaway for Today</th></tr></thead><tbody><tr><td><strong>Beaux-Arts</strong><br><em>(SF City Hall)</em></td><td>Hand-carved bespoke rules, heavy symmetry</td><td><strong>Symbolic AI / Expert Systems</strong><br>Hand-crafted rules &amp; feature pipelines</td><td>Majestic and precise, yet brittle and impossible to scale</td></tr><tr><td><strong>Gothic Flying Buttresses</strong><br><em>(Notre-Dame de Paris)</em></td><td>Move structural load <strong>outside</strong> the walls to flood the core with light</td><td><strong>RAG / External Memory / Tool Use (MCP)</strong><br>Offload knowledge &amp; execution outside the model</td><td>Stop cramming everything into weights or giant context windows</td></tr><tr><td><strong>Bauhaus Curtain Wall</strong><br><em>(Bauhaus Dessau)</em></td><td>Decouple <strong>load-bearing skeleton</strong> from <strong>glass skin</strong>; universal modular primitives</td><td><strong>Foundation Model + Generative UI / Agents</strong><br>One Transformer backbone + infinitely adaptable outer interfaces</td><td>Unified core, fluid surface — literally what my daughter saw from the car</td></tr><tr><td><strong>International Style Boxes</strong><br><em>(1960s Glass Monotony)</em></td><td>Hyper-minimalism turned every city into cold, identical glass cubes</td><td><strong>Minimalist Chat-Box Fatigue</strong><br>Every AI looks like the same sterile white text box</td><td>Frictionless minimalism eventually drains warmth and personality</td></tr><tr><td><strong>Postmodernism</strong><br><em>("Less is a bore!")</em></td><td>Reintroduced wit, metaphor, color, and cultural memory</td><td><strong>Expressive AI with Useful Friction</strong><br>A vibrant thinking partner, not a bland vending machine</td><td>Humans crave delight, voice, and healthy resistance — not just speed</td></tr><tr><td><strong>Japanese Metabolism</strong><br><em>(Nakagin Capsule Tower)</em></td><td>Permanent central core + swappable, replaceable living capsules</td><td><strong>Continual Learning / Modular Skills &amp; Memory Capsules</strong><br>Upgrade parts without demolishing the whole building</td><td>A biological answer to stale knowledge and catastrophic forgetting</td></tr><tr><td><strong>Biophilic &amp; Vernacular</strong><br><em>(Vertical Forests / Mass Timber)</em></td><td>Reject energy-guzzling glass greenhouses; work <em>with</em> nature</td><td><strong>SLMs / Edge AI / Sparse MoE / Green AI</strong><br>From gigawatt data centers to light, ambient intelligence</td><td>True elegance doesn't rely on massive cooling towers to survive</td></tr></tbody></table></div>
+<p>Here are the <strong>7 most surprising lessons</strong> hidden inside that table:</p>
+<h3>1. What My Daughter Saw from the Car Is the Defining Paradigm Shift of Modern AI</h3>
+<p>My daughter looked at a building with a bare concrete-and-steel frame on top and sleek glass panels going up on the bottom. Before Bauhaus, a building's <strong>structure (carrying weight)</strong> and its <strong>interface (framing light and views)</strong> were fused into one thick stone wall. Bauhaus decoupled them forever.</p>
+<p>AI is undergoing the exact same <strong>skeleton-from-skin decoupling</strong>:</p>
+<ul><li>Traditional software and narrow ML models were like load-bearing stone walls — data, logic, and UI were cemented together. Change the experience, and you had to knock down the wall.</li><li>Today, the <strong>Foundation Model is the silent, universal steel-and-concrete skeleton</strong>, while <strong>Agents, Generative UI, and adaptive Personas are the glass curtain wall</strong>. Beneath the surface sits one unified reasoning frame; on the outside, the interface can instantaneously dress itself differently for an 8-year-old girl or a systems architect.</li></ul>
+<h3>2. Beaux-Arts vs. Bauhaus = Expert Systems vs. the Transformer</h3>
+<p>San Francisco City Hall is breathtaking, yet look closely at its facade: every stone colonnade, every sculpted pediment, every arched molding is a bespoke special case. Try scaling City Hall to 1,000 buildings and the cost explodes. That was the exact fate of early <strong>Symbolic AI</strong> and hand-engineered NLP pipelines — exquisite handcrafted rules that broke the moment the real world got messy.</p>
+<p>Bauhaus discovered <strong>universal low-level primitives</strong> (steel grid + glass + primary geometry) that could repeat endlessly to construct schools, factories, homes, and towers. The <strong>Transformer architecture</strong> achieved the exact same philosophical breakthrough: throw away hand-carved linguistic ornaments, stack one deceptively simple <strong>Self-Attention block</strong> over and over, and suddenly one architecture unifies language, vision, audio, video, and biology. <strong>Radical scalability is almost always the triumph of minimal primitives.</strong></p>
+<h3>3. The Gothic Flying Buttress Lesson: Stop Cramming Everything Inside the Walls</h3>
+<p>Medieval builders wanted taller cathedrals bathed in stained-glass light. If they had simply built thicker and thicker stone walls to hold the roof, the cathedral would have turned into a dark, suffocating bunker. Their stroke of genius was the <strong>flying buttress</strong>: push the structural load <strong>outside</strong> the building so the interior could soar and glow.</p>
+<p>AI hits the exact same law of physics. Trying to stuff every freshly published fact, private document, and deterministic calculation directly into model weights or million-token context windows creates a heavy, sluggish, expensive bunker. <strong>RAG, external memory stores, and tool-use protocols like MCP are the flying buttresses of AI</strong> — offloading structural weight to the outside ecosystem so the central reasoning space stays light, fast, and luminous.</p>
+<h3>4. The "Honesty of Glass" Paradox: AI Wears a Bauhaus Outfit Over an Opaque Black Box</h3>
+<p>Bauhaus wasn't merely an aesthetic; it was an ethic of <strong>Truth to Materials</strong>. Concrete looked like concrete, steel looked like steel, and transparent glass let you see straight through to the stairs, columns, and human collaboration inside.</p>
+<p>Ironically, today's AI products dress in ultra-Bauhaus minimalism (clean whitespace, sans-serif typography, airy cards) while hiding an opaque black box behind the glass. Worse still, when an LLM hallucinates, it suddenly flips into <strong>"Beaux-Arts mode"</strong> — cloaking a fabrication in symmetrical, authoritative, marble-like prose!</p>
+<blockquote class="quote"><p><strong>What would truly "Bauhaus AI" look like?</strong> It would honor <strong>structural transparency</strong>: using mechanistic interpretability, honest reasoning traces, and clear uncertainty signals so users can see through the glass to the actual load-bearing logic underneath — rather than being dazzled by faux-marble confidence.</p></blockquote>
+<h3>5. The "Less Is More" Trap: AI Is Replaying the 1960s Glass-Box Monotony</h3>
+<p>Thirty years after Bauhaus triumphed, the "International Style" blanketed every city on Earth in identical, soulless glass rectangles. Efficiency peaked, and joy evaporated — until Postmodernism erupted with <em>"Less is a bore!"</em></p>
+<p>Look at almost every AI product in 2026: a stark white screen, one centered rounded input bar, one streaming text bubble. <strong>AI is deep inside its "International Style glass-box" era.</strong> In our obsession with being <em>frictionless</em>, we've smoothed away personality, cultural texture, surprise, and even <strong>productive friction</strong> — forgetting that, just like a good Kung Fu teacher, sometimes the best help isn't doing the punch for you, but offering just enough resistance to help you grow stronger.</p>
+<h3>6. Japanese Metabolism &amp; Continual Learning: Don't Demolish the Tower Just to Upgrade One Room</h3>
+<p>In 1960, a group of young Japanese architects including Kisho Kurokawa launched <strong>Metabolism</strong> (most famously Kurokawa's 1972 Nakagin Capsule Tower in Tokyo). Their radical idea: a city changes too fast for static stone monuments. Build a permanent central <strong>structural core</strong>, and bolt on modular <strong>living capsules</strong> that can be unclipped and swapped out as they age — like living cells regenerating.</p>
+<p>History added a twist: in the tower's 50 years, <strong>not a single capsule was ever actually replaced</strong> — they were wedged too tightly and swapping was too costly, and the building was demolished in 2022. That's a lesson for AI too: "hot-swappable" only counts if the parts can really come out.</p>
+<p>Modern AI models still struggle to metabolize. Teaching a frontier model a few new facts or fixing a stubborn blind spot often means expensive retraining or risking catastrophic forgetting (remodeling the 2nd floor and accidentally cracking the 1st). The future of AI architecture is unmistakably <strong>Metabolist</strong>: a stable, deeply grounded reasoning core surrounded by hot-swappable, self-evolving <strong>skill capsules, memory modules, and lightweight adapters</strong>.</p>
+<h3>7. From "Air-Conditioned Glass Monsters" to Biophilic Architecture: AI's Energy Awakening</h3>
+<p>The dirty secret of mid-century all-glass skyscrapers is that they act like giant greenhouses in summer — only livable because massive basement chillers burn staggering amounts of electricity 24/7. Contemporary biophilic and vernacular architects realized that true brilliance isn't overpowering nature with brute-force energy, but working <em>with</em> shade, airflow, and local timber.</p>
+<p>That mirrors the exact reckoning facing <strong>gigawatt-scale AI data centers</strong> today. The next great leap in AI elegance won't just come from building ever-taller, ever-hotter compute skyscrapers, but from <strong>biophilic intelligence</strong>: nimble Small Language Models (SLMs) on the edge, ultra-sparse Mixture-of-Experts (MoE) routing, and low-energy computing that blends into daily life as quietly and sustainably as tree shade and a cool breeze.</p>
+</div>
+</section>
+
+<section id="sec-07" class="sec">
+  <div class="sec-head"><span class="num">↵</span><span class="label">Epilogue</span></div>
+  <h2>A Crystal Picture Frame for Music, Domes, and the Future</h2>
+<div class="prose">
+<blockquote class="quote"><p>Architecture is frozen music, and AI is living architecture.<br>A century ago, Bauhaus knocked down heavy stone walls so sunlight could pour freely into everyday rooms.<br>Inside a San Francisco recital hall, a modern glass wall stepped quietly aside to frame a century-old golden dome behind an 8-year-old girl playing the piano.<br>And on a sunny drive to Kung Fu class, she glanced out the window and instinctively fell in love with a sheet of sparkling glass hung upon a steel frame.</p><p><strong>Perhaps the greatest AI of the future will look just like that glass curtain wall:</strong> not an imposing fortress blocking out the sky, but something <strong>honest, humble, and luminous — stepping back to become a crystal picture frame that lets human music, living history, and an 8-year-old's curiosity shine even brighter.</strong></p></blockquote>
+</div>
+</section>
+
+<footer class="colophon">
+  From a Half-Built Glass Tower to the Future of AI · Illustrated essay · 2026-12-06 · Views are my own
+</footer>
+
+</div>
+</main>
+</div>
+
+<script>
+(function () {
+  // Highlight the rail link for the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && byId[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          byId[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  // Theme toggle (remembered per viewer when storage is available).
+  var root = document.documentElement, KEY = 'report-theme';
+  try { var saved = localStorage.getItem(KEY); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  var btn = document.querySelector('.theme-toggle');
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+  // Scavenger hunt score.
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.hunt input[type="checkbox"]'));
+  var total = document.querySelector('.hunt-total');
+  function tally() {
+    var s = 0;
+    boxes.forEach(function (b) { if (b.checked) s += +b.getAttribute('data-pts'); });
+    if (total) total.textContent = s;
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', tally); });
+})();
+</script>
+</body>
+</html>
