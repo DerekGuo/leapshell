@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="如果你交付的只是读数，你的定价已经对标一次 API 调用；而「什么叫正确」的定义不是。">
+<link rel="canonical" href="https://leapshell.com/research/data-scientist-rebirth/zh/">
+<link rel="alternate" hreflang="en" href="https://leapshell.com/research/data-scientist-rebirth/">
+<link rel="alternate" hreflang="zh-CN" href="https://leapshell.com/research/data-scientist-rebirth/zh/">
+<link rel="alternate" hreflang="x-default" href="https://leapshell.com/research/data-scientist-rebirth/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LeapShell">
+<meta property="og:title" content="传统数据科学家的终结与重生">
+<meta property="og:description" content="如果你交付的只是读数，你的定价已经对标一次 API 调用；而「什么叫正确」的定义不是。">
+<meta property="og:url" content="https://leapshell.com/research/data-scientist-rebirth/zh/">
+<meta property="og:image" content="https://leapshell.com/research/data-scientist-rebirth/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="传统数据科学家的终结与重生">
+<meta name="twitter:description" content="如果你交付的只是读数，你的定价已经对标一次 API 调用；而「什么叫正确」的定义不是。">
+<meta name="twitter:image" content="https://leapshell.com/research/data-scientist-rebirth/og-zh.png">
+<title>传统数据科学家的终结与重生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===================================================== */
+:root {
+  --bg: #fafaf8; --bg-rail: #f2f2ef; --bg-muted: #f0f0ec;
+  --ink: #111114; --ink-2: #3b3b42; --ink-3: #6b6b74;
+  --line: #e2e2dc; --line-strong: #c9c9c1;
+  --accent: #3b3d8f; --accent-soft: #e9e9f6;
+  --quote: #2f8a57;
+  --tip: #1d6b45; --tip-bg: #e9f4ee;
+  --note: #1f4fa3; --note-bg: #e9eff9;
+  --imp: #9a5a0c; --imp-bg: #fbf1df;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure: 46rem; --wide: 54rem; --rail-w: 15rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+    --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+    --line: #2a2a31; --line-strong: #3a3a43;
+    --accent: #8fb0f0; --accent-soft: #1c2740;
+    --tip: #7fd3a4; --tip-bg: #15281d; --note: #8fb0f0; --note-bg: #182238; --imp: #f0bd6e; --imp-bg: #2f2414;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+  --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+  --line: #2a2a31; --line-strong: #3a3a43;
+  --accent: #8fb0f0; --accent-soft: #1c2740;
+  --tip: #7fd3a4; --tip-bg: #15281d; --note: #8fb0f0; --note-bg: #182238; --imp: #f0bd6e; --imp-bg: #2f2414;
+}
+
+/* ===== Base ======================================================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.75 var(--sans);
+  font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
+li { margin: .35em 0; }
+li > ul, li > ol { margin: .35em 0 .6em; }
+strong { font-weight: 650; }
+code { font: 500 .88em var(--mono); background: var(--bg-muted); padding: .08em .3em; border-radius: 3px; }
+
+/* ===== Layout ===================================================== */
+.layout { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); min-height: 100vh; }
+.rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--bg-rail);
+  border-right: 1px solid var(--line); padding: 1.5rem 0 2rem; }
+.rail-label { font: 600 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  padding: 0 1.25rem 1.25rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.rail a { display: flex; gap: .75rem; align-items: baseline; padding: .42rem 1.25rem; color: var(--ink-2);
+  font-size: .875rem; border-left: 3px solid transparent; }
+.rail a:hover { background: var(--bg-muted); text-decoration: none; }
+.rail a.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
+.rail a .n { font: 500 .72rem var(--mono); color: var(--ink-3); min-width: 1.4rem; }
+.rail-group { font: 600 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+  padding: 1.25rem 1.25rem .4rem; }
+.theme-toggle { margin: 1.5rem 1.25rem 0; font: 500 .72rem var(--mono); color: var(--ink-3); background: none;
+  border: 1px solid var(--line-strong); border-radius: 4px; padding: .3rem .6rem; cursor: pointer; }
+main { min-width: 0; }
+.wrap { max-width: calc(var(--wide) + 4rem); padding: 0 2rem; margin: 0 auto 0 clamp(1rem, 7vw, 8rem); }
+
+/* ===== Overview =================================================== */
+.overview { padding: 4rem 0 3rem; border-bottom: 1px solid var(--line); }
+.kicker { font: 500 .78rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.1rem; }
+h1 { font-size: clamp(1.85rem, 4.2vw, 2.7rem); line-height: 1.18; letter-spacing: -.02em; font-weight: 800; margin: 0 0 .9rem; max-width: 42rem; }
+.subtitle { font-size: 1.0625rem; color: var(--ink-3); margin: 0 0 1rem; max-width: var(--measure); }
+.meta { font: 400 .8rem var(--mono); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: 2.5rem; }
+.meta b { font-weight: 600; color: var(--ink-2); }
+.deck { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.4; letter-spacing: -.01em; font-weight: 700;
+  border-left: 3px solid var(--ink); padding: .1rem 0 .1rem 1.4rem; margin: 0 0 2.2rem; max-width: 34rem; }
+
+/* ===== Sections =================================================== */
+.sec { padding: 4.25rem 0 3.25rem; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; align-items: center; gap: .9rem; font: 500 .78rem/1.3 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; margin-bottom: 1.1rem; }
+.sec-head .num { color: var(--ink-3); padding-right: .9rem; border-right: 1px solid var(--line-strong); }
+.sec-head .label { color: var(--accent); font-weight: 600; }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.3; letter-spacing: -.015em; font-weight: 800; margin: 0 0 1.6rem; max-width: 42rem; }
+h3 { font-size: 1.15rem; line-height: 1.4; letter-spacing: -.01em; font-weight: 700; margin: 2.6rem 0 .9rem; max-width: var(--measure); }
+.prose > p, .prose > ul, .prose > ol, .prose > h3 { max-width: var(--measure); }
+
+/* Illustrations */
+figure.illo { margin: .4rem 0 2rem; max-width: var(--wide); }
+figure.illo img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-muted); }
+
+/* Quotes and callouts */
+blockquote.quote { margin: 1.6rem 0; max-width: var(--measure); padding: .2rem 0 .2rem 1.3rem; border-left: 3px solid var(--quote); color: var(--ink-2); }
+blockquote.quote p { margin: 0 0 .7rem; }
+blockquote.quote p:last-child { margin-bottom: 0; }
+blockquote.dedication { font-size: 1.02rem; margin: 0; }
+.callout { max-width: var(--measure); margin: 1.8rem 0; padding: 1.1rem 1.3rem 1rem; border-radius: 6px;
+  border-left: 4px solid var(--c); background: var(--c-bg); }
+.callout > :last-child { margin-bottom: 0; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout-title { font-weight: 700; color: var(--c); margin-bottom: .55rem; }
+.callout-title strong { font-weight: 700; }
+.callout-tip { --c: var(--tip); --c-bg: var(--tip-bg); }
+.callout-note { --c: var(--note); --c-bg: var(--note-bg); }
+.callout-important { --c: var(--imp); --c-bg: var(--imp-bg); }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; margin: 1.2rem 0 2rem; max-width: var(--measure); }
+.tbl-wrap.wide { max-width: var(--wide); }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.55; }
+thead th { text-align: left; font: 600 .7rem/1.35 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
+  padding: .6rem .9rem .7rem 0; border-bottom: 1px solid var(--line-strong); vertical-align: bottom; }
+tbody td { padding: .85rem .9rem .85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody td:first-child { font-weight: 500; min-width: 7.5rem; }
+.tbl-wrap.wide td { min-width: 9.5rem; }
+
+.byline { font-size: .92rem; color: var(--ink-3); margin: -1.4rem 0 2rem; max-width: var(--measure); }
+.byline b { color: var(--ink-2); font-weight: 600; }
+figure.hero { margin: 0 0 2.2rem; max-width: var(--wide); }
+figure.hero img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-muted); }
+.sec-ref table { font-size: .82rem; }
+:lang(zh-CN) thead th, :lang(zh-CN) .sec-head, :lang(zh-CN) .kicker, :lang(zh-CN) .rail-group { letter-spacing: .02em; font-family: var(--sans); }
+
+footer.colophon { padding: 2.5rem 0 4rem; font: 400 .78rem/1.6 var(--mono); color: var(--ink-3); }
+
+/* ===== Responsive ================================================= */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { min-width: 0; position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  .rail-group, .theme-toggle { display: none; }
+  .rail nav { display: flex; overflow-x: auto; }
+  .rail a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: .4rem .9rem; }
+  .rail a.active { border-bottom-color: var(--accent); }
+  .rail-label { border-bottom: 0; padding-bottom: .6rem; margin: 0; }
+  .wrap { margin: 0 auto; padding: 0 16px; }
+  .overview { padding-top: 2.5rem; }
+  .sec { padding: 3rem 0 2.5rem; }
+}
+@media print {
+  .rail { display: none; }
+  .layout { display: block; }
+  .wrap { margin: 0 auto; }
+}
+</style>
+<style>
+/* LeapShell site bar, added on publish */
+.ls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .75rem;
+  padding: 0 1.25rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.ls-crumb { font-size: .8rem; color: var(--ink-3); white-space: nowrap; }
+.rail .ls-bar a { display: inline; padding: 0; border: 0; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
+.rail .ls-bar a:hover { background: none; color: var(--ink); text-decoration: underline; }
+.rail .ls-bar a.ls-home { font-weight: 700; color: var(--ink); }
+.ls-home svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
+.ls-lang { display: flex; gap: .2rem; font: 500 .72rem var(--mono); }
+.rail .ls-lang a, .ls-lang span { font: inherit; padding: .18rem .45rem; border-radius: 4px; }
+.ls-lang span[aria-current] { background: var(--ink); color: var(--bg); }
+@media (max-width: 900px) { .ls-bar { padding: 0 16px .75rem; margin-bottom: .6rem; } }
+@media print { .ls-bar { display: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="rail">
+  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="58,50 80,50 46,84 24,84" fill="#FF8A1F"/><polygon points="24,16 46,16 80.6,50.6 58.6,50.6" fill="currentColor"/></svg>LeapShell</a> / <a href="/research/">研究</a></span><div class="ls-lang"><a href="/research/data-scientist-rebirth/" hreflang="en" lang="en">EN</a><span aria-current="true">中文</span></div></div>
+  <div class="rail-label">数据科学家的重生</div>
+  <nav>
+    <a href="#overview"><span class="n">–</span>概览</a>
+    <div class="rail-group">正文</div>
+    <a href="#sec-00"><span class="n">00</span>引言</a>
+    <a href="#sec-01"><span class="n">01</span>DS 交付了什么</a>
+    <a href="#sec-02"><span class="n">02</span>Agent 的冲击</a>
+    <a href="#sec-03"><span class="n">03</span>公开行业共识</a>
+    <a href="#sec-04"><span class="n">04</span>岗位融合</a>
+    <a href="#sec-05"><span class="n">05</span>人的价值在哪里</a>
+    <a href="#sec-06"><span class="n">06</span>未来 1 至 3 年</a>
+    <a href="#sec-07"><span class="n">07</span>开放问题</a>
+    <a href="#sec-08"><span class="n">↵</span>结语</a>
+    <div class="rail-group">附录</div>
+    <a href="#sec-09"><span class="n">§</span>数据出处</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐ 主题</button>
+</aside>
+
+<main>
+<div class="wrap">
+
+<header id="overview" class="overview">
+  <div class="kicker">长文 · 数据科学与 AI 评估</div>
+  <h1>传统数据科学家的终结与重生</h1>
+  <p class="subtitle">当 Agent 形成闭环，人的价值在哪里？18 年数据从业经历、公开证据，以及未来三年数据团队会怎样变化。</p>
+  <div class="meta">
+    <span>更新于 <b class="asof">2026-12-14</b></span>
+    <span>约 25 分钟阅读</span>
+    <span>13 个来源</span>
+    <span>仅代表个人观点</span>
+  </div>
+  <p class="byline">作者 <b>Derek Guo</b> · 18 年数据与电商领域从业者，历经企业数仓、产品与营销分析、平台治理，现专注生产级 AI 评估</p>
+<figure class="hero"><img src="/research/data-scientist-rebirth/images/cover-5x2.png" alt="Agent 自动运转闭环，人手里拿着评分标准" width="1420" height="568" fetchpriority="high" decoding="async"></figure>
+  <blockquote class="deck">如果你交付的只是读数，你的定价已经对标一次 API 调用；而「什么叫正确」的定义不是。</blockquote>
+</header>
+
+<section id="sec-00" class="sec">
+  <div class="sec-head"><span class="num">00</span><span class="label">引言</span></div>
+  <h2>一个没有轻松答案的下午</h2>
+<div class="prose">
+<p>几个月前，我让一个 agent 做了一次影响转化的多因子分析，涉及相关性、排序、价格、历史购买信号、服务等几十个因子，需要测算每个因子对转化的影响权重。放在过去，这件事一个人要干上好几个月：收集和清洗数据、建模、画图表、写最终报告。这一次，底层已经有了一张干净的统一数据表，agent 不到两个小时就交出了完整报告，方法论、各因子影响权重和数据质量检查一应俱全。</p>
+<p>另一次，我让一个 agent 分析一个实验里实验组和对照组的差异。几分钟后，它交回一份措辞流畅、语气笃定的结论，却漏掉了实验分析里最基本的一步：检查实验组和对照组到底能不能放在一起比（apples-to-apples）。报告每一节看上去都很完整，比较的前提却不成立，字里行间也看不出半点迟疑。</p>
+<p>这两次经历放在一起，让我心里很不踏实。一个普通的数据科学家，速度上已经远远跟不上 agent。在数据领域干了 18 年，我发现接下来这个问题很难回答：<strong>如果写查询、做根因拆解、出实验读数都能自动完成，数据科学家存在的意义到底是什么？</strong></p>
+<p>过去两年，业内最让人安心的说法是：AI 只是副驾驶（copilot），把分析师从繁琐的活儿里解放出来，好去做更有战略性的事。可只要把今天的推理和编码 agent 放到真实的企业数据上跑一遍，这种安慰就站不住了。现在的 agent 已经能起草指标框架、校验实验统计功效、对非结构化用户意图做聚类，并写出逻辑通顺的业务备忘录。</p>
+<p>这篇文章结合我 18 年的亲身经历，先拆解传统数据科学家过去到底交付了什么，再讲 agent 如何压缩这套工作模式、公开的行业证据说明了什么、周边岗位正在怎样融合以及这对数据团队意味着什么，最后回答当 agent 形成闭环之后，人的价值究竟留在哪里。文末，我会列出自己眼下仍在思考的几个开放问题。</p>
+</div>
+</section>
+
+<section id="sec-01" class="sec">
+  <div class="sec-head"><span class="num">01</span><span class="label">DS 交付了什么</span></div>
+  <h2>回到第一性原理：传统数据科学家到底交付了什么？</h2>
+<div class="prose">
+<p>在判断哪些能力能留下来之前，先要诚实盘点传统数据科学家（偏产品、营销与业务分析方向）日常到底在干什么。在大型消费互联网和电商公司里，这份工作可以分成三层。</p>
+<h3>第一层：数据整合与语义底座</h3>
+<p>企业数据一开始总是散落在结账、搜索、推荐、营销归因、客服、信任与安全等各个系统里。2010 年代初，我在一家大型线上交易平台做数据仓库，那时就切身体会到：在任何人写下第一行查询之前先把这团乱麻理顺，能给后面的分析省下多少力气。</p>
+<p>我曾建过一张两三百列的宽表，把卖家、买家、评价和纠纷数据整合到一起，让分析师做常规分析时不用再去 join 几十张表。配合这张表，我写了一份结构清晰的 Wiki 页面供同事查阅：字段按主题分组，页面顶部有可跳转的目录，每一列都标明了字段名、业务含义、修改记录、最早历史日期和数据清洗规则。同事反馈说，看这一页就够了，一张表就能拿到他们所需数据的八九成。</p>
+<p>和数据工程师一起治理埋点、清洗脏日志、把业务规则固化进稳定字段，这类工作很少出现在高管汇报的幻灯片里，但下游每一个可靠的决策都建立在它之上。</p>
+<h3>第二层：指标树、周度监控、根因分析与实验读数</h3>
+<p>中间这一层消耗了团队大部分时间，主要落在三条线上：</p>
+<ul><li><strong>业务域指标框架与 Scorecard</strong>：交易平台的每个板块都有自己要盯的核心指标。供给侧团队看库存健康度、上架完成率、活跃卖家数和转化率；需求侧团队盯 DAU、MAU、留存、转化率和漏斗流失；信任、治理与体验团队看政策执行率、误杀率（false-positive overkill），以及处罚力度与 GMV 之间的平衡。</li><li><strong>周度业务复盘（WBR）与根因分析（RCA）</strong>：后来我在那家交易平台做到总监，带团队为各产品线搭起一套 WBR 体系，所有业务共用一套标准化的指标模板，每位负责人认领一块业务，每周人工做根因分析，解释指标波动并把具体行动推回产品和运营团队。一位 VP 把这份复盘称作「圣经」，每次对外开会前都要先看一遍。后来在另一家公司，我用同样的思路重建了月度数据复盘，同样是统一模板、各领域完全一致的格式，同样得到了高管的高度认可。</li><li><strong>营销与功能评估</strong>：衡量投放渠道 ROI、出 A/B 实验读数，要检查统计功效、排查样本比例失衡（SRM）、确认显著性，并把 L1 指标的变动拆解到具体的 L2 和 L3 驱动因子。</li></ul>
+<p>过去，靠人工跑完这套周度节奏，需要一个团队每周投入好几天。今天，被 agent 压缩得最快的恰恰是这一层。</p>
+<h3>第三层：深度洞察、决策清晰度与动手做原型</h3>
+<p>当看板解释不了现实变化时，分析工作就会转向跨因子建模。诊断交易平台的转化率，需要把库存深度、搜索召回与排序、价格竞争力、商品成色、卖家履约、退货和客服质量全部拉到一起，好让管理层在研发投入好几个季度之前，先算清各项工作的优先级。</p>
+<p>在这一层里，我印象最深的一课来自刚从数仓转做业务分析的时候。一位业务方对我说：「我要的不只是数字。这些数字意味着什么？我应该做什么？」十多年过去，我至今记得这句话。从底层数据一路做上来的人常有一个习惯：细节给得极其详尽，准确度滴水不漏，却总停在「so what」之前。数字只有帮人把决策想清楚，才有分量。</p>
+<p>有时候，为了把决策想清楚，甚至得完全跳出分析师的本职。在交易平台做结构化数据时，我想证明按商品型号把重复商品信息聚合成统一目录的价值。我以球鞋为例，利用鞋舌上的款号，结合外部公开的品牌目录，把海量重复的商品信息聚合起来；接着自学了 HTML 和 PHP，做出了一个端到端可点击的原型。在给公司最高技术负责人和各业务线 VP 演示时，这位技术负责人几乎从椅子上跳起来，说这是很长一段时间以来看到的最好案例。放在当时，自己做出一个能跑的原型，完全不在分析师的职责范围内。</p>
+<h3>与四类合作方的传统协作方式</h3>
+<div class="tbl-wrap"><table><thead><tr><th>合作方</th><th>传统协作内容</th><th>反复出现的结构性摩擦</th></tr></thead><tbody><tr><td><strong>产品经理（PM）</strong></td><td>制定功能指标、埋点规范、实验设计，评估上线 ROI</td><td>分析师常在需求定稿后才介入，或被推动去为已拍板的功能找数据背书</td></tr><tr><td><strong>研发与数据工程（SWE / DE）</strong></td><td>对齐事件 Schema、校验管道时效，将业务逻辑固化进数仓表</td><td>前端发版后埋点静默漂移，数仓维护跟不上产品迭代速度</td></tr><tr><td><strong>营销、运营与治理团队</strong></td><td>衡量渠道 ROI、做买卖家分层，测算治理拦截或售后赔付的投入产出</td><td>团队常依赖表层归因（如原始点击），忽略真实增量提升</td></tr><tr><td><strong>VP 与高管层</strong></td><td>搭建组织级 Scorecard、梳理 WBR 叙事、诊断指标波动、推动跨组织对齐</td><td>高管要的不是满屏跳动的数字，而是冲突目标下的取舍依据</td></tr></tbody></table></div>
+<p>回到那位业务方的问题：「我应该做什么？」剥开表象回到第一性原理，数据科学家真正的价值在于<strong>在一个充满噪音的商业系统里，通过一致的度量标准和因果推理来降低决策的不确定性</strong>。SQL 脚本、宽表、静态看板和周度汇报材料，不过是当年只能靠人类注意力处理数据时，不得不依赖的交付载体。</p>
+</div>
+</section>
+
+<section id="sec-02" class="sec">
+  <div class="sec-head"><span class="num">02</span><span class="label">Agent 的冲击</span></div>
+  <h2>Agent 带来的冲击：交付载体被压缩，随后连成闭环</h2>
+<div class="prose">
+<p>过去二十年，运转上面这三层需要耗费数周的人工协作。但在过去这一年里，我亲眼看着具备推理和工具调用能力的 agent，把我手上的四类核心工作大幅压缩：</p>
+<ol><li><strong>数据层建设</strong>：我需要在一张已有几百个字段的统一宽表上做扩展，新增几十个字段，其中不少带有全新的复杂逻辑。我只需要把数据源和想要的结果讲清楚，agent 就能把整个流程走完：修改表结构、更新数据管道代码、编写校验逻辑、回刷历史数据、更新文档、通知下游使用方，再同步调整基于这张表的报表逻辑。我要做的，只是开头把需求讲清楚，最后把结果审一遍。</li><li><strong>指标报表</strong>：我自己维护着一份包含大约一百个指标的周度数据复盘，形式是一个自动刷新的 HTML 页面。过去做这种体量的复盘，每次刷新都要调动整个团队核对数据源、排查质量；现在我只要告诉 agent 更新报告，几分钟就完事。我已经不再使用传统的交互式 BI 看板。</li><li><strong>根因分析</strong>：当某个指标波动时，agent 会自己按各个维度切分排查，同时结合结构化日志去读用户输入的自由文本。它能从原始文本里发现一类新冒出来的用户需求，并指出指标变化正是它带来的。过去几个人要干一到三天的活，现在大约半小时就能做完。</li><li><strong>多因子建模</strong>：就像引言里那次转化分析，只要底层有一张干净的统一数据表，过去一个人要花几个月的建模和报告撰写，现在不到两个小时就能完成。</li></ol>
+<p>传统分析一直被框在预先定义好的结构化字段里，比如获客渠道、设备和类目。Agent 在一次执行里就能同时完成结构化下钻、质量校验和非结构化文本聚类，把第一节里所有的交付载体都大幅压缩。</p>
+<p>再把逻辑往前推一步。</p>
+<p>看看 AI 购物或搜索链路里的转化过程。从用户发出一句话到最终下单，中间串着很多步。系统先把自然语言翻译成一条或多条搜索词，再结合对话上下文和记忆，最后按用户意图对返回结果做筛选、排序和分组。其中任何一步掉链子，都会拖累最终转化。</p>
+<p>业内一种常见的做法，是把各司其职的 agent 串到这条链路上：诊断 agent 从生产日志里定位根因，交给负责改进的 agent 去调整提示词和工具，产出候选版本；候选版本先在离线金标准数据集上用同一套 rubric 打分；涉及真实用户行为的改动，再进入线上 A/B 实验验证，之后才放量推全。</p>
+<p>这类闭环已经不是实验。在行业里，它们已经跑起来并在快速迭代，把生产日志和评估信号接进自动化的诊断、修复与 CI/CD 回归循环。每跑完一轮，闭环本身也在变得更好。<strong>当发现问题、动手修改和验证上线连成一条自动化流水线时，人应该站在哪里？</strong></p>
+</div>
+</section>
+
+<section id="sec-03" class="sec">
+  <div class="sec-head"><span class="num">03</span><span class="label">公开行业共识</span></div>
+  <h2>公开行业共识：需求仍在，初级工作收缩，信任成为瓶颈</h2>
+<div class="prose">
+<p>先放下个人感受，看看 2025 至 2026 年关于数据科学家和分析工作的公开证据怎么说：</p>
+<ul><li><strong>需求仍在，但初级层正在收缩。</strong> 美国劳工统计局（BLS）最新版《职业展望手册》（Occupational Outlook Handbook）预计，<strong>2025 至 2035 年数据科学家就业人数将增长 35%</strong>，远高于所有职业的平均增速（2025 年约有 275,600 个岗位）。但招什么人正在变。斯坦福数字经济实验室的研究者（Brynjolfsson、Chandar 与 Chen）在论文《Canaries in the Coal Mine?》（2026 年 8 月修订版）中，基于 ADP 薪资数据发现：在受 AI 影响较大的职业（AI-exposed occupations）里，<strong>22 至 25 岁从业者的就业水平，比假设与受影响较小的同龄人保持同步时低 19%</strong>。差距主要来自企业少招年轻人，而不是更多人离职。下滑集中在 AI 替代人类任务的领域；在 AI 辅助人的领域，就业持平甚至上升，有经验的从业者尤其如此。作者也强调，这些只是早期的描述性指标，不是因果估计。与此同时，Indeed Hiring Lab 在 2026 年 1 月报告称，截至 2025 年 12 月，<strong>45% 的数据与分析类招聘启事提及 AI</strong>，在所有被分析行业中占比最高。</li><li><strong>受影响最深的任务，正是数据科学家最经典的交付物。</strong> 微软研究院在基于 200,000 条匿名 Bing Copilot 对话的研究《Working with AI》中发现，数据科学家属于 AI 适用度评分最高的职业之一（<strong>在 0 到 1 的量表上约为 0.36</strong>），得分主要来自收集信息、分析数据和撰写报告，而这正是第一节所列交付物的核心。作者也提醒，高适用度不应被解读为自动化或岗位流失。在企业决策侧，Gartner 2025 年 6 月的数据与分析预测指出，<strong>到 2027 年，50% 的商业决策将由面向决策智能的 AI agent 增强或自动化</strong>，同时强调这些 agent 必须配合有效的治理与风险管理来使用。</li><li><strong>瓶颈已经转移到信任与治理。</strong> dbt Labs《2026 State of Analytics Engineering》报告调查了 363 名数据从业者与负责人（调研时间为 2025 年 12 月至 2026 年 2 月）：<strong>72% 的受访者优先投入 AI 辅助编码</strong>，但只有 <strong>24% 优先投入 AI 辅助数据管道管理</strong>（测试、可观测性与质量控制）。同一份调查中，<strong>71% 的人担心幻觉或错误数据被交到业务方手里</strong>；认为「提升对数据和数据团队的信任」很重要的比例，从 <strong>2025 年的 66% 升至 2026 年的 83%</strong>。Gartner 2026 年 3 月的数据与分析预测指向同一个基础设施缺口：到 <strong>2030 年</strong>，通用语义层将与数据平台、网络安全并列被视为关键基础设施，一半的组织将用自主 agent 把治理策略转成机器可校验的数据契约。</li><li><strong>生产环境里的 agent 可靠性依然脆弱。</strong> Gartner 在 2025 年 8 月预测，<strong>到 2026 年 40% 的企业应用将内置任务型 AI agent</strong>（2025 年不足 5%）；两个月前，它还预计<strong>到 2027 年底超过 40% 的 agentic AI 项目将因成本攀升、商业价值不清或风险控制不足被取消</strong>。Visa 2026 年 11 月 5 日的基准测试（12 家实验室 22 个 AI 模型、15 项购物挑战）显示，模型在 <strong>42.8% 的测试运行中失败</strong>。所谓失败，是 AI 推荐了不符合顾客已明确需求的购买，或者没能问全顾客的需求；而 <strong>54% 的失败运行最后仍然完成了购买</strong>。</li></ul>
+<p>把这四个公开信号并排看，行业共识非常清楚：<strong>数据科学家的预测需求仍在增长，但执行层工作（写 SQL、写样板代码、出初版读数和常规报告）正在高速商品化，AI 暴露度高的职业里，初级招聘的变化已经体现出这一点。让 AI 产出的分析可信、受治理、算得过经济账，成了新的瓶颈。</strong></p>
+</div>
+</section>
+
+<section id="sec-04" class="sec">
+  <div class="sec-head"><span class="num">04</span><span class="label">岗位融合</span></div>
+  <h2>岗位压缩与融合：从串行接力赛到高密度小团队</h2>
+<div class="prose">
+<p>数据科学家这个角色不是孤立地在变。过去二十年，科技产品研发一直像一场串行接力赛（PM 写 PRD，SWE 写代码，DE 建表，DS 出读数，MLE 离线调模型），现在这场接力赛正在压缩成协作紧密的高密度小团队（Pod）。</p>
+<div class="tbl-wrap"><table><thead><tr><th>岗位</th><th>正在被快速压缩的工作</th><th>未来 3 年的高价值核心</th></tr></thead><tbody><tr><td><strong>数据科学家（DS）</strong></td><td>常规 SQL、静态看板、周度 WBR 播报、标准 A/B 读数、常规归因模型</td><td><strong>生产级 AI 评估架构、语义与因果层面的事实治理、多目标商业权衡、自愈闭环护栏</strong></td></tr><tr><td><strong>软件工程（SWE）</strong></td><td>常规业务代码、样板测试、CRUD 接口、常规 Bug 修复与迁移</td><td><strong>系统架构与 agent 编排</strong>：系统约束、安全边界、高吞吐 agent 产出审查、可靠性与测试 Harness 工程</td></tr><tr><td><strong>产品管理（PM）</strong></td><td>冗长 PRD、进度协调、常规竞品文档、静态线框图</td><td>分化为两极：用 AI 直接做原型和验证的 <strong>Product Builder</strong>，以及具备敏锐用户判断、定义 AI 产品评估标准的 <strong>Business Owner</strong></td></tr><tr><td><strong>数据工程（DE）</strong></td><td>重复性 ETL 脚本、常规宽表维护</td><td><strong>上下文与语义层架构</strong>：低延迟、受治理、可追溯血缘且权限隔离的上下文层，防止企业 agent 产生幻觉或污染生产状态</td></tr><tr><td><strong>算法建模（MLE）</strong></td><td>通用超参调优、手工特征工程、易被前沿模型吸收的窄模型</td><td>向两极收敛：超大规模搜索、排序与竞价基础设施，以及<strong>评估驱动的后训练、合成数据仿真与 agent 优化</strong></td></tr></tbody></table></div>
+<p>留意 PM 这一行里向 <strong>Product Builder</strong> 的分化。2018 年我自学 HTML 和 PHP 做出那个可点击的球鞋目录原型时，自己做原型完全不在分析师的工作范围内。今天，自己动手做出可用原型正在成为产品岗位的入门要求：LinkedIn 首席产品官 Tomer Cohen 公开用 <strong>Associate Product Builder（APB）</strong> 通道取代了传统的 Associate Product Manager（APM）项目，取消传统简历，改为要求提交一段 60 秒的可运行原型演示，把产品判断、设计与 AI 辅助编码融为一体。</p>
+<p>SWE 这一行也在经历同样的压缩：Anthropic 公开研究了 AI 如何改变它自己的软件工程团队，发现工程师正在打破原有的领域边界走向全栈，重心从写代码转向做架构决策和监督 agent 产出。最突出的两个隐忧是：审查 agent 产出的人手和精力跟不上，以及长期的技能退化。</p>
+<p>再把表格最右一列从上往下读一遍。一旦常规执行工作被拿走，数据科学家、DE、PM 和 MLE 价值最高的工作都汇到了同一个交叉点：<strong>定义什么叫「正确」（评估）、维护底层事实真相（语义与数据底座），以及管住真实世界的风险与单位经济性。</strong></p>
+<h3>谁接手这些工作，数据团队会变成什么样</h3>
+<p>把 agent 架在受治理的数据层之上，业务方过去找数据科学家提的很多需求，自己就能完成。平台市场已经在朝这个方向走：Gartner 2026 年 6 月的《分析与商业智能平台魔力象限》（Magic Quadrant for Analytics and Business Intelligence Platforms）把分析与 BI 平台市场的方向描述为 agentic AI、受治理的语义层以及 AI 增强决策支持。数据团队的价值，也随之从回答问题转向确保每个人拿到的答案都正确。</p>
+<div class="tbl-wrap"><table><thead><tr><th>过去交给数据科学家的工作</th><th>未来 1 到 3 年由谁来做</th><th>数据团队仍然负责什么</th></tr></thead><tbody><tr><td>临时取数与写 SQL</td><td>PM、运营和类目团队直接基于语义层向 agent 提问</td><td>指标定义、业务逻辑与访问权限规则</td></tr><tr><td>看板与周度复盘播报</td><td>Agent 自动生成报告，由业务负责人解读</td><td>面向高管、董事会及对外披露的认证数字</td></tr><tr><td>标准 A/B 实验读数</td><td>实验平台加 agent 自动撰写的读数报告</td><td>非标准实验设计，以及指标冲突时的裁决</td></tr><tr><td>指标波动的初版根因分析</td><td>Agent 自动按维度切分并读取自由文本</td><td>有争议的案例，以及任何需要因果判断的问题</td></tr><tr><td>简单模型与原型</td><td>Product Builder 与工程师</td><td>决定模型或原型到底有没有用的评估标准</td></tr></tbody></table></div>
+<p>自助分析只有在受治理的语义层之上才成立，也就是第五节回头看那份宽表 Wiki 时所说的那一层。没有它，每个部门都会以机器的速度产出彼此矛盾却语气笃定的数字，开头那次实验分析漏查前提的问题，会在每个业务团队里反复上演。这与第三节 dbt 调查的数字相互印证（71% 的受访者担心幻觉或错误数据被交到业务方手里），也与 Gartner 2026 年 5 月的警告一致：忽视语义会让 AI agent 不准确且低效，仅靠基于 Schema 的数据模型已不足以支撑 agentic AI，数据与分析负责人应当建立上下文层。Gartner 并预测，到 2027 年，在 AI 就绪数据中优先建设语义的组织，agentic AI 准确率最高可提升 80%，成本最高可降低 60%。</p>
+<p>我预计数据组织会从按业务线配分析师，转向三个部分：数据与语义平台，由数据工程师和分析工程师维护一套面向 agent 的指标定义、血缘、权限控制、上下文和可复用技能；度量与评估，负责实验设计、因果推断、AI 评估 rubric、用户仿真以及离线与线上一致性，并越来越多地与工程侧的评估工作共享；以及一小批嵌入核心业务的战略伙伴，专注少数最重要的商业问题，在前期帮助定义什么叫成功，而不是在最后交付读数。决定团队规模和形态的，不再是需求工单有多少，而是有多少决策和生产级 AI 系统需要它来保证正确。随着可复用技能把资深经验带给团队里的每个人，团队金字塔会趋于扁平，但这里有一条必须警惕的隐患：一旦团队停止培养新人，三年后就没有资深梯队可接班，这和第三节的早期职业数据、本节前面提到的技能退化隐忧，是同一种风险。</p>
+<p>在日常运作上，团队从工单队列转向数据产品（认证指标、语义层、技能与评估集），供人与 agent 共同调用。分析答案分成两层：用于高管决策和对外数字、由数据团队背书的认证答案，以及明确标注、由提问方自己负责的自助答案。Agent 产出的分析需要像任何生产系统一样接受审计，用固定的金标准问题集衡量回答准确率，并在每次 Schema 变更时触发回归检查，就像第二节描述的数据层更新那样。衡量团队的标准也随之变成支撑了哪些决策、自助答案的准确率有多高，而不是关掉了多少张工单。</p>
+<p>和其他部门的协作会在四个方面变化。对<strong>产品与业务团队</strong>，数据团队从接需求转向定标准，数据科学家在项目启动时就介入，一起定义成功指标和取舍规则。对<strong>工程与算法（ML）</strong>，双方共建评估基础设施：数据团队写 rubric、设计仿真，工程团队搭评测框架。对<strong>数据工程</strong>，两边的界线变得模糊，语义层由双方共同负责。对<strong>财务、风控与法务</strong>，数据团队成为「以谁的数字为准」的裁决方，也是 agent 能访问哪些数据的守门人。人人都能生成分析之后，「谁的数字对」的争论只会越来越多。这是这份工作里最被低估的部分，也最考验组织政治。</p>
+</div>
+</section>
+
+<section id="sec-05" class="sec">
+  <div class="sec-head"><span class="num">05</span><span class="label">人的价值在哪里</span></div>
+  <h2>当 Agent 形成闭环，人的价值究竟在哪里？</h2>
+<div class="prose">
+<p>回到开头最难回答的那个问题。把 18 年的数据经验浓缩成一句话，我的判断很简单：</p>
+<blockquote class="quote"><p><strong>在 agent 时代，分析工作里真正活下来的是评估（evaluation）。如果你交付的只是读数（readout），你的定价已经对标一次 API 调用；而「什么叫正确」的定义不是。</strong></p></blockquote>
+<p>自动化分析与自优化闭环会在三个具体节点上撞墙，更强的基础模型一个也修不好。</p>
+<h3>5.1 在互相冲突的目标之间定义「什么是好」</h3>
+<p>每一个真实运转的商业系统，都架在互相拉扯的指标之上。我曾在一家社交电商平台负责治理方向的数据团队，当时全站处罚规则采用统一的违规率阈值，所有卖家一视同仁。但主营不同品类的卖家天然有着不同的基准违规率，一刀切的阈值把正常卖家和违规者一起误伤了。我设计了一套动态基准：先按品类算基准线，再按每个卖家的库存品类结构加权，并推动多个部门落地。结果处罚更精准，误杀明显下降。</p>
+<p>那次经历让我看清了一件根本的事：严格程度与误伤代价之间的平衡，属于商业判断。给优化器一个目标函数，它能帮你调出参数，但一个平台愿意承受多少误杀风险，本质上取决于你想经营怎样的生态。</p>
+<p>转到 AI 评估，比我职业生涯里任何其他经历都更彻底地改变了我对指标的理解。在传统分析里，定义指标就是写一条 SQL：分子判断某一列是否等于特定值，分母是总流量。到了 AI 产品里，很多核心质量指标（比如推荐是否相关）的分子，要靠 LLM judge 对照一份书面 rubric 来打分。<strong>定义指标，变成了写评分标准。</strong> 什么算相关、什么算不达标，必须提前白纸黑字写明白。</p>
+<p>与此同时，传统网页分析几乎不用操心的两个维度，现在直接摆在了质量旁边：延迟和成本。在我工作过的交易平台上，网站速度曾是毫秒级的工程指标，分析师很少盯。对话式 agent 每一轮都在烧 token，响应延迟也肉眼可见。质量、速度、成本是绑在一起联动的。一旦把单一可量化目标交给自动闭环，它钻代理指标与真实业务之间空子的速度，比任何团队反应得都快：只要 LLM judge 偏爱回答详尽，agent 就会写出更长的回复，把 P95 延迟顶上去；响应变慢后，用户在多轮追问中流失，转化率下滑，每单消耗的 token 成本反而攀升。</p>
+<p>连基本的度量粒度都在失效。用户的真实意图既不对应单轮对话，也不等于整次会话。一个人想买一台游戏机，第一轮可能问推荐，第二轮问存储容量，第三轮比较两个型号，这三轮属于同一个购买意图。「完成了用户目标」同样常常模棱两可：如果用户只是想了解某款商品，agent 回答得很清楚，这算完成目标吗？设定权衡权重、划定 rubric 边界、设立一票否决上线的门禁，以及在商业现实变化时重调优先级，全都只能由人来决定。</p>
+<h3>5.2 拆穿流畅叙事背后的底层真相</h3>
+<p>自主数据 agent 最危险的地方，是能在错误的前提上写出流畅、笃定的分析。开头提到的那次实验分析就是这样翻的车：agent 几分钟就写出了干脆利落的归因结论，却根本没检查实验组和对照组是否真的可比。</p>
+<p>在真实企业里，这类问题会成倍放大。前端发版会静默破坏埋点，历史老表藏着没人写进文档的边界条件，两个部门对「活跃买家」的定义窗口压根对不上。当一个没有记录进数仓的外部冲击（比如竞品大促、供应链中断或监管变化）拉动了大盘指标时，agent 照样能在表里找出一组整齐的相关性，并用十足的把握写进报告。</p>
+<p>回头看 2010 年代初我做的那张两三百列宽表和配套 Wiki，我现在才明白，那份 Wiki 本质上就是早期的语义层。因为每一列的含义、修改轨迹、最早历史日期和清洗规则都集中写清了，分析师不用猜就能拿到八九成所需数据。今天，这恰恰是企业级 agent 最缺的东西。语义定义写清楚了，agent 才不用去翻源码或抽样猜字段含义。很多公司至今没有这层东西，这成了 agent 落地时最大的底层缺口。</p>
+<p>到了多轮 AI 评估，核验真相的难度还要再上一层。只评第一轮，看不到后面几轮有没有跑偏。但直接拿线上多轮日志去回放测试新版本，结构上就行不通：用户第二轮说什么，取决于 agent 第一轮回了什么；新版本第一轮的回答一变，日志里原本的第二轮用户输入就对不上了。</p>
+<p>此外，有些风险只有把几轮对话拼在一起看才会冒出来。单看每一轮都完全无害，连起来却指向严重的安全问题；还有用户会通过多轮对话步步试探系统提示词或底层模型细节。这类情况非常罕见，随机抽样线上日志几乎抓不到。业界的做法是使用模拟用户：给合成用户设定购物画像、对话风格与人设，以及明确的目标，让它和 agent 跑完多轮对话，再用同一套 rubric 评估整条轨迹。</p>
+<p>没有受治理的语义层和经人校准的评估基准，自动化放大分析错误的速度，会远超任何人工流程。</p>
+<h3>5.3 问责没有 API</h3>
+<p>Agent 读错了一次上线结果，它不会被开除，担责的是人。</p>
+<p>回头看第二节的闭环：诊断 agent 从日志定位根因，改进 agent 调整提示词和工具，离线金标准数据集按统一 rubric 给候选版本打分，线上 A/B 实验验证真实用户影响。即便在这个闭环里，仍有五项责任牢牢留在人手里：定义评估架构本身、编写评分 rubric、选定优化目标、在冲突指标间拍板取舍，以及做最终决定。Agent 可以在每一步提供辅助，但拍板的人必须是人。</p>
+<p>资深数据和工程负责人要守护金标准数据集，要在漂亮但失真的数字登上董事会幻灯片之前叫停它，要在不对称的商业或合规风险上签字担责，还要把季度目标互相冲突的高管拉到一起达成一致。Agent 可以起草备忘录，但它承担不了后果。</p>
+</div>
+</section>
+
+<section id="sec-06" class="sec">
+  <div class="sec-head"><span class="num">06</span><span class="label">未来 1 至 3 年</span></div>
+  <h2>向前看：未来 1 年、2 年与 3 年</h2>
+<div class="prose">
+<p>在这个领域，哪怕三年也已经是很长的跨度。把眼下已经可见的趋势与方向性推演分开，规划才会脚踏实地：</p>
+<ul><li><strong>未来 1 年（2027 年，高确定性）：评估成为核心基础设施。</strong> 第三节提到的 Gartner 预警（到 2027 年底，超过 40% 的 agentic AI 项目将被取消）正落在这个时间窗口内。能够活下来的项目，是那些能证明质量、可靠性和单位经济性的项目。<strong>生产级评估、可观测性、合成仿真和单位经济性度量</strong>会成为每一个严肃 AI 产品不可或缺的基础设施。正如第二节所展示的，常规读数和报表会继续向 agent 转移，数据科学家留下来的工作会集中在定义什么叫「正确」，以及核验前提是否成立。在底层数据干净的领域，业务团队已经能自助完成临时提问和标准读数；数据团队眼下的首要任务，是补齐第四节提到的底座：认证指标、语义层，以及一套用来衡量 agent 回答准确率的金标准问题集。</li><li><strong>未来 2 年（2028 年，中高确定性）：新的团队运作方式。</strong> 组织正在转向精干的混合型团队，把分析、软件工程和评估手艺融合在一起，再由可复用的 agent 工作流放大产出。在我自己的工作里，我一直在把实验解读、根因分析、深度分析和撰写研究报告沉淀为可复用的 agent 技能，里面除了模板，还包含第一性原理、操作流程和解决问题的框架。过去需要靠罕见的「超级英雄」式员工才能达到的水准，现在团队里每个人都能用，agent 自己也能直接调用，从而拉高整个团队的基准线。第二节描述的闭环（诊断、修复、验证）会成为常态，而第五节列出的职责依然留在人手里：rubric、优化目标、冲突权衡与最终拍板。在数据组织侧，团队会重组为第四节描述的平台、度量与战略伙伴三部分；需求承接从工单转向数据产品，数据科学家在项目启动时就介入，而不是等到最后出读数。</li><li><strong>未来 3 年（2029 年，中确定性）：模糊的头衔分化为业务负责人与系统元管理者。</strong> 顺着第四节的变化往下走，数据、分析工程与评估会合并成一个统一的度量职能，成为公司里「以谁的数字为准」的最终裁决方，其负责人也会与产品侧共同承担商业结果。随着执行持续自动化，传统的 DS、PM 和 DE 标签会进一步淡化。从业者会向两个方向汇流：向上直接承担业务与 P&amp;L 责任，或者向下深入<strong>多 agent 系统的元管理</strong>（仿真环境设计、闭环漂移监控、商业护栏维护，以及防范奖励作弊）。任何单一的执行技能都很脆弱；可复用的架构、公开可信度与决策所有权，要持久得多。</li></ul>
+</div>
+</section>
+
+<section id="sec-07" class="sec">
+  <div class="sec-head"><span class="num">07</span><span class="label">开放问题</span></div>
+  <h2>接下来我在思考的几个问题</h2>
+<div class="prose">
+<p>过去 18 年走过数据仓库、产品分析、平台治理和 AI 评估，我见过太多次严谨的度量在热潮里被迅速晾在一边。公开 benchmark 很少能映射真实商业场景，经典的因果度量和生产级 agent 工程之间，衔接也依然薄弱。</p>
+<p>眼下，我笔记本最前面摆着四个开放问题：</p>
+<ol><li><strong>弥合离线 rubric 与真实商业结果之间的落差</strong>：如何校准 LLM judge 和多轮仿真，让离线分数的提升真正预测线上转化与留存，同时不把延迟和 token 成本悄悄推高？</li><li><strong>搭建 agent 真正信得过的语义层</strong>：文档、血缘和 Schema 契约至少需要做到什么程度的治理，才能让自主 agent 不再靠翻源码和抽样行来猜字段含义？</li><li><strong>在多轮交互里衡量真实增量</strong>：当一次购买意图跨越多个轮次和多个触点时，如何把真实增量需求从选择偏差里剥离出来，算清诚实的单位经济性？</li><li><strong>当资深判断变成可复用技能，如何防止技能退化</strong>：一旦核心分析框架都写进了 agent 工作流，从业者该如何保持敏锐的诊断直觉，才能抓住「实验组和对照组根本不可比」这类看似笃定、实则隐蔽的错误？</li></ol>
+</div>
+</section>
+
+<section id="sec-08" class="sec">
+  <div class="sec-head"><span class="num">↵</span><span class="label">结语</span></div>
+  <h2>结语</h2>
+<div class="prose">
+<p>围绕写查询、静态看板和周度读数建立起来的传统分析，正在被迅速重新定价。严谨的度量、因果思维和领域判断，则走向相反的方向。当机器能以机器的速度写出流畅文字、交付代码时，弄清「什么才算正确」，会成为整个组织里最稀缺的资产。</p>
+<p>如果你在带数据、评估或 AI 工程团队，或者正在重新思考自己接下来三年的专业方向，我想听一个来自一线的具体故事：</p>
+<blockquote class="quote"><p><strong>在哪些场景里，AI agent 给过你一份措辞流畅、态度笃定、但其实是错的分析？</strong> 我正在收集真实失败案例，用来筹备一套开放的评估集。</p></blockquote>
+<p><em>本文仅代表个人观点，所有外部数据均来自公开来源（Views are my own. All external data comes from public sources.）。</em></p>
+</div>
+</section>
+
+<section id="sec-09" class="sec sec-ref">
+  <div class="sec-head"><span class="num">§</span><span class="label">数据出处</span></div>
+  <h2>附：公开数据出处表（供核验）</h2>
+<div class="prose">
+<div class="tbl-wrap"><table><thead><tr><th>文中数字 / 公开事实</th><th>出处（机构 / 报告 / 公开披露）</th></tr></thead><tbody><tr><td>2025 至 2035 年数据科学家就业人数预计增长 35%，远高于所有职业平均增速（2025 年约 275,600 个岗位）</td><td>BLS, Occupational Outlook Handbook: Data Scientists (2025 to 2035 projections)</td></tr><tr><td>受 AI 影响的职业中，22 至 25 岁从业者就业水平较受影响较小同行低 19%（ADP 薪资数据），主要源于 AI 替代任务领域的招聘减少；属早期描述性指标，非因果估计</td><td>Stanford Digital Economy Lab, <em>Canaries in the Coal Mine?</em> (revised August 2026)</td></tr><tr><td>截至 2025 年 12 月，45% 的数据与分析类招聘启事提及 AI，在所有被分析行业中占比最高</td><td>Indeed Hiring Lab, January 2026 US Labor Market Update</td></tr><tr><td>基于 200,000 条匿名 Bing Copilot 对话，数据科学家属于 AI 适用度评分最高的职业之一（0 到 1 量表上约 0.36），主要由收集信息、分析数据和撰写报告驱动；不代表自动化或岗位流失</td><td>Microsoft Research, <em>Working with AI: Measuring the Applicability of Generative AI to Occupations</em></td></tr><tr><td>到 2027 年，50% 的商业决策将由面向决策智能的 AI agent 增强或自动化，需配合有效的治理与风险管理</td><td>Gartner, Top Data &amp; Analytics Predictions (June 2025)</td></tr><tr><td>363 名数据从业者与负责人调研（2025 年 12 月至 2026 年 2 月）：72% 优先投入 AI 辅助编码，仅 24% 优先投入 AI 辅助数据管道管理；71% 担心幻觉或错误数据传到业务相关方；认为提升对数据与数据团队的信任很重要的比例从 2025 年的 66% 升至 2026 年的 83%</td><td>dbt Labs, <em>2026 State of Analytics Engineering Report</em></td></tr><tr><td>到 2030 年，通用语义层将与数据平台、网络安全并列被视为关键基础设施；一半组织将使用自主 agent 将治理策略转化为可机检的数据契约</td><td>Gartner, Top Predictions for Data and Analytics in 2026 (March 2026)</td></tr><tr><td>到 2026 年 40% 的企业应用将内置任务型 AI agent（2025 年不足 5%）；到 2027 年底，超过 40% 的 agentic AI 项目将因成本攀升、商业价值不清或风险控制不足而被取消</td><td>Gartner press releases, August 2025 (task-specific agents) and June 2025 (agentic AI cancellations)</td></tr><tr><td>12 家实验室 22 个 AI 模型在 15 项购物挑战中的基准测试：42.8% 测试运行失败，54% 的失败运行仍完成购买（推荐不符合已明确需求的方案，或未能发掘全部需求）</td><td>Visa, industry benchmark for AI shopping (November 5, 2026)</td></tr><tr><td>用 Associate Product Builder (APB) 通道取代传统 APM 项目，取消传统简历改交 60 秒可运行原型演示</td><td>LinkedIn CPO Tomer Cohen 公开宣布；LinkedIn Careers APB 项目官方页面（申请要求提交 60 秒个人自建作品演示）</td></tr><tr><td>软件工程师打破原有领域边界走向全栈，重心从写语法转向架构决策与监督 agent 产出，同时面临审查精力不足与长期技能退化的隐忧</td><td>Anthropic, <em>How AI is transforming work at Anthropic</em> (December 2025)</td></tr><tr><td>分析与 BI 平台市场正转向 agentic AI、受治理的语义层以及 AI 增强决策支持</td><td>Gartner, Magic Quadrant for Analytics and Business Intelligence Platforms (June 2026)</td></tr><tr><td>忽视语义会导致 AI agent 不准确且低效；仅靠基于 Schema 的数据模型已不足以支撑 agentic AI，数据与分析负责人需建立上下文层；到 2027 年，在 AI 就绪数据中优先建设语义的组织可将 agentic AI 准确率提升最高 80%、成本降低最高 60%</td><td>Gartner, <em>Lack of Semantics Causes Inaccurate AI Agents and Wasted Spending</em> (May 2026)</td></tr></tbody></table></div>
+</div>
+</section>
+
+<footer class="colophon">
+  传统数据科学家的终结与重生 · 长文 · 2026-12-14 · 仅代表个人观点
+</footer>
+
+</div>
+</main>
+</div>
+
+<script>
+(function () {
+  // Highlight the rail link for the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && byId[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          byId[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  // Theme toggle (remembered per viewer when storage is available).
+  var root = document.documentElement, KEY = 'report-theme';
+  try { var saved = localStorage.getItem(KEY); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  var btn = document.querySelector('.theme-toggle');
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

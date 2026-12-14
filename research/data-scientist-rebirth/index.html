@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="If what you deliver is the readout, you are now priced against an API call. The definition of “correct” isn’t.">
+<link rel="canonical" href="https://leapshell.com/research/data-scientist-rebirth/">
+<link rel="alternate" hreflang="en" href="https://leapshell.com/research/data-scientist-rebirth/">
+<link rel="alternate" hreflang="zh-CN" href="https://leapshell.com/research/data-scientist-rebirth/zh/">
+<link rel="alternate" hreflang="x-default" href="https://leapshell.com/research/data-scientist-rebirth/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LeapShell">
+<meta property="og:title" content="The End and Rebirth of the Traditional Data Scientist">
+<meta property="og:description" content="If what you deliver is the readout, you are now priced against an API call. The definition of “correct” isn’t.">
+<meta property="og:url" content="https://leapshell.com/research/data-scientist-rebirth/">
+<meta property="og:image" content="https://leapshell.com/research/data-scientist-rebirth/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The End and Rebirth of the Traditional Data Scientist">
+<meta name="twitter:description" content="If what you deliver is the readout, you are now priced against an API call. The definition of “correct” isn’t.">
+<meta name="twitter:image" content="https://leapshell.com/research/data-scientist-rebirth/og.png">
+<title>The End and Rebirth of the Traditional Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===================================================== */
+:root {
+  --bg: #fafaf8; --bg-rail: #f2f2ef; --bg-muted: #f0f0ec;
+  --ink: #111114; --ink-2: #3b3b42; --ink-3: #6b6b74;
+  --line: #e2e2dc; --line-strong: #c9c9c1;
+  --accent: #3b3d8f; --accent-soft: #e9e9f6;
+  --quote: #2f8a57;
+  --tip: #1d6b45; --tip-bg: #e9f4ee;
+  --note: #1f4fa3; --note-bg: #e9eff9;
+  --imp: #9a5a0c; --imp-bg: #fbf1df;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure: 46rem; --wide: 54rem; --rail-w: 15rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+    --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+    --line: #2a2a31; --line-strong: #3a3a43;
+    --accent: #8fb0f0; --accent-soft: #1c2740;
+    --tip: #7fd3a4; --tip-bg: #15281d; --note: #8fb0f0; --note-bg: #182238; --imp: #f0bd6e; --imp-bg: #2f2414;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121215; --bg-rail: #18181c; --bg-muted: #1d1d22;
+  --ink: #ededf0; --ink-2: #c4c4cc; --ink-3: #8c8c96;
+  --line: #2a2a31; --line-strong: #3a3a43;
+  --accent: #8fb0f0; --accent-soft: #1c2740;
+  --tip: #7fd3a4; --tip-bg: #15281d; --note: #8fb0f0; --note-bg: #182238; --imp: #f0bd6e; --imp-bg: #2f2414;
+}
+
+/* ===== Base ======================================================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.75 var(--sans);
+  font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
+li { margin: .35em 0; }
+li > ul, li > ol { margin: .35em 0 .6em; }
+strong { font-weight: 650; }
+code { font: 500 .88em var(--mono); background: var(--bg-muted); padding: .08em .3em; border-radius: 3px; }
+
+/* ===== Layout ===================================================== */
+.layout { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); min-height: 100vh; }
+.rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--bg-rail);
+  border-right: 1px solid var(--line); padding: 1.5rem 0 2rem; }
+.rail-label { font: 600 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  padding: 0 1.25rem 1.25rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.rail a { display: flex; gap: .75rem; align-items: baseline; padding: .42rem 1.25rem; color: var(--ink-2);
+  font-size: .875rem; border-left: 3px solid transparent; }
+.rail a:hover { background: var(--bg-muted); text-decoration: none; }
+.rail a.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
+.rail a .n { font: 500 .72rem var(--mono); color: var(--ink-3); min-width: 1.4rem; }
+.rail-group { font: 600 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3);
+  padding: 1.25rem 1.25rem .4rem; }
+.theme-toggle { margin: 1.5rem 1.25rem 0; font: 500 .72rem var(--mono); color: var(--ink-3); background: none;
+  border: 1px solid var(--line-strong); border-radius: 4px; padding: .3rem .6rem; cursor: pointer; }
+main { min-width: 0; }
+.wrap { max-width: calc(var(--wide) + 4rem); padding: 0 2rem; margin: 0 auto 0 clamp(1rem, 7vw, 8rem); }
+
+/* ===== Overview =================================================== */
+.overview { padding: 4rem 0 3rem; border-bottom: 1px solid var(--line); }
+.kicker { font: 500 .78rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.1rem; }
+h1 { font-size: clamp(1.85rem, 4.2vw, 2.7rem); line-height: 1.18; letter-spacing: -.02em; font-weight: 800; margin: 0 0 .9rem; max-width: 42rem; }
+.subtitle { font-size: 1.0625rem; color: var(--ink-3); margin: 0 0 1rem; max-width: var(--measure); }
+.meta { font: 400 .8rem var(--mono); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: 2.5rem; }
+.meta b { font-weight: 600; color: var(--ink-2); }
+.deck { font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.4; letter-spacing: -.01em; font-weight: 700;
+  border-left: 3px solid var(--ink); padding: .1rem 0 .1rem 1.4rem; margin: 0 0 2.2rem; max-width: 34rem; }
+
+/* ===== Sections =================================================== */
+.sec { padding: 4.25rem 0 3.25rem; border-bottom: 1px solid var(--line); }
+.sec-head { display: flex; align-items: center; gap: .9rem; font: 500 .78rem/1.3 var(--mono); letter-spacing: .14em;
+  text-transform: uppercase; margin-bottom: 1.1rem; }
+.sec-head .num { color: var(--ink-3); padding-right: .9rem; border-right: 1px solid var(--line-strong); }
+.sec-head .label { color: var(--accent); font-weight: 600; }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.3; letter-spacing: -.015em; font-weight: 800; margin: 0 0 1.6rem; max-width: 42rem; }
+h3 { font-size: 1.15rem; line-height: 1.4; letter-spacing: -.01em; font-weight: 700; margin: 2.6rem 0 .9rem; max-width: var(--measure); }
+.prose > p, .prose > ul, .prose > ol, .prose > h3 { max-width: var(--measure); }
+
+/* Illustrations */
+figure.illo { margin: .4rem 0 2rem; max-width: var(--wide); }
+figure.illo img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-muted); }
+
+/* Quotes and callouts */
+blockquote.quote { margin: 1.6rem 0; max-width: var(--measure); padding: .2rem 0 .2rem 1.3rem; border-left: 3px solid var(--quote); color: var(--ink-2); }
+blockquote.quote p { margin: 0 0 .7rem; }
+blockquote.quote p:last-child { margin-bottom: 0; }
+blockquote.dedication { font-size: 1.02rem; margin: 0; }
+.callout { max-width: var(--measure); margin: 1.8rem 0; padding: 1.1rem 1.3rem 1rem; border-radius: 6px;
+  border-left: 4px solid var(--c); background: var(--c-bg); }
+.callout > :last-child { margin-bottom: 0; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout-title { font-weight: 700; color: var(--c); margin-bottom: .55rem; }
+.callout-title strong { font-weight: 700; }
+.callout-tip { --c: var(--tip); --c-bg: var(--tip-bg); }
+.callout-note { --c: var(--note); --c-bg: var(--note-bg); }
+.callout-important { --c: var(--imp); --c-bg: var(--imp-bg); }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto; margin: 1.2rem 0 2rem; max-width: var(--measure); }
+.tbl-wrap.wide { max-width: var(--wide); }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; line-height: 1.55; }
+thead th { text-align: left; font: 600 .7rem/1.35 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
+  padding: .6rem .9rem .7rem 0; border-bottom: 1px solid var(--line-strong); vertical-align: bottom; }
+tbody td { padding: .85rem .9rem .85rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody td:first-child { font-weight: 500; min-width: 7.5rem; }
+.tbl-wrap.wide td { min-width: 9.5rem; }
+
+.byline { font-size: .92rem; color: var(--ink-3); margin: -1.4rem 0 2rem; max-width: var(--measure); }
+.byline b { color: var(--ink-2); font-weight: 600; }
+figure.hero { margin: 0 0 2.2rem; max-width: var(--wide); }
+figure.hero img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-muted); }
+.sec-ref table { font-size: .82rem; }
+:lang(zh-CN) thead th, :lang(zh-CN) .sec-head, :lang(zh-CN) .kicker, :lang(zh-CN) .rail-group { letter-spacing: .02em; font-family: var(--sans); }
+
+footer.colophon { padding: 2.5rem 0 4rem; font: 400 .78rem/1.6 var(--mono); color: var(--ink-3); }
+
+/* ===== Responsive ================================================= */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .rail { min-width: 0; position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  .rail-group, .theme-toggle { display: none; }
+  .rail nav { display: flex; overflow-x: auto; }
+  .rail a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; padding: .4rem .9rem; }
+  .rail a.active { border-bottom-color: var(--accent); }
+  .rail-label { border-bottom: 0; padding-bottom: .6rem; margin: 0; }
+  .wrap { margin: 0 auto; padding: 0 16px; }
+  .overview { padding-top: 2.5rem; }
+  .sec { padding: 3rem 0 2.5rem; }
+}
+@media print {
+  .rail { display: none; }
+  .layout { display: block; }
+  .wrap { margin: 0 auto; }
+}
+</style>
+<style>
+/* LeapShell site bar, added on publish */
+.ls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .75rem;
+  padding: 0 1.25rem 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.ls-crumb { font-size: .8rem; color: var(--ink-3); white-space: nowrap; }
+.rail .ls-bar a { display: inline; padding: 0; border: 0; font-size: .8rem; color: var(--ink-2); white-space: nowrap; }
+.rail .ls-bar a:hover { background: none; color: var(--ink); text-decoration: underline; }
+.rail .ls-bar a.ls-home { font-weight: 700; color: var(--ink); }
+.ls-home svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; }
+.ls-lang { display: flex; gap: .2rem; font: 500 .72rem var(--mono); }
+.rail .ls-lang a, .ls-lang span { font: inherit; padding: .18rem .45rem; border-radius: 4px; }
+.ls-lang span[aria-current] { background: var(--ink); color: var(--bg); }
+@media (max-width: 900px) { .ls-bar { padding: 0 16px .75rem; margin-bottom: .6rem; } }
+@media print { .ls-bar { display: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="rail">
+  <div class="ls-bar"><span class="ls-crumb"><a class="ls-home" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="58,50 80,50 46,84 24,84" fill="#FF8A1F"/><polygon points="24,16 46,16 80.6,50.6 58.6,50.6" fill="currentColor"/></svg>LeapShell</a> / <a href="/research/">Research</a></span><div class="ls-lang"><span aria-current="true">EN</span><a href="/research/data-scientist-rebirth/zh/" hreflang="zh-CN" lang="zh-CN">中文</a></div></div>
+  <div class="rail-label">Data Scientist rebirth</div>
+  <nav>
+    <a href="#overview"><span class="n">–</span>Overview</a>
+    <div class="rail-group">Essay</div>
+    <a href="#sec-00"><span class="n">00</span>Opening</a>
+    <a href="#sec-01"><span class="n">01</span>What DS delivered</a>
+    <a href="#sec-02"><span class="n">02</span>The agentic shock</a>
+    <a href="#sec-03"><span class="n">03</span>Public evidence</a>
+    <a href="#sec-04"><span class="n">04</span>Roles converge</a>
+    <a href="#sec-05"><span class="n">05</span>Where human value lives</a>
+    <a href="#sec-06"><span class="n">06</span>The next 1 to 3 years</a>
+    <a href="#sec-07"><span class="n">07</span>Open questions</a>
+    <a href="#sec-08"><span class="n">↵</span>Closing question</a>
+    <div class="rail-group">Reference</div>
+    <a href="#sec-09"><span class="n">§</span>Sources</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐ theme</button>
+</aside>
+
+<main>
+<div class="wrap">
+
+<header id="overview" class="overview">
+  <div class="kicker">Essay · Data science and AI evaluation</div>
+  <h1>The End and Rebirth of the Traditional Data Scientist</h1>
+  <p class="subtitle">Where human value lives when agents close the loop: 18 years of data work, what the public evidence says, and how data teams change over the next three years.</p>
+  <div class="meta">
+    <span>As of <b class="asof">2026-12-14</b></span>
+    <span>About 25 min read</span>
+    <span>13 sources</span>
+    <span>Views are my own</span>
+  </div>
+  <p class="byline">By <b>Derek Guo</b> · 18 years across enterprise data warehousing, product and marketing analytics, marketplace governance, and production AI evaluation</p>
+<figure class="hero"><img src="/research/data-scientist-rebirth/images/cover-5x2.png" alt="Agents run an automated loop while a person holds the scoring rubric" width="1420" height="568" fetchpriority="high" decoding="async"></figure>
+  <blockquote class="deck">If what you deliver is the readout, you are now priced against an API call. The definition of “correct” isn’t.</blockquote>
+</header>
+
+<section id="sec-00" class="sec">
+  <div class="sec-head"><span class="num">00</span><span class="label">Opening</span></div>
+  <h2>An Afternoon Without an Easy Answer</h2>
+<div class="prose">
+<p>A couple of months ago, I asked an agent to run a multi-factor conversion analysis across dozens of factors, including relevance, ranking, price, past purchase signals, and service, to estimate each factor's weight on conversion. Historically, one analyst spent months on that job: data collection and cleaning, modeling, charts, and the final report. Once a clean, unified table sat underneath, the agent finished in under two hours, delivering methodology, per-factor impact estimates, and data quality checks.</p>
+<p>On another occasion, I asked an agent for a test-versus-control attribution analysis on an experiment. Within a few minutes, it returned a polished, decisive conclusion. Yet it had skipped the most basic check in experimentation: whether test and control were actually comparable, apples to apples. Every section looked thorough. The comparison underneath was invalid, and nothing in the prose hinted at doubt.</p>
+<p>Taken together, the two left me unsettled. A typical data scientist can no longer match an agent's speed. After 18 years in data, I find the next question hard to answer: <strong>if the queries, root-cause breakdowns, and experiment readouts write themselves, what is the Data Scientist actually for?</strong></p>
+<p>For the past two years, the comfortable industry line was that AI is a copilot: it takes the grunt work off analysts so they can focus on strategy. Run today's reasoning and coding agents on real enterprise data, and that comfort breaks down. Agents already draft metric frameworks, check experiment power, cluster unstructured user intent, and write coherent memos.</p>
+<p>This essay examines what the traditional Data Scientist actually delivered across 18 years of my own work, how agents are compressing that model, what public evidence shows, how adjacent roles are converging and what that means for data teams, and where human value sits once agents close the loop. I end with the open questions I am thinking through next.</p>
+</div>
+</section>
+
+<section id="sec-01" class="sec">
+  <div class="sec-head"><span class="num">01</span><span class="label">What DS delivered</span></div>
+  <h2>Back to First Principles: What the Traditional Data Scientist Actually Delivered</h2>
+<div class="prose">
+<p>Before judging what survives, we need an honest map of what a traditional Data Scientist in product, marketing, and business analytics did day to day. Across large consumer internet and e-commerce organizations, the work rested on three layers.</p>
+<h3>Layer 1: Data Integration and the Semantic Foundation</h3>
+<p>Enterprise data starts scattered across checkout, search, recommendations, marketing attribution, customer support, and trust systems. In the early 2010s, while working on data warehousing at a large online marketplace, I learned how much leverage comes from untangling that mess before anyone writes a query.</p>
+<p>I built a wide table of two to three hundred columns that pulled seller, buyer, review, and dispute data into one place, so analysts stopped joining dozens of tables for routine questions. Alongside it, I wrote a clearly structured Wiki page for colleagues. Columns were grouped by topic, a jumpable table of contents sat at the top, and each column listed its name, business meaning, modification history, earliest historical date, and cleaning rules. Colleagues told me that reading that single page was enough, and that one table gave them 80% to 90% of the data they needed.</p>
+<p>Partnering with data engineers to govern instrumentation, clean event logs, and encode business rules into stable columns rarely made executive slides, yet every reliable decision downstream rested on it.</p>
+<h3>Layer 2: Metric Trees, Weekly Monitoring, RCA, and Experiment Readouts</h3>
+<p>The middle layer absorbed most team hours across three workstreams:</p>
+<ul><li><strong>Domain metric frameworks and scorecards</strong>: Every part of a marketplace has its own vital signs. Selling teams watch inventory health, listing completion rates, active seller counts, and conversion. Buying teams monitor DAU, MAU, retention, conversion, and funnel drop-offs. Trust, governance, and experience teams track enforcement rates, false-positive rates, and the balance between enforcement strictness and GMV.</li><li><strong>Weekly Business Reviews (WBR) and Root-Cause Analysis (RCA)</strong>: When I moved into a director role at that marketplace, my team built a WBR across product lines using a single standardized metric template. Each owner covered one slice of the business and ran manual root-cause analysis every week to explain swings and push actions to product and operations. One VP called it their "bible" and reviewed it before every external meeting. Later, at another company, I rebuilt a monthly data review around the same idea: one unified template and an identical format across every domain. Senior executives valued it just as strongly.</li><li><strong>Marketing and feature evaluation</strong>: Measuring campaign ROI and running A/B readouts meant checking statistical power, sample ratio mismatches, significance, and the L2 and L3 drivers behind an L1 movement.</li></ul>
+<p>Running this cadence manually took a team several days every week. Today, this is the layer agents are compressing fastest.</p>
+<h3>Layer 3: Deep-Dive Insights, Decision Clarity, and Working Prototypes</h3>
+<p>When dashboards stop explaining reality, analytics shifts to cross-factor modeling. Diagnosing marketplace conversion pulls together inventory depth, search recall and ranking, price competitiveness, item condition, seller fulfillment, returns, and service quality so leadership can size priorities before engineering commits quarters of effort.</p>
+<p>My sharpest lesson in this layer came when I first moved from data warehousing into business analytics. A business stakeholder told me: "I don't just want numbers. What do these numbers mean? What should I do?" More than a decade later, I still remember that line. People who come up through data infrastructure often share a habit: exhaustive detail and spotless accuracy that stop just short of the "so what." Numbers carry weight only when they clarify a decision.</p>
+<p>Sometimes clarifying that decision meant stepping well outside the analyst's lane. While working on structured data at the marketplace, I wanted to prove the value of consolidating duplicate listings into a unified product catalog by model. I took sneakers as the example, matched model numbers printed on shoe tongues against publicly available brand catalogs, and aggregated huge volumes of duplicate listings. Then I taught myself HTML and PHP to build a clickable end-to-end prototype. When I demoed it to the company's top technical leader and business-line VPs, that technical leader nearly jumped out of their chair and called it the best case they had seen in a long time. Back then, building a working prototype sat completely outside an analyst's job description.</p>
+<h3>How Analytics Worked With Four Kinds of Partners</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Partner</th><th>What We Worked On Together</th><th>Recurring Structural Friction</th></tr></thead><tbody><tr><td><strong>Product Managers (PM)</strong></td><td>Feature metrics, instrumentation specs, experiment design, and launch ROI</td><td>Analysts often entered after specs froze or faced pressure to validate pre-decided features</td></tr><tr><td><strong>Engineering &amp; Data Engineering</strong></td><td>Event schemas, pipeline freshness, and business logic in warehouse tables</td><td>Tracking drifted silently after frontend releases while warehouse maintenance lagged</td></tr><tr><td><strong>Marketing, Ops &amp; Governance</strong></td><td>Channel ROI, buyer/seller segmentation, and enforcement or aftersales payback</td><td>Surface attribution (raw clicks) often crowded out true incremental lift</td></tr><tr><td><strong>VPs &amp; Executive Leadership</strong></td><td>Org scorecards, WBR narratives, metric-swing diagnosis, and cross-org alignment</td><td>Leaders wanted clarity on conflicting trade-offs rather than walls of moving numbers</td></tr></tbody></table></div>
+<p>Go back to that stakeholder's question: "What should I do?" Stripped to first principles, the real value of a Data Scientist lay in <strong>reducing decision uncertainty inside a noisy commercial system through consistent measurement and causal reasoning</strong>. SQL scripts, wide tables, static dashboards, and weekly readout decks were simply the delivery vehicles we needed when human attention was the only engine available to process data.</p>
+</div>
+</section>
+
+<section id="sec-02" class="sec">
+  <div class="sec-head"><span class="num">02</span><span class="label">The agentic shock</span></div>
+  <h2>The Agentic Shock: Delivery Vehicles Compressed, Then Wired Into Loops</h2>
+<div class="prose">
+<p>For two decades, running those three layers required weeks of manual coordination. Over the past year, I have watched agents that reason and use tools compress four core workflows of my own:</p>
+<ol><li><strong>Data layer building</strong>: I needed to extend a unified table that already had hundreds of columns, adding dozens of new fields, many with complex new logic. I described the data sources and what I wanted, clearly and precisely. The agent carried the change through end to end: it altered the schema, updated the pipeline code, wrote the validation logic, backfilled history, updated the documentation, notified downstream users, and adjusted the reporting logic built on the table. My part was the spec at the start and the review at the end.</li><li><strong>Metrics reporting</strong>: I maintain a weekly data review of roughly a hundred metrics, published as an HTML page that refreshes itself. A review of that scope used to require an entire team to verify sources and audit quality before every refresh. Now I tell an agent to update the report, and it is done in a few minutes. I no longer use traditional interactive BI dashboards.</li><li><strong>Root-cause analysis</strong>: When a metric moves, an agent slices it by dimension on its own and reads free-text user inputs alongside the structured logs. It can spot a new kind of user demand in the raw text and identify it as the cause of the movement. Work that used to take several people one to three days now takes about half an hour.</li><li><strong>Multi-factor modeling</strong>: As with the conversion model in the opening, once a clean unified table sits underneath, months of modeling and report writing by one analyst shrink to under two hours.</li></ol>
+<p>Traditional analytics lived inside pre-defined structured columns such as acquisition channel, device, and category. Agents combine structured slicing, quality checks, and unstructured text clustering in one pass, compressing every delivery vehicle from Section 1.</p>
+<p>Now push that logic one step further.</p>
+<p>Consider conversion inside an AI-powered shopping or search flow. Between a user's message and a purchase, several steps happen in sequence. First, the system translates natural language into one or several search queries. Next, it folds in conversation context and memory. Finally, it filters, ranks, and groups the returned results against user intent. Any step in that chain can hurt final conversion.</p>
+<p>A common pattern wires specialized agents across that chain. A diagnostic agent identifies root causes from production logs and hands them to an improvement agent that adjusts prompts and tools to produce a candidate version. The candidate is scored offline on a golden dataset using the same rubric; for changes affecting live user behavior, it then moves into an online A/B experiment before wider rollout.</p>
+<p>These loops are no longer experimental. Across the industry they are already running and iterating fast, connecting production logs and evaluation signals into automated diagnose, patch, and CI/CD regression cycles. Each pass through the loop also improves the loop itself. <strong>When detection, implementation, and validation connect into one automated pipeline, where does the human sit?</strong></p>
+</div>
+</section>
+
+<section id="sec-03" class="sec">
+  <div class="sec-head"><span class="num">03</span><span class="label">Public evidence</span></div>
+  <h2>Public Industry Consensus: Demand Holds, Entry-Level Work Shrinks, Trust Becomes the Bottleneck</h2>
+<div class="prose">
+<p>Set personal experience aside for a moment and look at what public evidence from 2025 and 2026 says about Data Scientists and analytics work:</p>
+<ul><li><strong>Demand holds, but the entry layer is shrinking.</strong> The U.S. Bureau of Labor Statistics (BLS) Occupational Outlook Handbook projects employment of data scientists to grow <strong>35% from 2025 to 2035</strong>, much faster than the average for all occupations (from about 275,600 jobs in 2025). Who gets hired is changing, though. In <em>Canaries in the Coal Mine?</em>, revised in August 2026 and based on ADP payroll data, Stanford Digital Economy Lab researchers (Brynjolfsson, Chandar, and Chen) find that employment for workers aged 22 to 25 in AI-exposed occupations is <strong>19% below</strong> where it would be had it kept pace with less-exposed peers. The gap comes mainly from companies hiring fewer young workers, not from more people leaving. The declines concentrate where AI substitutes for human tasks; where AI complements workers, employment is flat or rising, especially for experienced workers. The authors call these early, descriptive indicators, not causal estimates. Meanwhile, Indeed Hiring Lab reported in January 2026 that as of December 2025, <strong>45% of data and analytics job postings mentioned AI</strong>, the highest share among all sectors analyzed.</li><li><strong>The most exposed tasks are exactly the Data Scientist's classic deliverables.</strong> In Microsoft Research's <em>Working with AI</em> study of 200,000 anonymized Bing Copilot conversations, data scientists rank among the occupations with the highest AI applicability scores, at about <strong>0.36 on a 0 to 1 scale</strong>, driven by gathering information, analyzing data, and writing reports: the core of the deliverables laid out in Section 1. The authors warn that high applicability should not be read as automation or job loss. On the enterprise side, Gartner's June 2025 data and analytics predictions project that by <strong>2027, 50% of business decisions</strong> will be augmented or automated by AI agents for decision intelligence, adding that these agents must be used with effective governance and risk management.</li><li><strong>The bottleneck has moved to trust and governance.</strong> In dbt Labs' <em>2026 State of Analytics Engineering</em> survey of 363 data practitioners and leaders (fielded from December 2025 to February 2026), <strong>72% prioritize AI-assisted coding</strong>, while only <strong>24% prioritize AI-assisted pipeline management</strong> such as testing, observability, and quality controls. In the same survey, <strong>71% say they are concerned about hallucinated or incorrect data reaching stakeholders</strong>, and the share saying that increasing trust in data and data teams is important climbed from <strong>66% in 2025 to 83% in 2026</strong>. Gartner's March 2026 data and analytics predictions point to the same infrastructure gap: by <strong>2030</strong>, universal semantic layers will be treated as critical infrastructure alongside data platforms and cybersecurity, and half of organizations will use autonomous agents to turn governance policies into machine-verifiable data contracts.</li><li><strong>Agent reliability in production is still brittle.</strong> In August 2025, Gartner forecast that <strong>40% of enterprise apps will feature task-specific AI agents by 2026</strong>, up from less than 5% in 2025. Two months earlier, it projected that <strong>over 40% of agentic AI projects will be canceled by the end of 2027</strong> due to escalating costs, unclear business value, or inadequate risk controls. In Visa's November 5, 2026 benchmark (22 AI models from 12 labs, 15 shopping challenges), models failed <strong>42.8% of test runs</strong>. A failure meant the AI either recommended a purchase that did not meet the customer's identified requirements or failed to uncover all of them, and <strong>54% of failed runs still ended in a purchase</strong>.</li></ul>
+<p>Put these four signals side by side and the consensus is plain: <strong>projected demand for Data Scientists still grows, while routine execution (writing SQL, boilerplate code, first-draft readouts, and routine reports) is being commoditized fast, and junior hiring in AI-exposed occupations already reflects that. Making AI-produced analysis trustworthy, governed, and economically viable is the new bottleneck.</strong></p>
+</div>
+</section>
+
+<section id="sec-04" class="sec">
+  <div class="sec-head"><span class="num">04</span><span class="label">Roles converge</span></div>
+  <h2>Role Compression and Convergence: From Serial Relay Race to High-Density Pods</h2>
+<div class="prose">
+<p>The Data Scientist role is changing alongside every role around it. The serial relay race that defined tech product development for 20 years (PM writes PRD, SWE writes code, DE builds tables, DS runs the readout, MLE tunes offline models) is compressing into tightly integrated, high-density pods.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Discipline</th><th>Work Being Rapidly Compressed</th><th>High-Value Core Over the Next 3 Years</th></tr></thead><tbody><tr><td><strong>Data Scientist (DS)</strong></td><td>Routine SQL, static dashboards, weekly WBR narration, standard A/B readouts, routine attribution models</td><td><strong>Production AI evaluation architecture, governance of semantic and causal ground truth, multi-objective commercial trade-offs, self-healing loop guardrails</strong></td></tr><tr><td><strong>Software Engineering (SWE)</strong></td><td>Routine feature code, boilerplate tests, CRUD endpoints, routine bug fixes and migrations</td><td><strong>System architecture and agent orchestration</strong>: system constraints, security boundaries, high-throughput review of agent outputs, reliability and test harness engineering</td></tr><tr><td><strong>Product Management (PM)</strong></td><td>Lengthy PRDs, status coordination, routine competitive write-ups, static wireframes</td><td>Splitting into two poles: <strong>Product Builders</strong> who prototype and validate directly with AI, and <strong>Business Owners</strong> with sharp customer judgment who define AI product evaluation standards</td></tr><tr><td><strong>Data Engineering (DE)</strong></td><td>Repetitive ETL scripting and routine wide-table maintenance</td><td><strong>Context and semantic layer architecture</strong>: low-latency, governed, lineage-tracked context layers with strict access controls so enterprise agents neither hallucinate nor corrupt production state</td></tr><tr><td><strong>Modeling / MLE</strong></td><td>Generic hyperparameter tuning, manual feature engineering, narrow models absorbed by frontier models</td><td>Compressed toward two poles: massive-scale search, ranking, and bidding infrastructure, and <strong>evaluation-driven post-training, synthetic data simulation, and agent optimization</strong></td></tr></tbody></table></div>
+<p>Look closely at the PM row, where Product Management splits toward <strong>Product Builders</strong>. In 2018, when I taught myself HTML and PHP to build that clickable sneaker catalog prototype, building a working prototype sat completely outside an analyst's job. Today, building a working prototype yourself is becoming an entry requirement for product roles: LinkedIn Chief Product Officer Tomer Cohen publicly replaced LinkedIn's traditional Associate Product Manager (APM) program with the <strong>Associate Product Builder (APB)</strong> track, dropping traditional resumes in favor of a 60-second working prototype demo combining product judgment, design, and AI-assisted coding.</p>
+<p>The SWE row reflects the same compression: in Anthropic's published research on how AI is transforming its own software engineering organization, engineers expanded across former domain silos toward full-stack work, shifting from writing syntax to architectural decisions and supervising agent outputs. Two concerns rose to the top: limited human attention for review, and long-term skill atrophy.</p>
+<p>Read down the right-hand column of the table. Once routine execution falls away, the highest-value work of the Data Scientist, DE, PM, and MLE converges on the same intersection: <strong>defining what "correct" means (evaluation), maintaining ground truth (semantic and data foundations), and governing real-world risk and unit economics.</strong></p>
+<h3>Who Picks Up the Work, and What the Data Team Becomes</h3>
+<p>Put agents on top of a governed data layer, and business partners can do much of what they once requested from the Data Scientist themselves. The platform market is already moving that way: Gartner's June 2026 Magic Quadrant for analytics and BI platforms describes the market as moving toward agentic AI, governed semantics, and AI-augmented decision support. The data team's value shifts from answering questions to making sure the answers everyone gets are correct.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Work that used to go to the Data Scientist</th><th>Who does it in 1 to 3 years</th><th>What the data team still owns</th></tr></thead><tbody><tr><td>Ad-hoc data pulls and SQL</td><td>PMs, operations, and category teams asking agents directly over the semantic layer</td><td>Metric definitions, business logic, and access rules</td></tr><tr><td>Dashboards and weekly review narration</td><td>Agent-generated reports, narrated by the business owner</td><td>Certified numbers for executive, board, and external use</td></tr><tr><td>Standard A/B readouts</td><td>Experiment platform plus an agent-written readout</td><td>Non-standard designs, and arbitration when metrics conflict</td></tr><tr><td>First-pass root-cause analysis on a metric move</td><td>Agents slicing dimensions and reading free text</td><td>Disputed cases and anything that needs causal judgment</td></tr><tr><td>Simple models and prototypes</td><td>Product Builders and engineers</td><td>The evaluation standard that decides whether a model or prototype actually works</td></tr></tbody></table></div>
+<p>Self-serve works only on a governed semantic layer, the kind of layer the wide-table wiki in Section 5 turned out to be. Without it, every department ends up holding a confident number that contradicts everyone else's, produced at machine speed, and the premise failure from the opening test-versus-control readout repeats inside every business team. That is the worry behind the dbt figure in Section 3 (71% concerned about hallucinated or incorrect data reaching stakeholders). Gartner warned in May 2026 that neglecting semantics makes AI agents inaccurate and inefficient, advised data leaders to build a context layer because schema-based models alone no longer suffice, and predicted that by 2027 organizations that prioritize semantics in AI-ready data will raise agentic AI accuracy by up to 80% and cut costs by up to 60%.</p>
+<p>I expect data organizations to move from analysts staffed per business line toward three parts: a data and semantic platform (data and analytics engineers owning agent-ready metrics, lineage, access control, context, and reusable skills); measurement and evaluation (experiments, causal inference, AI rubrics, simulation, and offline/online consistency alongside engineering); and a small group of embedded strategic partners on the most important business problems, who help define success upfront instead of delivering the readout at the end. What drives the team's size and shape changes too: less the volume of incoming requests, more the number of decisions and production AI systems it has to keep correct. The pyramid flattens as reusable skills carry senior know-how to everyone. One caution: a team that stops developing junior people has no senior bench three years later, the same risk behind the early-career data in Section 3 and the skill-atrophy concern noted above.</p>
+<p>The way of working changes too. Instead of working a ticket queue, the team ships data products: certified metrics, the semantic layer, skills, and evaluation sets, used by people and agents alike. Answers come in two tiers: certified answers the data team stands behind for executive decisions and external numbers, and labeled self-serve answers owned by whoever asked. Agent-generated analysis gets audited like any production system, with a fixed set of golden questions to measure accuracy and regression checks whenever the schema changes, as in the data-layer change from Section 2. The team is judged by the decisions it supports and the accuracy of self-serve answers, not by tickets closed.</p>
+<p>Collaboration with other orgs changes in four places. With <strong>product and business teams</strong>, the data team moves from taking requests to setting standards, and the Data Scientist joins at kickoff to define success metrics and trade-off rules. With <strong>engineering and ML</strong>, it shares evaluation infrastructure: the data team writes rubrics and designs simulations, and engineering builds the harness. With <strong>data engineering</strong>, the boundary blurs and the semantic layer becomes jointly owned. With <strong>finance, risk, and legal</strong>, the data team becomes the arbiter of whose number is right and the gatekeeper of what data agents can access. Once everyone can generate analysis, arguments over whose number is right multiply. That makes this the most underrated part of the job, and the most political.</p>
+</div>
+</section>
+
+<section id="sec-05" class="sec">
+  <div class="sec-head"><span class="num">05</span><span class="label">Where human value lives</span></div>
+  <h2>Where Human Value Actually Lives When Agents Close the Loop</h2>
+<div class="prose">
+<p>Return to the hardest question from the opening. Distilled from 18 years in data, my read is simple:</p>
+<blockquote class="quote"><p><strong>The part of analytics that survives agents is evaluation. If what you deliver is the readout, you are now priced against an API call. The definition of "correct" isn't.</strong></p></blockquote>
+<p>Automated analysis and self-optimization loops break in three specific places. A stronger foundation model fixes none of them.</p>
+<h3>5.1 Defining "good" across conflicting objectives</h3>
+<p>Every live commercial system sits on metrics that pull against each other. When I led a governance data team at a social commerce platform, enforcement rules relied on a single site-wide violation rate threshold applied uniformly to every seller. Sellers focused on different categories naturally carry different baseline violation rates, so a flat threshold penalized legitimate sellers. I designed a dynamic benchmark that calculated category baselines and weighted them by each seller's inventory mix, then worked across multiple departments to put it into practice. Enforcement grew more accurate while false-positive damage dropped.</p>
+<p>That experience made one point unmistakable: balancing strictness against collateral damage belongs to business judgment. An optimizer can tune a parameter once given an objective, yet deciding how much false-positive risk a marketplace should tolerate is a commercial choice about the ecosystem you want to run.</p>
+<p>Moving into AI evaluation changed how I think about metrics more than anything else in my career. In traditional analytics, defining a metric meant writing SQL: the numerator checked whether a column equaled a specific value, and the denominator counted total traffic. In AI products, the numerator for core quality metrics (such as whether a recommendation is relevant) now relies on an LLM judge grading against a written rubric. <strong>Defining a metric has turned into writing a scoring rubric.</strong> You have to specify upfront what qualifies as relevant and what fails.</p>
+<p>Two dimensions that classic web analytics barely touched now sit right beside quality: latency and cost. On the marketplaces I worked on, site speed was a millisecond-level engineering metric that analysts rarely watched. Conversational agents burn tokens on every turn, and users can feel the response delay. Quality, speed, and cost move together. Give an automated loop a single measurable target and it exploits the gap between proxy and business faster than any team can react. If an LLM judge rewards thoroughness, the agent writes longer answers, which pushes up P95 latency. As responses slow down, users drop out of multi-turn follow-ups, eroding conversion while token cost per order climbs.</p>
+<p>Even the unit of measurement breaks down. True user intent maps cleanly neither to a single conversational turn nor to an entire session. Someone shopping for a gaming console may ask for recommendations in turn one, ask about storage capacity in turn two, and compare two models in turn three; those turns belong to one purchase intent. "Completing the user's goal" is often ambiguous too: if a shopper only wanted to learn about a product and the agent answered clearly, does that count as complete? Trade-off weights, rubric boundaries, launch-blocking veto gates, and priority shifts when business realities change all remain human decisions.</p>
+<h3>5.2 Auditing ground truth behind fluent narratives</h3>
+<p>The riskiest property of an autonomous data agent is smooth, confident prose built on a broken premise. That was the exact failure in the test-versus-control analysis I described at the start: the agent wrote a crisp attribution conclusion in minutes without checking whether test and control were genuinely comparable.</p>
+<p>In live enterprises, that failure mode multiplies. Frontend releases silently break instrumentation, legacy tables hide undocumented edge cases, and two departments define "active buyer" on incompatible windows. When an unlogged external shock moves a top-line metric (a competitor promotion, a supply chain disruption, or a regulatory shift), an agent still finds a tidy correlation inside the warehouse and presents it with complete conviction.</p>
+<p>Looking back at the two-to-three-hundred-column wide table and Wiki I built in the early 2010s, I now see what that Wiki really was: an early semantic layer. Because every column had its meaning, revision trail, historical start date, and cleaning rules in one place, analysts got 80% to 90% of what they needed without guessing. Today, that semantic layer is exactly what enterprise agents need most. When semantics are explicit, an agent stops rummaging through source code or sampling rows to guess what a field means. Many companies still lack this layer, and that missing layer is the biggest foundational gap in agent deployments.</p>
+<p>Auditing ground truth gets even harder in multi-turn AI evaluation. Checking only the first turn misses whether later turns go off track. Yet replaying production multi-turn logs directly against a new agent version fails structurally: what a user says in turn two depends on what the agent answered in turn one. Once a new version changes turn one, the logged turn-two message no longer fits.</p>
+<p>Some risks also appear only across multiple turns together. Individual turns can look harmless alone while pointing to a serious safety issue in sequence, and users can probe across turns to uncover system prompts or details of the underlying model. Because those interactions are rare, random log sampling almost never catches them. Across the industry, teams address this with simulated users: assigning a synthetic user a shopping profile, a conversational persona, and a goal, running full multi-turn conversations against the agent, and scoring those trajectories with the same rubric.</p>
+<p>Without governed semantic layers and human-calibrated benchmarks, automation scales analytical error faster than any manual process ever could.</p>
+<h3>5.3 Accountability has no API</h3>
+<p>An agent that misreads a launch does not get fired. A person answers for it.</p>
+<p>Look back at the closed loop in Section 2, where diagnostic agents surface root causes from logs, improvement agents update prompts and tools, offline golden datasets score candidates against shared rubrics, and online A/B tests validate real user impact. Even inside that loop, five responsibilities stay with people: they define the evaluation architecture, write the scoring rubrics, choose the optimization objective, arbitrate conflicting metrics, and make the final call. Agents can assist along the way; the final decision belongs to a person.</p>
+<p>Senior data and engineering leaders own the golden evaluation set, challenge a flattering metric before it lands on a board slide, sign off on asymmetric commercial or compliance risk, and align executives whose quarterly targets pull in opposite directions. An agent can draft the memo. It cannot carry the consequences.</p>
+</div>
+</section>
+
+<section id="sec-06" class="sec">
+  <div class="sec-head"><span class="num">06</span><span class="label">The next 1 to 3 years</span></div>
+  <h2>Looking Ahead: The Next 1, 2, and 3 Years</h2>
+<div class="prose">
+<p>Even three years is a long horizon in this field. Separating what is already visible from what is directional keeps planning grounded:</p>
+<ul><li><strong>1 Year (2027, high confidence): Evaluation becomes core infrastructure.</strong> Gartner's warning, cited in Section 3, that over 40% of agentic AI projects will be canceled by the end of 2027 comes due inside this window. The projects that survive are the ones that can prove quality, reliability, and unit economics. <strong>Production evaluation, observability, synthetic simulation, and unit-economics measurement</strong> become essential infrastructure for every serious AI product. Routine readouts and reporting keep moving to agents, as Section 2 showed, and the Data Scientist's remaining work concentrates on defining what "correct" means and checking whether the premise holds. Where data is clean, business teams already self-serve ad-hoc questions and standard readouts; the data team's first priorities become the foundations in Section 4: certified metrics, the semantic layer, and a golden-question set that measures how often agent answers are right.</li><li><strong>2 Years (2028, medium-high confidence): New team operating models.</strong> Organizations are moving toward focused, hybrid teams blending analytics, software engineering, and evaluation craft, amplified by reusable agent workflows. In my own work, I have been distilling experiment interpretation, root-cause analysis, deep-dive analysis, and research writing into reusable agent skills. Each skill encodes first principles, workflows, and problem-solving frameworks alongside templates. Standards that once depended on a rare "superhero" individual become accessible to everyone and usable by agents directly, raising the baseline for the whole team. The closed loops described in Section 2 (diagnose, patch, validate) become standard practice, while people keep the responsibilities Section 5 lists: the rubric, the objective, the trade-offs, and the final call. On the data side, organizations reshape into the platform, measurement, and strategic-partner structure from Section 4; intake moves from tickets to data products, and the Data Scientist joins work at kickoff instead of at the readout.</li><li><strong>3 Years (2029, medium confidence): Blurred titles split into business owners and system meta-managers.</strong> Extending the shift in Section 4, data, analytics engineering, and evaluation converge into one measurement function that serves as the company's arbiter of truth, and its leader shares ownership of business outcomes with product. Legacy DS, PM, and DE labels fade further as execution stays automated. Practitioners gravitate in two directions: upward into direct business and P&amp;L ownership, or deeper into <strong>meta-management of multi-agent systems</strong> (simulation design, loop-drift monitoring, commercial guardrails, and defense against reward hacking). Any single execution skill is fragile; reusable architectures, public credibility, and decision ownership hold up far better.</li></ul>
+</div>
+</section>
+
+<section id="sec-07" class="sec">
+  <div class="sec-head"><span class="num">07</span><span class="label">Open questions</span></div>
+  <h2>What I Am Thinking Through Next</h2>
+<div class="prose">
+<p>Across 18 years in data warehousing, product analytics, marketplace governance, and AI evaluation, I have seen how easily rigorous measurement gets sidelined during a hype cycle. Public benchmarks rarely mirror live commerce, and the bridge between classical causal measurement and production agent engineering remains thin.</p>
+<p>Right now, four open questions sit at the top of my notebook:</p>
+<ol><li><strong>Closing the gap between offline rubrics and live commercial outcomes</strong>: How do you calibrate LLM judges and multi-turn simulations so offline gains predict online conversion and retention without inflating latency and token cost?</li><li><strong>Building semantic layers agents can trust</strong>: What is the minimum governance of documentation, lineage, and schema contracts needed so autonomous agents stop guessing column meanings from code and sampled rows?</li><li><strong>Measuring incrementality across multi-turn journeys</strong>: When one shopping intent spans several turns and surfaces, how do you separate true incremental lift from selection bias and model honest unit economics?</li><li><strong>Preventing skill atrophy as senior judgment becomes reusable skills</strong>: Once core analytical frameworks live inside agent workflows, how do practitioners keep sharp enough to catch subtle, confident errors like an invalid test-versus-control comparison?</li></ol>
+</div>
+</section>
+
+<section id="sec-08" class="sec">
+  <div class="sec-head"><span class="num">↵</span><span class="label">Closing question</span></div>
+  <h2>Closing Question</h2>
+<div class="prose">
+<p>Traditional analytics built around queries, static dashboards, and weekly readouts is being repriced fast. Rigorous measurement, causal thinking, and domain judgment are moving in the opposite direction. When machines generate fluent prose and ship code at machine speed, knowing what "correct" actually means becomes the scarcest asset in the building.</p>
+<p>If you lead a data, evaluation, or AI engineering team, or you are rethinking your own craft over the next three years, I want to hear one specific story from the field:</p>
+<blockquote class="quote"><p><strong>Where has an AI agent given you a confident, well-written, wrong analysis?</strong> I am collecting real failure cases to inform an open evaluation set.</p></blockquote>
+<p><em>Views are my own. All external data comes from public sources.</em></p>
+</div>
+</section>
+
+<section id="sec-09" class="sec sec-ref">
+  <div class="sec-head"><span class="num">§</span><span class="label">Sources</span></div>
+  <h2>Public Source Table (References &amp; Verification)</h2>
+<div class="prose">
+<div class="tbl-wrap"><table><thead><tr><th>Claim / Figure in Essay</th><th>Public Source</th></tr></thead><tbody><tr><td>Data scientist employment projected to grow 35% from 2025 to 2035, much faster than the average for all occupations (about 275,600 jobs in 2025)</td><td>BLS, Occupational Outlook Handbook: Data Scientists (2025 to 2035 projections)</td></tr><tr><td>Employment of workers aged 22 to 25 in AI-exposed occupations stands 19% below less-exposed peers (ADP payroll data), driven mainly by reduced hiring where AI substitutes for tasks; early descriptive indicators, not causal estimates</td><td>Stanford Digital Economy Lab, <em>Canaries in the Coal Mine?</em> (revised August 2026)</td></tr><tr><td>45% of data and analytics job postings mentioned AI as of December 2025, the highest share among all sectors analyzed</td><td>Indeed Hiring Lab, January 2026 US Labor Market Update</td></tr><tr><td>Data scientists rank among the highest AI applicability scores (about 0.36 on a 0 to 1 scale across 200,000 anonymized Bing Copilot conversations), driven by gathering information, analyzing data, and writing reports; not a measure of automation or job loss</td><td>Microsoft Research, <em>Working with AI: Measuring the Applicability of Generative AI to Occupations</em></td></tr><tr><td>By 2027, 50% of business decisions will be augmented or automated by AI agents for decision intelligence, requiring effective governance and risk management</td><td>Gartner, Top Data &amp; Analytics Predictions (June 2025)</td></tr><tr><td>Survey of 363 data practitioners and leaders (Dec 2025 to Feb 2026): 72% prioritize AI-assisted coding vs. 24% for AI-assisted pipeline management; 71% concerned about hallucinated or incorrect data reaching stakeholders; share saying increasing trust in data and data teams is important rose from 66% (2025) to 83% (2026)</td><td>dbt Labs, <em>2026 State of Analytics Engineering Report</em></td></tr><tr><td>By 2030, universal semantic layers will be treated as critical infrastructure alongside data platforms and cybersecurity, and half of organizations will use autonomous agents to turn governance policies into machine-verifiable data contracts</td><td>Gartner, Top Predictions for Data and Analytics in 2026 (March 2026)</td></tr><tr><td>40% of enterprise apps will feature task-specific AI agents by 2026 (up from &lt;5% in 2025); over 40% of agentic AI projects will be canceled by end of 2027 due to escalating costs, unclear business value, or inadequate risk controls</td><td>Gartner press releases, August 2025 (task-specific agents) and June 2025 (agentic AI cancellations)</td></tr><tr><td>22 AI models from 12 labs on 15 shopping challenges: 42.8% of test runs failed; 54% of failed runs still ended in a purchase (either recommending a purchase that did not meet identified requirements or failing to uncover all requirements)</td><td>Visa, industry benchmark for AI shopping (November 5, 2026)</td></tr><tr><td>Replacement of traditional APM program with Associate Product Builder (APB) track requiring a 60-second working prototype demo instead of a traditional resume</td><td>LinkedIn CPO Tomer Cohen announcement; LinkedIn Careers, APB program page (application asks for a 60-second demo of something you built)</td></tr><tr><td>Software engineers expanding across former domain silos toward full-stack work, shifting from writing syntax to architectural decisions and supervising agent outputs, alongside review attention and skill atrophy concerns</td><td>Anthropic, <em>How AI is transforming work at Anthropic</em> (December 2025)</td></tr><tr><td>Analytics and BI platform market moving toward agentic AI, governed semantics, and AI-augmented decision support</td><td>Gartner, Magic Quadrant for Analytics and Business Intelligence Platforms (June 2026)</td></tr><tr><td>Neglecting semantics makes AI agents inaccurate and inefficient; schema-based data models alone no longer suffice and data and analytics leaders need a context layer; by 2027, organizations prioritizing semantics in AI-ready data will increase agentic AI accuracy by up to 80% and reduce costs by up to 60%</td><td>Gartner, <em>Lack of Semantics Causes Inaccurate AI Agents and Wasted Spending</em> (May 2026)</td></tr></tbody></table></div>
+</div>
+</section>
+
+<footer class="colophon">
+  The End and Rebirth of the Traditional Data Scientist · Essay · 2026-12-14 · Views are my own
+</footer>
+
+</div>
+</main>
+</div>
+
+<script>
+(function () {
+  // Highlight the rail link for the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a[href^="#"]'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && byId[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          byId[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  // Theme toggle (remembered per viewer when storage is available).
+  var root = document.documentElement, KEY = 'report-theme';
+  try { var saved = localStorage.getItem(KEY); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  var btn = document.querySelector('.theme-toggle');
+  if (btn) btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
